@@ -85,7 +85,7 @@ for (const r of repos) {
   console.log(`+ ${r.name}${file ? ' (file)' : ''}${tagged ? ' (topic)' : ''}`);
 }
 
-const order = { active: 0, wip: 1, archived: 2 };
+const order = { active: 0, wip: 1, legacy: 2, docs: 3, archived: 4 };
 // Pinned first (lower "order" wins), then status, newest year, name.
 out.sort((a, b) => a.order - b.order || (order[a.status] ?? 3) - (order[b.status] ?? 3) || b.year.localeCompare(a.year) || a.name.localeCompare(b.name));
 

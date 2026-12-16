@@ -152,7 +152,7 @@ section.block{padding:72px 0;border-top:1px solid var(--line)}
 .links{display:flex;gap:16px;flex-wrap:wrap}
 .links a{font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;border-bottom:1px solid var(--brass);padding:6px 0 3px}
 .status{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;vertical-align:1px}
-.status.active{background:#3E8E5E}.status.wip{background:var(--brass)}.status.archived{background:var(--line)}
+.status.active{background:#3E8E5E}.status.wip{background:var(--brass)}.status.archived,.status.legacy,.status.docs{background:var(--line)}
 @media (max-width:860px){
   .row>button{grid-template-columns:40px minmax(0,1fr) 24px}
   .rhl,.rmeta{display:none}
@@ -380,7 +380,14 @@ dialog.case::backdrop{background:rgba(14,26,43,.6);backdrop-filter:blur(3px)}
 <script>
 /* ── Case studies ─────────────────────────────────────────── */
 const CASES = [
-  { id:'vista', name:'VISTA', kicker:'SUNSET → REBUILD', art:'scan',
+  { id:'icu', name:'ICU', kicker:'ANY DEVICE → LIVE VIDEO', art:'scan',
+    title:'Drone-style live video, minus the drone.',
+    quote:'Any phone or laptop running TAK becomes a live camera on the map. 3,300+ downloads across nine releases.',
+    problem:'Live video on the TAK map normally needs a drone or an external video datalink, which most teams in the field don’t have.',
+    approach:'Two native plugins instead of one compromise: ATAK-ICU (Camera2, hardware H.264, RTSP, RTMP and SRT) and WinTAK-ICU (FFmpeg camera or screen share), both sharing the stream over CoT.',
+    outcome:'The most-downloaded tool in the suite: 3,300+ release downloads across nine releases.',
+    stack:['Java','C#','H.264','RTSP / SRT','FFmpeg'], link:'https://github.com/jpat-12/TAK-PluginSuite-ATAK_ICU' },
+  { id:'vista', name:'VISTA', kicker:'SUNSET → REBUILD', art:'grid',
     title:'When the old video system was retired, the picture went dark.',
     quote:'VISTA rebuilt live aerial and ground video from field kits already on the shelf, with authentication built in.',
     problem:'The sunset of DAART left teams without a way to stream and review mission video.',
@@ -400,7 +407,7 @@ const CASES = [
     problem:'Event medical teams needed dispatch that could see where every responder was across a full stadium.',
     approach:'A crowd-sourced CAD bridge plus clients for ATAK, WinTAK, CloudTAK and WebTAK, tied together over Cursor-on-Target.',
     outcome:'Operational at Indiana University home football games.',
-    stack:['Java','Vue 3','Node-RED','CoT'], link:'https://github.com/jpat-12/TAK-PluginSuite-CrowdCAD' },
+    stack:['Java','Vue 3','Node-RED','CoT'] },
   { id:'training', name:'SAR Training', kicker:'DOCTRINE → READINESS', art:'rings',
     title:'Tools only matter if a team can run them at 3 a.m.',
     quote:'Search-and-rescue and disaster-response curricula that turn new systems into practiced habits.',
@@ -502,16 +509,16 @@ function render(){
       </button>
       <div class="detail" id="d-${esc(p.id)}"><div>
         <p>${esc(p.description)}</p>
-        <p style="color:var(--muted)">${esc(p.role)} · ${p.context==='cap'?'Civil Air Patrol':'Independent'} · ${esc(p.status)}</p>
+        <p style="color:var(--muted)">${esc(p.role)} · ${p.context==='cap'?'Civil Air Patrol':'Independent'} · ${esc(SLABEL[p.status]||p.status)}</p>
         <div class="chips">${(p.tags||[]).map(t=>`<span class="chip">${esc(t)}</span>`).join('')}</div>
-        <div class="links">${p.url?`<a href="${esc(p.url)}" target="_blank" rel="noopener">Source →</a>`:''}${p.demo?`<a href="${esc(p.demo)}" target="_blank" rel="noopener">Live demo →</a>`:''}</div>
+        <div class="links">${p.url?`<a href="${esc(p.url)}" target="_blank" rel="noopener">Source →</a>`:''}${p.demo?`<a href="${esc(p.demo)}" target="_blank" rel="noopener">${/youtu/.test(p.demo)?'Walkthrough video':'Live demo'} →</a>`:''}</div>
       </div></div>
     </div>`).join('');
   rows.querySelectorAll('.row>button').forEach(b=>b.onclick=()=>{const r=b.parentElement,o=!r.classList.contains('open');r.classList.toggle('open',o);b.setAttribute('aria-expanded',o)});
 }
 document.querySelectorAll('.filter').forEach(b=>b.onclick=()=>{F=b.dataset.f;document.querySelectorAll('.filter').forEach(x=>x.setAttribute('aria-pressed',x===b));render()});
 document.getElementById('q').addEventListener('input',e=>{Q=e.target.value;render()});
-const ORDER={active:0,wip:1,archived:2};
+const ORDER={active:0,wip:1,legacy:2,docs:3,archived:4};const SLABEL={active:'Active',wip:'In progress',legacy:'Legacy',docs:'Docs',archived:'Archived'};
 fetch('data/projects.json?v='+Date.now()).then(r=>r.json()).then(d=>{ALL=d.sort((a,b)=>(a.order??999)-(b.order??999)||(ORDER[a.status]??3)-(ORDER[b.status]??3));render()})
   .catch(()=>{document.getElementById('rows').innerHTML='<p class="label" style="padding:18px 0">Couldn’t load projects. See <a href="https://github.com/jpat-12">GitHub</a>.</p>'});
 
