@@ -512,7 +512,7 @@ function render(){
 document.querySelectorAll('.filter').forEach(b=>b.onclick=()=>{F=b.dataset.f;document.querySelectorAll('.filter').forEach(x=>x.setAttribute('aria-pressed',x===b));render()});
 document.getElementById('q').addEventListener('input',e=>{Q=e.target.value;render()});
 const ORDER={active:0,wip:1,archived:2};
-fetch('data/projects.json?v='+Date.now()).then(r=>r.json()).then(d=>{ALL=d.sort((a,b)=>(ORDER[a.status]??3)-(ORDER[b.status]??3));render()})
+fetch('data/projects.json?v='+Date.now()).then(r=>r.json()).then(d=>{ALL=d.sort((a,b)=>(a.order??999)-(b.order??999)||(ORDER[a.status]??3)-(ORDER[b.status]??3));render()})
   .catch(()=>{document.getElementById('rows').innerHTML='<p class="label" style="padding:18px 0">Couldn’t load projects. See <a href="https://github.com/jpat-12">GitHub</a>.</p>'});
 
 /* ── Reveal on scroll ──────────────────────────────────────── */
