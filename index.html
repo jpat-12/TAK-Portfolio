@@ -107,6 +107,9 @@ img{max-width:100%;display:block}
 .statement{padding-top:clamp(64px,10vw,128px);padding-bottom:64px;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px}
 .statement h1{grid-column:1/-1;font-family:var(--serif);font-weight:400;font-size:clamp(34px,5.2vw,68px);line-height:1.06;letter-spacing:-.01em;margin:0;max-width:16ch}
 .statement h1 em{color:var(--brass-text)}
+.portrait{grid-column:1/4;grid-row:2/span 3;margin:6px 0 0;align-self:start}
+.portrait img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border:1px solid var(--line);filter:saturate(.9)}
+.portrait figcaption{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
 .statement .copy{grid-column:5/-1;font-size:18px;color:var(--muted);max-width:62ch}
 .statement .copy p{margin:0 0 18px}
 .facts{grid-column:5/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:1px solid var(--line);margin-top:8px}
@@ -117,7 +120,7 @@ img{max-width:100%;display:block}
 .btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1px solid var(--ink);font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;background:transparent;color:var(--ink);cursor:pointer}
 .btn.solid{background:var(--ink);color:var(--bg)}
 .btn:hover{background:var(--ink);color:var(--bg)}
-@media (max-width:860px){.statement,.head,.job,.const{grid-template-columns:minmax(0,1fr)}.statement .copy,.facts,.actions{grid-column:1/-1}.facts{grid-template-columns:1fr}}
+@media (max-width:860px){.portrait{grid-column:1/-1;grid-row:auto;max-width:220px}.statement,.head,.job,.const{grid-template-columns:minmax(0,1fr)}.statement .copy,.facts,.actions{grid-column:1/-1}.facts{grid-template-columns:1fr}}
 
 /* sections */
 section.block{padding:72px 0;border-top:1px solid var(--line)}
@@ -219,6 +222,8 @@ section.block{padding:72px 0;border-top:1px solid var(--line)}
 .contact h2{font-family:var(--serif);font-weight:400;font-size:clamp(36px,5.5vw,72px);line-height:1.04;margin:10px 0 20px;max-width:18ch}
 .contact p{color:var(--on-navy-muted);max-width:60ch;margin:0 0 36px;font-size:18px}
 .contact .label{color:#D3B163}
+.who{display:flex;align-items:center;gap:16px}
+.who img{width:64px;height:64px;border-radius:50%;border:1.5px solid #B08A2E;object-fit:cover}
 .ways{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid #2C4A6E}
 .ways a{padding:20px 20px 20px 0;min-height:44px;text-decoration:none;display:flex;flex-direction:column;gap:6px;border-bottom:1px solid #2C4A6E}
 .ways a span{font-family:var(--mono);font-size:12px;letter-spacing:.12em;color:var(--on-navy-muted)}
@@ -297,6 +302,10 @@ dialog.case::backdrop{background:rgba(14,26,43,.6);backdrop-filter:blur(3px)}
   <!-- Statement -->
   <section class="wrap statement">
     <h1 class="rv">The systems that matter most are the ones that have to work <em>when everything else has failed.</em></h1>
+    <figure class="portrait rv">
+      <img src="assets/jonathan.jpg" alt="Jonathan Pattara" width="412" height="516">
+      <figcaption>Jonathan Pattara</figcaption>
+    </figure>
     <div class="copy rv">
       <p>I build mission systems for search and rescue and disaster response: TAK plugins, video pipelines, and offline-first command servers that keep running when the internet, the cloud, or the power doesn’t.</p>
       <p>I also care how those systems are governed. The hardest questions in infrastructure aren’t only technical. They’re about who gets access, what gets kept, and who is accountable when it breaks.</p>
@@ -406,7 +415,7 @@ dialog.case::backdrop{background:rgba(14,26,43,.6);backdrop-filter:blur(3px)}
 
 <section class="contact" id="contact">
   <div class="wrap">
-    <span class="label">04 · Contact</span>
+    <div class="who"><img src="assets/jonathan-sq.jpg" alt="" width="64" height="64"><span class="label">04 · Contact</span></div>
     <h2>Let’s build something that holds up.</h2>
     <p>Interested in network engineering, security architecture and mission systems, especially in government and defense-adjacent work where technical decisions carry real consequences.</p>
     <div class="ways">
@@ -431,7 +440,7 @@ dialog.case::backdrop{background:rgba(14,26,43,.6);backdrop-filter:blur(3px)}
 <script>
 /* ── Case studies ─────────────────────────────────────────── */
 const CASES = [
-  { id:'icu', name:'ICU', kicker:'ANY DEVICE → LIVE VIDEO', art:'scan',
+  { id:'icu', name:'ATAK ICU', kicker:'ANY DEVICE → LIVE VIDEO', art:'scan',
     title:'Drone-style live video, minus the drone.',
     quote:'Any phone or laptop running TAK becomes a live camera on the map. 3,300+ downloads across nine releases.',
     problem:'Live video on the TAK map normally needs a drone or an external video datalink, which most teams in the field don’t have.',
