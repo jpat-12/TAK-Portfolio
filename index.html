@@ -247,7 +247,11 @@ dialog.case::backdrop{background:rgba(14,26,43,.6);backdrop-filter:blur(3px)}
 .case .grid3 h4{margin:0 0 8px;font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--brass-text);font-weight:500}
 .case .grid3 p{margin:0;font-size:15px;color:var(--muted)}
 .case .stack{margin-top:24px}
-@media (max-width:700px){.case .grid3{grid-template-columns:1fr}dialog.case{width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;margin:0}.case h2{font-size:32px}.case .lede{font-size:18px}}
+.case .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin:0 0 28px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.case .stats div{padding:16px 16px 16px 0}
+.case .stats b{display:block;font-family:var(--serif);font-weight:500;font-size:34px;line-height:1.05;color:var(--ink)}
+.case .stats span{display:block;line-height:1.45;margin-top:6px;font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+@media (max-width:700px){.case .stats b{font-size:26px}.case .grid3{grid-template-columns:1fr}dialog.case{width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;margin:0}.case h2{font-size:32px}.case .lede{font-size:18px}}
 
 /* reveal */
 .rv{opacity:0;transform:translateY(16px);transition:opacity .7s,transform .7s}
@@ -313,7 +317,7 @@ dialog.case::backdrop{background:rgba(14,26,43,.6);backdrop-filter:blur(3px)}
     <div class="facts rv">
       <div><b>Liberty University</b><span>B.S. Information Technology, Data Networking &amp; Security.</span></div>
       <div><b>Civil Air Patrol</b><span>Illinois Wing emergency services and TAK development.</span></div>
-      <div><b>Parsons Corporation</b><span>TAK Developer.</span></div>
+      <div><b>Parsons Corporation</b><span>Software Engineering Intern, Technical Operations Group.</span></div>
     </div>
     <div class="actions rv">
       <a class="btn solid" href="#index">Browse the work</a>
@@ -393,11 +397,14 @@ dialog.case::backdrop{background:rgba(14,26,43,.6);backdrop-filter:blur(3px)}
       </div>
       <div class="xp">
         <div class="job rv">
-          <div class="when"><b>Parsons Corporation</b><span>TAK Developer</span></div>
-          <ul><li>Develops TAK capabilities in a professional engineering setting, bringing the same field-first discipline to enterprise work.</li></ul>
+          <div class="when"><b>Parsons Corporation</b><span>Software Engineering Intern · Technical Operations Group</span></div>
+          <ul>
+            <li>Built open-source tools that work with existing TAK systems to support public safety. The largest is <b>FeatureLink</b>, which brings Esri feature layers into ATAK, WinTAK and CloudTAK with their symbology intact.</li>
+            <li><b>CivTAK 2026.</b> Spoke on a panel about using AI-assisted development to get better tools to public-safety professionals faster, and led a session on bringing Feature Services into Cursor on Target.</li>
+          </ul>
         </div>
         <div class="job rv">
-          <div class="when"><b>Civil Air Patrol, Illinois Wing</b><span>Emergency services · TAK development</span></div>
+          <div class="when"><b>Civil Air Patrol, Illinois Wing</b><span>Cadet Lieutenant Colonel · Emergency services · TAK development</span></div>
           <ul>
             <li><b>VISTA.</b> After DAART was retired, architected a modular, self-contained video and situational-awareness system from existing field kits and custom tooling.</li>
             <li><b>TAK integration.</b> Built pipelines that bring Esri Survey123 and other geospatial sources into TAK for ground and air teams.</li>
@@ -441,12 +448,13 @@ dialog.case::backdrop{background:rgba(14,26,43,.6);backdrop-filter:blur(3px)}
 /* ── Case studies ─────────────────────────────────────────── */
 const CASES = [
   { id:'icu', name:'ATAK ICU', kicker:'ANY DEVICE → LIVE VIDEO', art:'scan',
-    title:'Drone-style live video, minus the drone.',
-    quote:'Any phone or laptop running TAK becomes a live camera on the map. 3,300+ downloads across nine releases.',
-    problem:'Live video on the TAK map normally needs a drone or an external video datalink, which most teams in the field don’t have.',
-    approach:'Two native plugins instead of one compromise: ATAK-ICU (Camera2, hardware H.264, RTSP, RTMP and SRT) and WinTAK-ICU (FFmpeg camera or screen share), both sharing the stream over CoT.',
-    outcome:'The most-downloaded tool in the suite: 3,300+ release downloads across nine releases.',
-    stack:['Java','C#','H.264','RTSP / SRT','FFmpeg'], link:'https://github.com/jpat-12/TAK-PluginSuite-ATAK_ICU' },
+    title:'Get the team’s eyes back to the people making decisions.',
+    quote:'Twenty live feeds over LTE in one training. Mesh radio, cellular and a network camera at once on a real mission. All landing cleanly at command.',
+    problem:'Live video on the TAK map usually needs a drone or a dedicated video datalink. Most search-and-rescue teams have neither, so command works blind while the team in the field can see everything.',
+    approach:'Turn the device already in every responder’s hand into the camera. ATAK-ICU encodes on the phone’s hardware (Camera2, H.264) and streams over whatever link exists: RTSP on the local network, RTMP or SRT out through a media server. WinTAK-ICU does the same on laptops with FFmpeg, including screen share.',
+    outcome:'In an August SAR training, 15 to 20 simultaneous feeds came in over LTE with zero issues. On an operational mission, a LAN RTSP feed over a Silvus mesh radio, a second feed over LTE and a MOHOC camera ran through the plugin together and reached the TOC.',
+    stats:[['3,300+','release downloads'],['9','releases'],['15–20','simultaneous feeds in training']],
+    stack:['Java','C#','H.264','RTSP / RTMP / SRT','FFmpeg','Silvus mesh'], link:'https://github.com/jpat-12/TAK-PluginSuite-ATAK_ICU' },
   { id:'vista', name:'VISTA', kicker:'SUNSET → REBUILD', art:'grid',
     title:'When the old video system was retired, the picture went dark.',
     quote:'VISTA rebuilt live aerial and ground video from field kits already on the shelf, with authentication built in.',
@@ -454,20 +462,22 @@ const CASES = [
     approach:'A modular, self-contained streaming stack (MediaMTX and Flask) serving authenticated HLS, with a WebTAK plugin that floats live feeds over the map.',
     outcome:'Live feeds on the common operating picture, built from equipment the wing already owned.',
     stack:['MediaMTX','HLS / WebRTC','Flask','WebTAK plugin'], link:'https://github.com/jpat-12/WebTAK-Plugin-VideoViewer' },
-  { id:'featurelink', name:'FeatureLink', kicker:'GIS ↔ TAK → ONE PICTURE', art:'contour',
-    title:'One feature service, visible and editable from every client at once.',
-    quote:'ArcGIS and TAK used to be two worlds with a person copying between them. Now they are one.',
-    problem:'Field data captured in TAK and analysis done in ArcGIS lived apart, synced by hand if at all.',
-    approach:'A bidirectional bridge that pushes CoT into ArcGIS feature layers and writes position tracks back, across ATAK, WinTAK, CloudTAK and TAK Portal.',
-    outcome:'No manual sync. The same features, live, wherever an operator is looking.',
-    stack:['Java','C#','Vue 3','ArcGIS','CoT'], link:'https://github.com/jpat-12/TAK-PluginSuite-FeatureLink' },
-  { id:'crowdcad', name:'CrowdCAD', kicker:'LIVE EVENTS → DISPATCH', art:'nodes',
-    title:'Medical dispatch for a stadium, on the TAK map.',
-    quote:'Responders on ATAK, dispatchers on WinTAK and CloudTAK, every call linked on one picture.',
-    problem:'Event medical teams needed dispatch that could see where every responder was across a full stadium.',
-    approach:'A crowd-sourced CAD bridge plus clients for ATAK, WinTAK, CloudTAK and WebTAK, tied together over Cursor-on-Target.',
-    outcome:'Operational at Indiana University home football games.',
-    stack:['Java','Vue 3','Node-RED','CoT'] },
+  { id:'featurelink', name:'FeatureLink', kicker:'ESRI → EVERY TAK CLIENT', art:'contour',
+    title:'Esri data in every flavor of TAK, with its symbology intact.',
+    quote:'Collect in ArcGIS, see it in ATAK, WinTAK and CloudTAK exactly as the GIS team styled it.',
+    problem:'Public-safety agencies keep their authoritative map data in Esri ArcGIS, while their field teams work in TAK. Bridging the two usually meant re-styling layers by hand or copying data between systems.',
+    approach:'Built during my Parsons internship as open-source, TAK-interoperable tooling for public safety. One suite reads hosted feature layers into ATAK, WinTAK and CloudTAK, preserving the symbology already defined on the layer, pushes TAK map items and position history back to feature layers, and adds an infra-TAK console module for configuring how layers display.',
+    outcome:'Active on ATAK, WinTAK and CloudTAK, with 100+ commits across the suite. It grew out of my earlier Survey123 ⇄ TAK bridge, and became the subject of my CivTAK 2026 session on bringing Feature Services into Cursor on Target.',
+    stats:[['3','TAK clients'],['100+','commits'],['CivTAK ’26','conference session']],
+    stack:['Java','C#','Vue 3','ArcGIS Feature Services','CoT','infra-TAK'], link:'https://github.com/jpat-12/TAK-PluginSuite-FeatureLink' },
+  { id:'crowdcad', name:'CrowdCAD', kicker:'STADIUM → TAK COP', art:'nodes',
+    title:'Medical dispatch for a Big Ten stadium, on the TAK map.',
+    quote:'A season that opened with a near mass-casualty heat event and closed with a cardiac arrest in the stands.',
+    problem:'Indiana University’s emergency medical teams dispatch from CrowdCAD, a crowd-sourced CAD system. Their responders and partner agencies, though, work on the TAK common operating picture, so calls and people lived on two different screens.',
+    approach:'I built CrowdTAK, the bridge that puts CrowdCAD into TAK: calls flow out as Cursor-on-Target to responders on ATAK, with dispatcher views on WinTAK, CloudTAK and WebTAK. It ran alongside infra-TAK, TAK Portal and wearable TAK devices with IU RedLab.',
+    outcome:'Deployed for the full IU football season with IU RedLab, IU Emergency Medical Services, IU Health LifeLine and IU Emergency Management. That included a heat event with roughly 150 to 200 patients and a cardiac arrest in the stands.',
+    stats:[['1','full Big Ten season'],['150–200','patients in one heat event'],['4','TAK clients']],
+    stack:['Java','Vue 3','Node-RED','CoT','CrowdCAD'] },
   { id:'training', name:'SAR Training', kicker:'DOCTRINE → READINESS', art:'rings',
     title:'Tools only matter if a team can run them at 3 a.m.',
     quote:'Search-and-rescue and disaster-response curricula that turn new systems into practiced habits.',
@@ -523,6 +533,7 @@ function showCase(i){
     <span class="label">${c.name}</span>
     <h2 id="case-title">${c.title}</h2>
     <p class="lede">${c.quote}</p>
+    ${c.stats?`<div class="stats">${c.stats.map(([n,l])=>`<div><b>${n}</b><span>${l}</span></div>`).join('')}</div>`:''}
     <div class="grid3">
       <div><h4>The problem</h4><p>${c.problem}</p></div>
       <div><h4>The approach</h4><p>${c.approach}</p></div>
