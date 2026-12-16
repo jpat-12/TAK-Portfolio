@@ -69,7 +69,11 @@ img{max-width:100%;display:block}
 .panel:nth-child(2){background:#172B46}.panel:nth-child(3){background:#1B3352}.panel:nth-child(4){background:#203A5C}.panel:nth-child(5){background:#2C4A6E}
 .panel svg.art{position:absolute;inset:0;width:100%;height:100%;opacity:.5;transition:opacity .4s,transform 1.2s}
 .panel:hover svg.art,.panel.open svg.art{opacity:.85;transform:scale(1.04)}
-.panel .inner{position:absolute;inset:0;padding:22px;display:flex;flex-direction:column;justify-content:space-between;background:linear-gradient(180deg,rgba(14,26,43,0) 40%,rgba(14,26,43,.85))}
+.panel .photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.32;filter:grayscale(.55) contrast(1.05);transition:opacity .5s,transform 1.2s}
+.panel:hover .photo,.panel.open .photo{opacity:.6;transform:scale(1.03)}
+.panel .photo~svg.art{opacity:.22}
+.panel:hover .photo~svg.art,.panel.open .photo~svg.art{opacity:.3}
+.panel .inner{position:absolute;inset:0;padding:22px;display:flex;flex-direction:column;justify-content:space-between;background:linear-gradient(180deg,rgba(14,26,43,.35) 0%,rgba(14,26,43,.1) 30%,rgba(14,26,43,.92) 78%)}
 .panel .num{font-family:var(--mono);font-size:12px;letter-spacing:.14em;color:var(--on-navy-muted)}
 .panel .name{font-family:var(--mono);font-size:13px;letter-spacing:.14em;text-transform:uppercase;font-weight:500}
 .panel .more{max-height:0;opacity:0;overflow:hidden;transition:max-height .5s,opacity .4s .1s}
@@ -90,6 +94,7 @@ img{max-width:100%;display:block}
   .panels::-webkit-scrollbar{display:none}
   .panel{flex:0 0 86%;scroll-snap-align:center;scroll-snap-stop:always}
   .panel svg.art,.panel:hover svg.art{opacity:.35}
+  .panel .photo,.panel:hover .photo{opacity:.5}
   .panel .more{max-height:none;opacity:1}
   .panel q{font-size:16px}
 }
@@ -451,7 +456,7 @@ dialog.case::backdrop{background:rgba(14,26,43,.6);backdrop-filter:blur(3px)}
 <script>
 /* ── Case studies ─────────────────────────────────────────── */
 const CASES = [
-  { id:'icu', name:'ATAK ICU', kicker:'ANY DEVICE → LIVE VIDEO', art:'scan',
+  { id:'icu', card:'assets/cases/icu-field.jpg', cardPos:'78% center', name:'ATAK ICU', kicker:'ANY DEVICE → LIVE VIDEO', art:'scan',
     title:'Get the team’s eyes back to the people making decisions.',
     quote:'Twenty live feeds over LTE in one training. Mesh radio, cellular and a network camera at once on a real mission. All landing cleanly at command.',
     problem:'Live video on the TAK map usually needs a drone or a dedicated video datalink. Most search-and-rescue teams have neither, so command works blind while the team in the field can see everything.',
@@ -467,7 +472,7 @@ const CASES = [
     approach:'A modular, self-contained streaming stack (MediaMTX and Flask) serving authenticated HLS, with a WebTAK plugin that floats live feeds over the map.',
     outcome:'Live feeds on the common operating picture, built from equipment the wing already owned.',
     stack:['MediaMTX','HLS / WebRTC','Flask','WebTAK plugin'], link:'https://github.com/jpat-12/WebTAK-Plugin-VideoViewer' },
-  { id:'featurelink', name:'FeatureLink', kicker:'ESRI → EVERY TAK CLIENT', art:'contour',
+  { id:'featurelink', card:'assets/cases/featurelink-clients.jpg', cardPos:'center', name:'FeatureLink', kicker:'ESRI → EVERY TAK CLIENT', art:'contour',
     title:'Esri data in every flavor of TAK, with its symbology intact.',
     quote:'Collect in ArcGIS, see it in ATAK, WinTAK and CloudTAK exactly as the GIS team styled it.',
     problem:'Public-safety agencies keep their authoritative map data in Esri ArcGIS, while their field teams work in TAK. Bridging the two usually meant re-styling layers by hand or copying data between systems.',
@@ -476,7 +481,7 @@ const CASES = [
     stats:[['3','TAK clients'],['100+','commits'],['CivTAK ’26','conference session']],
     stack:['Java','C#','Vue 3','ArcGIS Feature Services','CoT','infra-TAK'], link:'https://github.com/jpat-12/TAK-PluginSuite-FeatureLink',
     photos:[['assets/cases/featurelink-clients.jpg','Esri feature layers in ATAK with their original symbology.'],['assets/cases/featurelink-arch.jpg','Suite architecture: ArcGIS → configuration → delivery → FeatureLink plugin, with edits written back.']] },
-  { id:'crowdcad', name:'CrowdCAD', kicker:'STADIUM → TAK COP', art:'nodes',
+  { id:'crowdcad', card:'assets/cases/crowdcad-stadium.jpg', cardPos:'70% center', name:'CrowdCAD', kicker:'STADIUM → TAK COP', art:'nodes',
     title:'Medical dispatch for a Big Ten stadium, on the TAK map.',
     quote:'A season that opened with a near mass-casualty heat event and closed with a cardiac arrest in the stands.',
     problem:'Indiana University’s emergency medical teams dispatch from CrowdCAD, a crowd-sourced CAD system. Their responders and partner agencies, though, work on the TAK common operating picture, so calls and people lived on two different screens.',
@@ -510,6 +515,7 @@ function art(kind,seed){
 const panels=document.getElementById('panels');
 panels.innerHTML=CASES.map((c,i)=>`
   <article class="panel${i===0?' open':''}" data-i="${i}">
+    ${c.card?`<img class="photo" src="${c.card}" alt="" loading="lazy" style="object-position:${c.cardPos||'center'}">`:''}
     ${art(c.art,i*977+13)}
     <span class="inner">
       <span class="num">${String(i+1).padStart(2,'0')} / ${String(CASES.length).padStart(2,'0')}</span>
