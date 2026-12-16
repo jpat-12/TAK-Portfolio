@@ -85,6 +85,11 @@ img{max-width:100%;display:block}
 .panel .cta::after{content:"";position:absolute;inset:0}
 .panel .inner>span:last-child{display:flex;flex-direction:column;align-items:flex-start}
 @media (min-width:861px){
+  .panel:not(.open) .inner{padding:22px 16px}
+  .panel:not(.open) .num{white-space:nowrap;font-size:11px;letter-spacing:.08em}
+  .panel:not(.open) .name{writing-mode:vertical-rl;transform:rotate(180deg);white-space:nowrap;margin-bottom:6px}
+  .panel:not(.open) .cta{font-size:0;padding:0;border:0}
+  .panel:not(.open) .cta::before{content:"→";font-size:14px;color:#D3B163}
   .panels:hover .panel,.panels:focus-within .panel{flex-grow:.7}
   .panels .panel.open{flex-grow:3.6}
   .panel.open .more{max-height:420px;opacity:1}
@@ -423,6 +428,10 @@ dialog.case::backdrop{background:rgba(14,26,43,.6);backdrop-filter:blur(3px)}
           </ul>
         </div>
         <div class="job rv">
+          <div class="when"><b>Liberty University, Enterprise Architecture</b><span>Automation</span></div>
+          <ul><li>Builds custom automations with the Microsoft suite for the university’s Enterprise Architecture team.</li></ul>
+        </div>
+        <div class="job rv">
           <div class="when"><b>Liberty University</b><span>Education</span></div>
           <ul><li>B.S. Information Technology, specialization in Data Networking &amp; Security. Focus: infrastructure, security and governance.</li></ul>
         </div>
@@ -492,6 +501,22 @@ const CASES = [
     stats:[['1','full Big Ten season'],['150–200','patients in one heat event'],['4','TAK clients']],
     stack:['Java','Vue 3','Node-RED','CoT','CrowdCAD'],
     photos:[['assets/cases/crowdcad-stadium.jpg','The stadium on the TAK map beside a live field camera on game day. Photo: IU RedLab.'],['assets/cases/crowdcad-eoc.jpg','CrowdTAK on the dispatch desk in the operations center. Photo: IU RedLab.']] },
+  { id:'statusboard', card:'assets/cases/statusboard-tv.jpg', cardPos:'20% center', name:'CAP StatusBoard', kicker:'SHARED SHEET → LIVE BOARD', art:'grid',
+    title:'The mission board stopped being a spreadsheet.',
+    quote:'Sorties, sign-ins, lost comms and duty-day limits, live on the wall and in every planner’s browser.',
+    problem:'Illinois Wing ran its missions from a shared Google Sheet. Timestamps were typed by hand, a team that went quiet was only noticed when someone happened to look, and nothing on the sheet connected to the TAK map everyone was flying and driving on.',
+    approach:'A CloudTAK plugin built on one reactive store, with every view computed from it: At a Glance and IC dashboards for command, ground and air ops, tasks and priority areas, personnel and resources, and unit and comms logs. It is CoT-aware, so units on the map and units on the board are the same thing. A TV mode puts local and Zulu time, sortie timers, lost-comms alerts and duty-day warnings on the wall.',
+    outcome:'One live board for the whole mission, shown here with simulated mission data. Lost comms and crews approaching their duty-day limit surface on their own instead of waiting for someone to notice.',
+    stack:['Vue 3','TypeScript','CloudTAK plugin','CoT','Reactive store'],
+    photos:[['assets/cases/statusboard-tv.jpg','TV mode for the operations room: live counters, sortie timers and a lost-comms alert (simulated data).','wide'],['assets/cases/statusboard-ic.jpg','The IC dashboard beside the CloudTAK map, with warnings for sign-ins, unplanned tasks and duty days (simulated data).','wide']] },
+  { id:'fieldtak', card:'assets/cases/fieldtak-msg.jpg', cardPos:'75% center', name:'CAP FieldTAK', kicker:'FIVE APPS → ONE DROP-DOWN', art:'scan',
+    title:'Everything a CAP ground team needs, in one ATAK panel.',
+    quote:'Profile, incident icons, templated reports, QuickCapture and CALTopo, without leaving the map.',
+    problem:'Civil Air Patrol teams in the field were juggling separate apps for reporting, data collection and tracking, and typing status reports by hand. Reports arrived in different formats, often without a position or a time.',
+    approach:'A CAP-branded ATAK plugin with five swipe tabs. Home holds the operator’s profile. Icons carries CAP incident iconsets. MSG sends templated GeoChat reports (Ops Status, SITREP, Clue Report) already filled in with callsign, position, altitude, battery and time, sent as is or edited first. QC submits ArcGIS QuickCapture data, and Topo shares position with CALTopo and SARTopo. It bundles QuickCapture, FeatureLink and the TAK-ICONS sets into one front end.',
+    outcome:'A single front end for the wing’s field operators. A complete, position-stamped report is one tap away, and command gets reports in the same format every time.',
+    stack:['Java','ATAK SDK','GeoChat','ArcGIS QuickCapture','CALTopo'],
+    photos:[['assets/cases/fieldtak-msg.jpg','The MSG tab: templated Ops Status and SITREP reports, sent with one tap (location details blurred).'],['assets/cases/fieldtak-home.jpg','The Home tab with the operator’s profile, beside the ATAK map.']] },
   { id:'training', name:'SAR Training', kicker:'DOCTRINE → READINESS', art:'rings',
     title:'Tools only matter if a team can run them at 3 a.m.',
     quote:'Search-and-rescue and disaster-response curricula that turn new systems into practiced habits.',
