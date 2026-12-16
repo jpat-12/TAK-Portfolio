@@ -56,6 +56,7 @@ async function optInFile(repo) {
 const details = JSON.parse(await readFile('data/details.json', 'utf8').catch(() => '{}'));
 const repos = await listRepos();
 const out = [];
+let optedIn = 0;
 
 for (const r of repos) {
   if (r.private || r.fork) continue;
@@ -84,6 +85,7 @@ for (const r of repos) {
     order: Number(pick('order', 999)),
     precursor_of: pick('precursor_of', undefined),
   });
+  optedIn++;
   console.log(`+ ${r.name}${file ? ' (file)' : ''}${tagged ? ' (topic)' : ''}`);
 }
 
@@ -100,7 +102,8 @@ const order = { active: 0, wip: 1, legacy: 2, docs: 3, archived: 4 };
 // Pinned first (lower "order" wins), then status, newest year, name.
 out.sort((a, b) => a.order - b.order || (order[a.status] ?? 3) - (order[b.status] ?? 3) || b.year.localeCompare(a.year) || a.name.localeCompare(b.name));
 
-if (out.length === 0) {
+if (optedIn === 0) {
+  // Nothing has opted in yet (manual entries alone don't count): keep the committed list.
   console.log('No opted-in repos found; leaving data/projects.json unchanged.');
 } else {
   await writeFile('data/projects.json', JSON.stringify(out, null, 2) + '\n');
