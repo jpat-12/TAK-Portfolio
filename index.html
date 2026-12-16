@@ -51,7 +51,16 @@ img{max-width:100%;display:block}
 .nav a:hover{color:var(--ink)}
 .theme{min-width:44px;height:44px;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;cursor:pointer;display:grid;place-items:center}
 .theme svg{width:18px;height:18px}
-@media (max-width:760px){.nav a:not(.keep){display:none}}
+.menu-btn{display:none;min-width:44px;height:44px;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;cursor:pointer;place-items:center}
+.menu-btn svg{width:20px;height:20px}
+.sheet{border-top:1px solid var(--line);background:var(--bg);padding:8px var(--pad) 20px}
+.sheet[hidden]{display:none}
+.sheet>a{display:flex;align-items:baseline;gap:16px;padding:14px 0;border-bottom:1px solid var(--line);font-family:var(--serif);font-size:28px;text-decoration:none}
+.sheet>a span{font-family:var(--mono);font-size:12px;color:var(--brass-text)}
+.sheet-foot{display:flex;gap:20px;padding-top:18px}
+.sheet-foot a{font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;color:var(--muted);padding:10px 0}
+@media (max-width:760px){.nav a{display:none}.menu-btn{display:grid}.nav{gap:8px}.brand b{font-size:18px}}
+@media (min-width:761px){.sheet{display:none!important}}
 
 /* hero panels */
 .hero{padding:24px 0 0}
@@ -79,11 +88,21 @@ img{max-width:100%;display:block}
 @media (max-width:860px){
   .panels{height:520px;min-height:0;overflow-x:auto;scroll-snap-type:x mandatory;gap:8px;margin:0 calc(var(--pad) * -1);padding:0 var(--pad);scrollbar-width:none}
   .panels::-webkit-scrollbar{display:none}
-  .panel{flex:0 0 86%;scroll-snap-align:center}
+  .panel{flex:0 0 86%;scroll-snap-align:center;scroll-snap-stop:always}
+  .panel svg.art,.panel:hover svg.art{opacity:.35}
   .panel .more{max-height:none;opacity:1}
   .panel q{font-size:16px}
 }
 
+.pnav{display:none}
+@media (max-width:860px){
+  .pnav{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px}
+  .pbtn{min-width:44px;height:44px;border:1px solid var(--line);background:transparent;color:var(--ink);font-family:var(--mono);font-size:16px;cursor:pointer}
+  .dots{display:flex;gap:8px}
+  .dots button{width:28px;height:44px;border:0;background:none;padding:0;cursor:pointer;display:grid;place-items:center}
+  .dots button::before{content:"";width:22px;height:3px;background:var(--line);transition:background .2s}
+  .dots button[aria-current="true"]::before{background:var(--ink)}
+}
 /* statement */
 .statement{padding-top:clamp(64px,10vw,128px);padding-bottom:64px;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px}
 .statement h1{grid-column:1/-1;font-family:var(--serif);font-weight:400;font-size:clamp(34px,5.2vw,68px);line-height:1.06;letter-spacing:-.01em;margin:0;max-width:16ch}
@@ -157,16 +176,28 @@ section.block{padding:72px 0;border-top:1px solid var(--line)}
 .status{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;vertical-align:1px}
 .status.active{background:#3E8E5E}.status.wip{background:var(--brass)}.status.archived,.status.legacy,.status.docs{background:var(--line)}
 @media (max-width:860px){
-  .row>button{grid-template-columns:40px minmax(0,1fr) 24px}
-  .rhl,.rmeta{display:none}
-  .detail{grid-template-columns:40px minmax(0,1fr)}
+  .filter{flex:none;min-height:44px}
+  .search{flex:0 0 100%;order:-1;min-height:44px;font-size:16px}
+  .tools{flex-wrap:wrap}
+  .tools .filter{flex:none}
+  .count{flex:0 0 100%;margin:0;order:9}
+  .row>button{grid-template-columns:32px minmax(0,1fr) 24px;row-gap:4px;padding:16px 0}
+  .rhl{display:block;grid-column:2;grid-row:2;font-size:14px}
+  .rmeta{display:none}
+  .plus{grid-column:3;grid-row:1}
+  .detail{grid-template-columns:32px minmax(0,1fr)}
 }
 
 /* constellation */
 .const{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px;align-items:center}
-.const .shot{grid-column:1/9;border:1px solid var(--line);background:var(--surface)}
+.const .shot{grid-column:1/9;border:1px solid var(--line);background:var(--surface);position:relative}
+.const-tap{display:none}
 .const .shot iframe{display:block;width:100%;height:640px;border:0}
-@media (max-width:640px){.const .shot iframe{height:480px}}
+@media (max-width:860px){
+  .const .shot iframe{height:420px;pointer-events:none}
+  .const-tap{display:flex;position:absolute;inset:0;z-index:2;align-items:flex-end;justify-content:center;padding:16px;text-decoration:none}
+  .const-tap span{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;background:var(--ink);color:var(--bg);padding:12px 18px}
+}
 .const .txt{grid-column:9/-1;display:flex;flex-direction:column;gap:16px}
 .const .txt h3{font-family:var(--serif);font-weight:400;font-size:32px;line-height:1.1;margin:0}
 .const .txt p{margin:0;color:var(--muted)}
@@ -189,7 +220,7 @@ section.block{padding:72px 0;border-top:1px solid var(--line)}
 .contact p{color:var(--on-navy-muted);max-width:60ch;margin:0 0 36px;font-size:18px}
 .contact .label{color:#D3B163}
 .ways{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid #2C4A6E}
-.ways a{padding:20px 20px 20px 0;text-decoration:none;display:flex;flex-direction:column;gap:6px;border-bottom:1px solid #2C4A6E}
+.ways a{padding:20px 20px 20px 0;min-height:44px;text-decoration:none;display:flex;flex-direction:column;gap:6px;border-bottom:1px solid #2C4A6E}
 .ways a span{font-family:var(--mono);font-size:12px;letter-spacing:.12em;color:var(--on-navy-muted)}
 .ways a b{font-family:var(--serif);font-weight:500;font-size:22px}
 .ways a:hover b{color:#D3B163}
@@ -211,7 +242,7 @@ dialog.case::backdrop{background:rgba(14,26,43,.6);backdrop-filter:blur(3px)}
 .case .grid3 h4{margin:0 0 8px;font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--brass-text);font-weight:500}
 .case .grid3 p{margin:0;font-size:15px;color:var(--muted)}
 .case .stack{margin-top:24px}
-@media (max-width:700px){.case .grid3{grid-template-columns:1fr}}
+@media (max-width:700px){.case .grid3{grid-template-columns:1fr}dialog.case{width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;margin:0}.case h2{font-size:32px}.case .lede{font-size:18px}}
 
 /* reveal */
 .rv{opacity:0;transform:translateY(16px);transition:opacity .7s,transform .7s}
@@ -235,7 +266,18 @@ dialog.case::backdrop{background:rgba(14,26,43,.6);backdrop-filter:blur(3px)}
       <button class="theme" id="theme" type="button" aria-label="Switch to dark theme">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>
       </button>
+      <button class="menu-btn" id="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="sheet">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
     </nav>
+  </div>
+  <div class="sheet" id="sheet" hidden>
+    <a href="#work"><span>01</span>Work</a>
+    <a href="#capabilities"><span>02</span>Capabilities</a>
+    <a href="#index"><span>03</span>Field index</a>
+    <a href="#experience"><span>04</span>Experience</a>
+    <a href="#contact"><span>05</span>Contact</a>
+    <div class="sheet-foot"><a href="https://www.linkedin.com/in/jonathan-pattara/" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/jpat-12" target="_blank" rel="noopener">GitHub</a><a href="mailto:jonathan@pattara.us">Email</a></div>
   </div>
 </header>
 
@@ -244,6 +286,11 @@ dialog.case::backdrop{background:rgba(14,26,43,.6);backdrop-filter:blur(3px)}
   <section class="hero" id="work" aria-label="Selected work">
     <div class="wrap">
       <div class="panels" id="panels"></div>
+      <div class="pnav" aria-label="Case studies">
+        <button class="pbtn" id="pprev" type="button" aria-label="Previous case study">←</button>
+        <div class="dots" id="dots"></div>
+        <button class="pbtn" id="pnext" type="button" aria-label="Next case study">→</button>
+      </div>
     </div>
   </section>
 
@@ -316,6 +363,7 @@ dialog.case::backdrop{background:rgba(14,26,43,.6);backdrop-filter:blur(3px)}
   <section class="block">
     <div class="wrap const">
       <div class="shot rv">
+        <a class="const-tap" href="constellation/" aria-label="Open the interactive constellation full screen"><span>Tap to explore</span></a>
         <iframe id="const-frame" onload="this.contentWindow.postMessage({theme:document.documentElement.dataset.theme},location.origin)" src="constellation/?embed" title="Interactive project constellation: drag nodes, hover to trace links, click a project for details" loading="lazy"></iframe>
       </div>
       <div class="txt rv">
@@ -477,6 +525,25 @@ function showCase(i){
 }
 document.getElementById('case-close').onclick=()=>dlg.close();
 dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+
+/* ── Mobile menu ──────────────────────────────────────────── */
+const mbtn=document.getElementById('menu-btn'),sheet=document.getElementById('sheet');
+function menu(open){sheet.hidden=!open;mbtn.setAttribute('aria-expanded',open);mbtn.setAttribute('aria-label',open?'Close menu':'Open menu');
+  mbtn.innerHTML=open?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>'}
+mbtn.onclick=()=>menu(sheet.hidden);
+sheet.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>menu(false)));
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!sheet.hidden)menu(false)});
+
+/* ── Panel carousel (phones) ──────────────────────────────── */
+const dots=document.getElementById('dots');
+dots.innerHTML=CASES.map((c,i)=>`<button type="button" aria-label="${c.name}"${i?'':' aria-current="true"'}></button>`).join('');
+const dEls=[...dots.children];
+const goPanel=i=>{const el=pEls[Math.max(0,Math.min(pEls.length-1,i))];panels.scrollTo({left:el.offsetLeft-panels.offsetLeft-(panels.clientWidth-el.clientWidth)/2,behavior:'smooth'})};
+const curPanel=()=>{let best=0,bd=1e9;pEls.forEach((p,i)=>{const d=Math.abs(p.getBoundingClientRect().left+p.clientWidth/2-innerWidth/2);if(d<bd){bd=d;best=i}});return best};
+dEls.forEach((d,i)=>d.onclick=()=>goPanel(i));
+document.getElementById('pprev').onclick=()=>goPanel(curPanel()-1);
+document.getElementById('pnext').onclick=()=>goPanel(curPanel()+1);
+panels.addEventListener('scroll',()=>{const c=curPanel();dEls.forEach((d,i)=>d.setAttribute('aria-current',i===c))},{passive:true});
 
 /* ── Theme ─────────────────────────────────────────────────── */
 const root=document.documentElement,tbtn=document.getElementById('theme');
