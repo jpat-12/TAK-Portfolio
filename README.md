@@ -1,0 +1,89 @@
+# TAK-Portfolio
+
+Source for Jonathan Pattara's portfolio site at <https://jonathan.pattara.us> (set by `CNAME`).
+It is a static site with no build step. Each page is a single HTML file with inline CSS and
+JS, published by GitHub Pages from this repo.
+
+## Layout
+
+| Path | What it is |
+|---|---|
+| `index.html` | Home page. Its Field index section lists projects from `data/projects.json`. |
+| `projects/index.html` | Searchable project list (Fuse.js). It reads `../data/projects.json`. |
+| `constellation/index.html` | Interactive map of how the repositories relate. The home page also embeds it (`constellation/?embed`). |
+| `dev/` | Sandbox for in-progress edits, served at `/dev/` (see below). |
+| `data/projects.json` | The project list every live page reads. **Generated**, see below. |
+| `data/details.json` | Hand-written text for each project, keyed by repo name. |
+| `scripts/sync-projects.mjs` | Builds `data/projects.json` from GitHub and `data/details.json`. |
+| `assets/` | Photos and case-study images. |
+| `.github/workflows/pages.yml` | Syncs the project list, then deploys to Pages. |
+
+## How `data/projects.json` drives the site
+
+The pages don't hard-code the project list. They fetch `data/projects.json` at load time
+(with a cache-busting query string) and render cards from it, sorted by `order`, then by
+`status`. Each entry has `id`, `name`, `description`, `highlight`, `context`, `role`, `year`,
+`status` (`active` | `wip` | `legacy` | `docs` | `archived`), `url`, `demo`, `platforms`,
+`tags` and `order`.
+
+`scripts/sync-projects.mjs` writes the file. A repo is listed only if it is public, owned by
+`jpat-12`, not a fork and not archived, **and** it opts in. A repo opts in with the
+`portfolio` topic or a `.portfolio.json` file in its root. A `.portfolio.json` with
+`{"hidden": true}` removes the repo from the list. For each field, the script uses the repo's
+`.portfolio.json` first, then `data/details.json`, then the repo's GitHub metadata. Entries in
+`data/details.json` marked `"manual": true` are listed even without a public repo, and they
+get no source link. If no repo opts in, the committed `data/projects.json` is left unchanged.
+
+To change how a project is described, edit `data/details.json` (or that repo's
+`.portfolio.json`). A hand edit to `data/projects.json` is overwritten on the next sync.
+
+Local run (the token is optional, but without one GitHub's rate limits apply):
+
+```bash
+GITHUB_TOKEN=<token> node scripts/sync-projects.mjs
+```
+
+## How it deploys
+
+`.github/workflows/pages.yml` runs on every push to `master`, once a day (09:17 UTC), and on
+manual dispatch. It has two jobs:
+
+1. **build** (read-only token): checks out the repo, runs `scripts/sync-projects.mjs`, and
+   uploads the whole repo as the Pages artifact. The synced `data/projects.json` is
+   deployed but not committed back.
+2. **deploy**: publishes that artifact to GitHub Pages. This is the only job with
+   `pages: write` and `id-token: write`.
+
+The actions are pinned to commit SHAs. To upgrade one, look up the new tag's SHA (for example
+`git ls-remote https://github.com/actions/checkout refs/tags/v4.4.0`) and update the SHA and
+the comment together.
+
+## The `dev/` sandbox
+
+`dev/` is for trying changes without touching the live pages. It is deployed with everything
+else, so a pushed change can be previewed at <https://jonathan.pattara.us/dev/>.
+
+1. **Edit in `dev/`.** Change `dev/index.html` (and `dev/data/projects.json` if needed),
+   push, and check `/dev/`.
+2. **Promote to the root.** When it looks right, copy the change into the live page
+   (`index.html` or `projects/index.html`) and push. Fix relative paths when you do this:
+   the data path is `data/projects.json` in `dev/` and at the root, and
+   `../data/projects.json` in `projects/`.
+
+Note: `dev/data/projects.json` is a static copy. The sync script doesn't update it, so it can
+fall behind `data/projects.json`. Refresh it by copying when you need current data.
+
+## Local preview
+
+```bash
+python -m http.server 8080    # then open http://localhost:8080/
+```
+
+## Third-party assets
+
+- Fuse.js `6.6.2` is loaded from jsDelivr's npm mirror with a Subresource Integrity hash. To
+  upgrade, run `npm pack fuse.js@<ver>`, then
+  `openssl dgst -sha384 -binary package/dist/fuse.min.js | openssl base64 -A`, and update
+  the URL and `integrity` in `projects/index.html` and `dev/index.html`.
+- Google Fonts stylesheets can't take an SRI hash because Google builds the CSS for each
+  browser. They are fonts only, not scripts.
