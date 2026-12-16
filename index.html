@@ -254,6 +254,8 @@ dialog.case::backdrop{background:rgba(14,26,43,.6);backdrop-filter:blur(3px)}
 .case .stack{margin-top:24px}
 .case .gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:28px}
 .case .gallery figure{margin:0}
+.case .gallery figure.wide{grid-column:1/-1}
+.case .gallery figure.wide img{aspect-ratio:auto;object-fit:contain;background:#0B0D10}
 .case .gallery img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border:1px solid var(--line);background:var(--surface)}
 .case .gallery figcaption{margin-top:8px;font-family:var(--mono);font-size:11px;letter-spacing:.06em;line-height:1.5;color:var(--muted)}
 .case .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin:0 0 28px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
@@ -464,7 +466,7 @@ const CASES = [
     outcome:'In an August SAR training, 15 to 20 simultaneous feeds came in over LTE with zero issues. On an operational mission, a LAN RTSP feed over a Silvus mesh radio, a second feed over LTE and a MOHOC camera ran through the plugin together and reached the TOC.',
     stats:[['3,300+','release downloads'],['9','releases'],['15–20','simultaneous feeds in training']],
     stack:['Java','C#','H.264','RTSP / RTMP / SRT','FFmpeg','Silvus mesh'], link:'https://github.com/jpat-12/TAK-PluginSuite-ATAK_ICU',
-    photos:[['assets/cases/icu-field.jpg','Several live field feeds side by side with the ATAK map.'],['assets/cases/icu-demo.jpg','ATAK-ICU streaming phone video onto the map (Parsons internship recap).']] },
+    photos:[['assets/cases/icu-field.jpg','Several live field feeds side by side with the ATAK map.'],['assets/cases/icu-demo.jpg','A 720p ATAK-ICU stream from a phone, live beside the map in ATAK.']] },
   { id:'vista', name:'VISTA', kicker:'SUNSET → REBUILD', art:'grid',
     title:'When the old video system was retired, the picture went dark.',
     quote:'VISTA rebuilt live aerial and ground video from field kits already on the shelf, with authentication built in.',
@@ -472,15 +474,15 @@ const CASES = [
     approach:'A modular, self-contained streaming stack (MediaMTX and Flask) serving authenticated HLS, with a WebTAK plugin that floats live feeds over the map.',
     outcome:'Live feeds on the common operating picture, built from equipment the wing already owned.',
     stack:['MediaMTX','HLS / WebRTC','Flask','WebTAK plugin'], link:'https://github.com/jpat-12/WebTAK-Plugin-VideoViewer' },
-  { id:'featurelink', card:'assets/cases/featurelink-clients.jpg', cardPos:'center', name:'FeatureLink', kicker:'ESRI → EVERY TAK CLIENT', art:'contour',
+  { id:'featurelink', card:'assets/cases/featurelink-cloudtak.jpg', cardPos:'center', name:'FeatureLink', kicker:'ESRI → EVERY TAK CLIENT', art:'contour',
     title:'Esri data in every flavor of TAK, with its symbology intact.',
-    quote:'Collect in ArcGIS, see it in ATAK, WinTAK and CloudTAK exactly as the GIS team styled it.',
-    problem:'Public-safety agencies keep their authoritative map data in Esri ArcGIS, while their field teams work in TAK. Bridging the two usually meant re-styling layers by hand or copying data between systems.',
-    approach:'Built during my Parsons internship as open-source, TAK-interoperable tooling for public safety. One suite reads hosted feature layers into ATAK, WinTAK and CloudTAK, preserving the symbology already defined on the layer, pushes TAK map items and position history back to feature layers, and adds an infra-TAK console module for configuring how layers display.',
-    outcome:'Active on ATAK, WinTAK and CloudTAK, with 100+ commits across the suite. It grew out of my earlier Survey123 ⇄ TAK bridge, and became the subject of my CivTAK 2026 session on bringing Feature Services into Cursor on Target.',
-    stats:[['3','TAK clients'],['100+','commits'],['CivTAK ’26','conference session']],
-    stack:['Java','C#','Vue 3','ArcGIS Feature Services','CoT','infra-TAK'], link:'https://github.com/jpat-12/TAK-PluginSuite-FeatureLink',
-    photos:[['assets/cases/featurelink-clients.jpg','Esri feature layers in ATAK with their original symbology.'],['assets/cases/featurelink-arch.jpg','Suite architecture: ArcGIS → configuration → delivery → FeatureLink plugin, with edits written back.']] },
+    quote:'Operators live in TAK. The data lives in ArcGIS. Three generations later, nothing sits in between.',
+    problem:'Public-safety agencies keep their authoritative data in ArcGIS, while their field teams work in TAK. Field Maps and Survey123 live outside the shared map, KML and data-package exports are stale on arrival and never send edits back, and Esri’s own CoT support means licensing and running another server.',
+    approach:'This is my third try. In 2023 a Survey123 → Make → Google Sheets → Python → Node-RED chain pushed one way into TAK Server. In 2024 that shrank to a feature layer, Python and Node-RED, but still six services to babysit. FeatureLink, built during my Parsons internship, removes the server: a plugin in ATAK, WinTAK and CloudTAK builds each Cursor-on-Target event on the device, straight from the feature service. Icons come from the layer’s own styling instead of hand-made lookup tables, and edits and position reports write back to ArcGIS.',
+    outcome:'Live on ATAK, WinTAK and CloudTAK, with configuration through TAK Portal. I presented the three generations, and the rules they taught me, at CivTAK 2026: make CoT the contract, get uid and type right first, and derive icons instead of mapping them.',
+    stats:[['3','generations, 2023 → 2026'],['0','servers in between'],['3','TAK clients']],
+    stack:['Java','C#','Vue 3','ArcGIS Feature Services','CoT','TAK Portal'], link:'https://github.com/jpat-12/TAK-PluginSuite-FeatureLink',
+    photos:[['assets/cases/featurelink-arch.jpg','Suite architecture: ArcGIS → configuration → delivery → the FeatureLink plugin, with edits and position reports written back to the layer.','wide'],['assets/cases/featurelink-cloudtak.jpg','A feature layer drawn in CloudTAK with icons derived from its own styling (CivTAK 2026).'],['assets/cases/featurelink-atak.jpg','The same layer in ATAK, managed from the FeatureLink panel.']] },
   { id:'crowdcad', card:'assets/cases/crowdcad-stadium.jpg', cardPos:'70% center', name:'CrowdCAD', kicker:'STADIUM → TAK COP', art:'nodes',
     title:'Medical dispatch for a Big Ten stadium, on the TAK map.',
     quote:'A season that opened with a near mass-casualty heat event and closed with a cardiac arrest in the stands.',
@@ -552,7 +554,7 @@ function showCase(i){
       <div><h4>The approach</h4><p>${c.approach}</p></div>
       <div><h4>The outcome</h4><p>${c.outcome}</p></div>
     </div>
-    ${c.photos?`<div class="gallery">${c.photos.map(([src,cap])=>`<figure><a href="${src}" target="_blank" rel="noopener"><img src="${src}" alt="${cap}" loading="lazy"></a><figcaption>${cap}</figcaption></figure>`).join('')}</div>`:''}
+    ${c.photos?`<div class="gallery">${c.photos.map(([src,cap,w])=>`<figure${w?' class="wide"':''}><a href="${src}" target="_blank" rel="noopener"><img src="${src}" alt="${cap}" loading="lazy"></a><figcaption>${cap}</figcaption></figure>`).join('')}</div>`:''}
     <div class="chips stack">${c.stack.map(t=>`<span class="chip">${t}</span>`).join('')}</div>
     ${c.link?`<div class="links" style="margin-top:24px"><a href="${c.link}" target="_blank" rel="noopener">View source →</a></div>`:''}`;
   dlg.showModal();
