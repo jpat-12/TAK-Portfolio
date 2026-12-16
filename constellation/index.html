@@ -1,0 +1,548 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap">
+<script>
+(function(){var t=null;try{t=localStorage.getItem('jp-theme')}catch(e){}
+if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
+document.documentElement.dataset.theme=t;
+if(/[?&]embed/.test(location.search))document.documentElement.classList.add('embed');
+addEventListener('message',function(e){if(e.origin===location.origin&&e.data&&e.data.theme)document.documentElement.dataset.theme=e.data.theme});
+addEventListener('storage',function(e){if(e.key==='jp-theme'&&e.newValue)document.documentElement.dataset.theme=e.newValue});})();
+</script>
+<style>
+  .embed,.embed body{min-height:0;background:var(--console)}
+  .embed .home{display:none}
+  .drawer:not(.open){box-shadow:none!important;visibility:hidden}
+  .embed body::before,.embed header,.embed section:not(:first-of-type),.embed footer,.embed .shead{display:none}
+  .embed .wrap{padding:0;max-width:none}
+  .embed section{margin:0}
+  .embed .console{border-radius:0;border:0}
+  .embed #stage{height:520px}
+  @media(max-width:640px){.embed #stage{height:440px}}
+  .home{display:inline-block;margin-top:22px;font-family:var(--mono);font-size:12px;letter-spacing:.12em;color:var(--muted)}
+</style>
+<title>Project Constellation · Jonathan Pattara</title>
+<style>
+  :root{
+    --bg:#E9E3D6; --bg2:#E1DACB; --panel:#F1ECE2; --panel2:#ECE6DA;
+    --line:rgba(19,35,58,.14); --line2:rgba(19,35,58,.28);
+    --grid:rgba(19,35,58,.045);
+    --amber:#8A6A1F; --amber-d:#6E5414; --hub:#B08A2E;
+    --cyan:#2C4A6E; --cyan-d:#13233A;
+    --text:#13233A; --muted:#4E525A; --faint:#6B6F76;
+    --live:#3E7D57; --active:#B08A2E; --plan:#A8452F; --docs:#2C4A6E; --arch:#8C8A84;
+    --edge:rgba(19,35,58,.16); --edge-dim:rgba(19,35,58,.04); --on-accent:#F1ECE2; --console:#F1ECE2; --drawer:#F1ECE2;
+    --mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+    --sans:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+    --serif:"Newsreader",Georgia,serif;
+  }
+  :root[data-theme="dark"]{
+    --bg:#0E1A2B; --bg2:#0E1A2B; --panel:#13233A; --panel2:#152740;
+    --line:rgba(169,179,193,.14); --line2:rgba(169,179,193,.26); --grid:rgba(169,179,193,.04);
+    --amber:#D3B163; --amber-d:#B08A2E; --hub:#D3B163;
+    --cyan:#8FB3D9; --cyan-d:#5E86B3;
+    --text:#ECE6D9; --muted:#A9B3C1; --faint:#7D8899;
+    --live:#6FBF8E; --active:#D3B163; --plan:#E08A6E; --docs:#8FB3D9; --arch:#6B7686;
+    --edge:rgba(169,179,193,.16); --edge-dim:rgba(169,179,193,.04); --on-accent:#0E1A2B; --console:#13233A; --drawer:#13233A;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{
+    background:var(--bg);
+    color:var(--text); font-family:var(--sans);
+    -webkit-font-smoothing:antialiased; line-height:1.5;
+    min-height:100vh;
+  }
+  body::before{
+    content:""; position:fixed; inset:0; pointer-events:none; z-index:0;
+    background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+    background-size:44px 44px;
+    mask-image:radial-gradient(ellipse 100% 80% at 50% 40%,#000 55%,transparent 100%);
+  }
+  .wrap{position:relative; z-index:1; max-width:1240px; margin:0 auto; padding:0 22px 90px}
+  .mono{font-family:var(--mono)}
+  .eyebrow{font-family:var(--mono); font-size:11px; letter-spacing:.28em; text-transform:uppercase; color:var(--amber); font-weight:600}
+  a{color:var(--cyan); text-decoration:none}
+  a:hover{text-decoration:underline}
+
+  /* ---------- HUD header ---------- */
+  header{position:relative; padding:34px 0 22px; border-bottom:1px solid var(--line)}
+  .brow{display:flex; justify-content:space-between; align-items:flex-start; gap:20px; flex-wrap:wrap}
+  h1{font-family:var(--serif); font-size:clamp(30px,4.6vw,52px); line-height:1.04; margin:12px 0 6px; font-weight:400; letter-spacing:-.01em; text-wrap:balance}
+  h1 .amp{color:var(--amber)}
+  .sub{color:var(--muted); max-width:60ch; font-size:15px}
+  .clock{font-family:var(--mono); text-align:right; font-size:12px; color:var(--muted); white-space:nowrap}
+  .clock b{display:block; font-size:22px; color:var(--text); letter-spacing:.06em; font-variant-numeric:tabular-nums}
+  .clock .zulu{color:var(--amber)}
+  .callsign{display:inline-flex; align-items:center; gap:8px; font-family:var(--mono); font-size:11px; letter-spacing:.18em; color:var(--faint); text-transform:uppercase}
+  .dot{width:8px;height:8px;border-radius:50%;background:var(--live)}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+  .dot{animation:pulse 2.4s ease-in-out infinite}
+
+  /* ---------- stat tiles ---------- */
+  .stats{display:grid; grid-template-columns:repeat(6,1fr); gap:10px; margin:22px 0 8px}
+  .tile{background:linear-gradient(180deg,var(--panel),var(--panel2)); border:1px solid var(--line); border-radius:9px; padding:14px 14px 12px; position:relative; overflow:hidden}
+  .tile::after{content:""; position:absolute; left:0; top:0; width:100%; height:2px; background:var(--accent,var(--faint)); opacity:.85}
+  .tile .n{font-family:var(--mono); font-size:30px; font-weight:700; line-height:1; font-variant-numeric:tabular-nums; color:var(--text)}
+  .tile .l{font-family:var(--mono); font-size:10px; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); margin-top:8px}
+  @media(max-width:820px){.stats{grid-template-columns:repeat(3,1fr)}}
+  @media(max-width:460px){.stats{grid-template-columns:repeat(2,1fr)}}
+
+  /* ---------- section ---------- */
+  section{margin-top:46px}
+  .shead{display:flex; align-items:baseline; gap:14px; margin-bottom:16px; border-bottom:1px solid var(--line); padding-bottom:10px}
+  .shead h2{font-size:15px; letter-spacing:.16em; text-transform:uppercase; font-family:var(--mono); font-weight:700; margin:0}
+  .shead .idx{font-family:var(--mono); font-size:12px; color:var(--amber)}
+  .shead .meta{margin-left:auto; font-family:var(--mono); font-size:11px; color:var(--faint); letter-spacing:.1em}
+
+  /* ---------- constellation ---------- */
+  .console{background:var(--console); border:1px solid var(--line2); border-radius:12px; overflow:hidden; box-shadow:none}
+  .console-bar{display:flex; align-items:center; gap:8px; padding:10px 14px; border-bottom:1px solid var(--line); font-family:var(--mono); font-size:11px; color:var(--muted); letter-spacing:.1em}
+  .console-bar .lamp{width:9px;height:9px;border-radius:50%;background:var(--hub)}
+  .console-bar .r{margin-left:auto; color:var(--faint)}
+  #stage{display:block; width:100%; height:600px; cursor:grab; touch-action:none}
+  #stage:active{cursor:grabbing}
+  @media(max-width:640px){#stage{height:440px}}
+  .legend{display:flex; flex-wrap:wrap; gap:14px 18px; padding:12px 16px; border-top:1px solid var(--line); font-family:var(--mono); font-size:11px; color:var(--muted)}
+  .legend .k{display:inline-flex; align-items:center; gap:7px; letter-spacing:.06em}
+  .swatch{width:10px;height:10px;border-radius:2px}
+  .swatch.hub{border-radius:50%}
+
+  /* ---------- controls ---------- */
+  .controls{display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin:16px 0 4px}
+  .search{flex:1; min-width:200px; display:flex; align-items:center; gap:8px; background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:9px 12px}
+  .search input{flex:1; background:none; border:0; color:var(--text); font-family:var(--mono); font-size:13px; outline:none}
+  .search input::placeholder{color:var(--faint)}
+  .search .pre{font-family:var(--mono); color:var(--amber); font-size:12px}
+  .chips{display:flex; gap:7px; flex-wrap:wrap}
+  .chip{font-family:var(--mono); font-size:11px; letter-spacing:.08em; text-transform:uppercase; padding:7px 12px; border-radius:20px; border:1px solid var(--line2); background:var(--panel); color:var(--muted); cursor:pointer; transition:.15s; user-select:none}
+  .chip:hover{border-color:var(--faint); color:var(--text)}
+  .chip[aria-pressed="true"]{background:var(--amber); border-color:var(--amber); color:var(--on-accent); font-weight:600}
+  .chip.st[aria-pressed="true"]{background:var(--c); border-color:var(--c); color:var(--on-accent)}
+
+  /* ---------- repo cards ---------- */
+  .grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(268px,1fr)); gap:12px}
+  .card{background:linear-gradient(180deg,var(--panel),var(--panel2)); border:1px solid var(--line); border-radius:10px; padding:15px 15px 13px; cursor:pointer; position:relative; transition:.16s; display:flex; flex-direction:column; gap:9px}
+  .card:hover{border-color:var(--line2); transform:translateY(-2px); box-shadow:0 16px 34px -22px rgba(19,35,58,.5)}
+  .card.dim{opacity:.16; filter:saturate(.4)}
+  .card .top{display:flex; align-items:center; gap:9px}
+  .card .stbar{position:absolute; left:0; top:12px; bottom:12px; width:3px; border-radius:3px; background:var(--c)}
+  .card h3{font-size:14.5px; margin:0; font-weight:700; letter-spacing:-.005em; padding-left:8px}
+  .card .plat{margin-left:auto; font-family:var(--mono); font-size:9.5px; letter-spacing:.1em; text-transform:uppercase; color:var(--faint); border:1px solid var(--line); padding:2px 6px; border-radius:5px}
+  .card p{margin:0; color:var(--muted); font-size:12.5px; line-height:1.5; padding-left:8px}
+  .card .foot{display:flex; align-items:center; gap:8px; padding-left:8px; margin-top:2px}
+  .pill{font-family:var(--mono); font-size:9.5px; letter-spacing:.08em; text-transform:uppercase; padding:3px 8px; border-radius:20px; color:var(--c); border:1px solid color-mix(in srgb,var(--c) 45%,transparent); background:color-mix(in srgb,var(--c) 12%,transparent)}
+  .card .hubs{font-family:var(--mono); font-size:10px; color:var(--faint); margin-left:auto; letter-spacing:.06em}
+
+  /* ---------- drawer ---------- */
+  .scrim{position:fixed; inset:0; background:rgba(14,26,43,.55); backdrop-filter:blur(2px); opacity:0; pointer-events:none; transition:.2s; z-index:40}
+  .scrim.open{opacity:1; pointer-events:auto}
+  .drawer{position:fixed; top:0; right:0; height:100%; width:min(440px,92vw); background:var(--drawer); border-left:1px solid var(--line2); transform:translateX(102%); transition:transform .28s cubic-bezier(.4,0,.1,1); z-index:41; display:flex; flex-direction:column; box-shadow:-30px 0 70px -30px rgba(0,0,0,.9)}
+  .drawer.open{transform:none}
+  .dhead{padding:20px 22px 16px; border-bottom:1px solid var(--line)}
+  .dhead .x{position:absolute; top:16px; right:18px; background:none; border:1px solid var(--line2); color:var(--muted); width:30px; height:30px; border-radius:7px; cursor:pointer; font-family:var(--mono); font-size:15px}
+  .dhead .x:hover{color:var(--text); border-color:var(--faint)}
+  .dbody{padding:18px 22px; overflow:auto; flex:1}
+  .drow{display:flex; gap:10px; font-family:var(--mono); font-size:12px; padding:9px 0; border-bottom:1px solid var(--line)}
+  .drow .k{color:var(--faint); width:92px; flex:none; letter-spacing:.08em; text-transform:uppercase; font-size:10.5px; padding-top:1px}
+  .drow .v{color:var(--text)}
+  .dbody .desc{color:var(--muted); font-size:14px; line-height:1.6; margin:4px 0 18px}
+  .taglist{display:flex; flex-wrap:wrap; gap:6px}
+  .tag{font-family:var(--mono); font-size:10.5px; color:var(--cyan); border:1px solid var(--line2); padding:3px 8px; border-radius:6px; background:color-mix(in srgb,var(--cyan) 8%,transparent)}
+  .glink{display:inline-flex; align-items:center; gap:8px; margin-top:20px; font-family:var(--mono); font-size:12px; letter-spacing:.08em; text-transform:uppercase; color:var(--on-accent); background:var(--amber); padding:10px 16px; border-radius:8px; font-weight:600}
+  .glink.local{background:none; color:var(--faint); border:1px dashed var(--line2)}
+
+  /* ---------- systems explainer ---------- */
+  .sys{display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:12px}
+  .syscard{background:linear-gradient(180deg,var(--panel),var(--panel2)); border:1px solid var(--line); border-radius:10px; padding:16px; border-top:2px solid var(--amber)}
+  .syscard h4{margin:0 0 4px; font-family:var(--mono); font-size:13px; letter-spacing:.06em; color:var(--amber)}
+  .syscard .cnt{font-family:var(--mono); font-size:10px; color:var(--faint); float:right}
+  .syscard p{margin:6px 0 0; color:var(--muted); font-size:12.5px; line-height:1.5}
+
+  /* ---------- task board ---------- */
+  .board{display:grid; grid-template-columns:1.3fr 1fr; gap:14px}
+  @media(max-width:760px){.board{grid-template-columns:1fr} .sys{grid-template-columns:1fr 1fr}}
+  @media(max-width:460px){.sys{grid-template-columns:1fr}}
+  .tasks{display:flex; flex-direction:column; gap:9px}
+  .task{display:flex; gap:12px; align-items:flex-start; background:linear-gradient(180deg,var(--panel),var(--panel2)); border:1px solid var(--line); border-left:3px solid var(--pc); border-radius:8px; padding:12px 14px}
+  .task .pr{font-family:var(--mono); font-size:9.5px; letter-spacing:.1em; text-transform:uppercase; color:var(--pc); flex:none; width:64px; padding-top:2px}
+  .task .tx{font-size:13px; color:var(--text); line-height:1.45}
+  .task .tx small{display:block; color:var(--faint); font-family:var(--mono); font-size:10.5px; margin-top:3px; letter-spacing:.05em}
+  .rollup{display:flex; flex-direction:column; gap:8px}
+  .bar{display:flex; align-items:center; gap:10px; font-family:var(--mono); font-size:11px}
+  .bar .lab{width:74px; flex:none; color:var(--muted); text-transform:uppercase; letter-spacing:.08em; font-size:10px}
+  .bar .track{flex:1; height:20px; background:var(--panel2); border:1px solid var(--line); border-radius:5px; overflow:hidden}
+  .bar .fill{height:100%; background:var(--bc); display:flex; align-items:center; padding-left:8px; color:var(--on-accent); font-weight:700; font-size:10px; min-width:22px}
+  footer{margin-top:56px; padding-top:20px; border-top:1px solid var(--line); font-family:var(--mono); font-size:11px; color:var(--faint); display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; letter-spacing:.06em}
+  @media(prefers-reduced-motion:reduce){*{animation:none!important; transition:none!important}}
+</style>
+
+<div class="wrap">
+  <a class="home" href="../">← JONATHAN PATTARA · HOME</a>
+  <header>
+    <div class="brow">
+      <div>
+        <span class="callsign"><span class="dot"></span>CALLSIGN · JPAT-12 · ILWG CIVIL AIR PATROL</span>
+        <h1>TAK Operations <span class="amp">//</span><br>Repository Command Console</h1>
+        <p class="sub">A live map of the tactical-awareness ecosystem — ATAK, WinTAK &amp; CloudTAK plugins, ArcGIS integrations, WMIRS tooling and streaming infrastructure. Drag the constellation, filter by system, tap a node for the dossier.</p>
+      </div>
+      <div class="clock">
+        <span class="zulu">ZULU</span><b id="zulu">--:--:--</b>
+        <span>LOCAL</span><b id="local" style="font-size:15px">--:--:--</b>
+      </div>
+    </div>
+    <div class="stats" id="stats"></div>
+  </header>
+
+  <section>
+    <div class="shead"><span class="idx">01</span><h2>Constellation</h2><span class="meta" id="cmeta">34 NODES · 6 SYSTEMS</span></div>
+    <div class="console">
+      <div class="console-bar"><span class="lamp"></span> LIVE LINK ANALYSIS <span class="r" id="hovertip">HOVER A NODE TO TRACE LINKS</span></div>
+      <canvas id="stage"></canvas>
+      <div class="legend">
+        <span class="k"><span class="swatch hub" style="background:var(--hub)"></span> System hub</span>
+        <span class="k"><span class="swatch" style="background:var(--live)"></span> Live</span>
+        <span class="k"><span class="swatch" style="background:var(--active)"></span> Active</span>
+        <span class="k"><span class="swatch" style="background:var(--plan)"></span> Planning</span>
+        <span class="k"><span class="swatch" style="background:var(--docs)"></span> Docs</span>
+        <span class="k"><span class="swatch" style="background:var(--arch)"></span> Archive</span>
+        <span class="k"><span class="swatch" style="background:var(--faint)"></span> Upstream fork</span>
+        <span class="k" style="margin-left:auto;color:var(--faint)">🔒 = private</span>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="shead"><span class="idx">02</span><h2>Repositories</h2><span class="meta" id="rcount"></span></div>
+    <div class="controls">
+      <div class="search"><span class="pre">grep&gt;</span><input id="q" placeholder="filter repositories…" autocomplete="off"></div>
+    </div>
+    <div class="controls">
+      <div class="chips" id="catchips"></div>
+      <div class="chips" id="statchips" style="margin-left:auto"></div>
+    </div>
+    <div class="grid" id="grid" style="margin-top:14px"></div>
+  </section>
+
+  <section>
+    <div class="shead"><span class="idx">03</span><h2>Shared Systems</h2><span class="meta">WHAT CONNECTS EVERYTHING</span></div>
+    <div class="sys" id="sys"></div>
+  </section>
+
+  <section>
+    <div class="shead"><span class="idx">04</span><h2>Status &amp; Tasking</h2><span class="meta">FROM TRACKER.DB</span></div>
+    <div class="board">
+      <div class="tasks" id="tasks"></div>
+      <div>
+        <div class="rollup" id="rollup"></div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <span>TAK-COMMAND-CONSOLE · GENERATED FROM LOCAL + REMOTE REPO SCAN</span>
+    <span id="fstamp"></span>
+  </footer>
+</div>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-hidden="true">
+  <div class="dhead">
+    <button class="x" id="dx" aria-label="Close">✕</button>
+    <span class="eyebrow" id="dcat">SYSTEM</span>
+    <h1 style="font-size:24px;margin:8px 0 0" id="dname">—</h1>
+  </div>
+  <div class="dbody" id="dbody"></div>
+</aside>
+
+<script>
+const HUBS = [
+  {id:'esri',    name:'ArcGIS / Esri', desc:'Feature Services, Survey123, QuickCapture & dashboards — the CAP data backbone map items flow into and out of.'},
+  {id:'tak',     name:'TAK Server',    desc:'The Cursor-on-Target bus every client and integration speaks to.'},
+  {id:'cap',     name:'CAP Ops',       desc:'Mission workflows: sorties, PLI, sit-reps, incident icons, ground & air teams.'},
+  {id:'wmirs',   name:'WMIRS',         desc:'CAP mission-management system — no official API, so reverse-engineered.'},
+  {id:'cloudtak',name:'CloudTAK',      desc:'In-browser TAK client the CAP web plugins extend.'},
+  {id:'video',   name:'Video',         desc:'Live tactical video (RTSP/RTMP/HLS) pushed into the map.'},
+  {id:'infra',   name:'Infrastructure',desc:'Servers, installers, hardening and deployment that host the whole stack.'},
+];
+const SC={live:'var(--live)',active:'var(--active)',plan:'var(--plan)',docs:'var(--docs)',arch:'var(--arch)',fork:'var(--faint)'};
+const SLBL={live:'Live',active:'Active',plan:'Planning',docs:'Docs',arch:'Archive',fork:'Upstream'};
+const G='https://github.com/', J=G+'jpat-12/', ORG=G+'Illinois-Wing-Team-Awearness-Kit/';
+
+const REPOS = [
+  // ---- ATAK plugins ----
+  {n:'FieldTAK (CAP v2)',cat:'ATAK Plugin',plat:'Java',v:'priv',st:'active',hubs:['esri','cap','tak'],tags:['Flagship','ArcGIS','GeoChat','CALTopo'],url:J+'ATAK-Plugin_FieldTAK_CAP-v2',d:'The flagship. A CAP-branded drop-down with 5 swipe tabs — incident icons, templated GeoChat, ArcGIS QuickCapture submission and CALTopo/SARTopo PLI. Bundles QuickCapture + FeatureLink + TAK-ICONS into one operator front-end.'},
+  {n:'QuickCapture',cat:'ATAK Plugin',plat:'Java',v:'pub',st:'live',hubs:['esri','cap'],tags:['v1.5.0','ArcGIS','QR','addFeatures'],url:J+'ATAK-Plugin-QuickCapture',d:'Renders ArcGIS QuickCapture project button-grids inside ATAK and submits addFeatures from the map. QR/deep-link loading, coded-value pickers, variable substitution.'},
+  {n:'FeatureLink',cat:'ATAK Plugin',plat:'Java',v:'priv',st:'live',hubs:['esri','tak'],tags:['ArcGIS','PLI','Radial menu','QR'],url:J+'ATAK-Plugin_FeatureLink',d:'Bridges ATAK ⇄ ArcGIS Feature Services: push map items to hosted layers, auto-stream PLI, fading breadcrumb history, radial-menu integration and QR credential share.'},
+  {n:'EFJohnson 5112',cat:'ATAK Plugin',plat:'Java',v:'pub',st:'active',hubs:['tak','cap'],tags:['P25','VHF','USB serial','CoT'],url:J+'ATAK-Plugin_EFJohnson',d:'Project CAP2026408 — CoT transport over VHF P25 packet data using an EF Johnson 5112 as an RF modem. No cloud, no subscription: radio + Android is the whole system.'},
+  {n:'OpenAtlas (ATAK)',cat:'ATAK Plugin',plat:'Java',v:'priv',st:'active',hubs:['tak'],tags:['FedData','Offline maps','TPC pipeline'],url:J+'ATAK-Plugin_OpenAtlas',d:'Offline map-data / FedData plugin, hardened against the TAK.gov Third-Party-Channel build pipeline.'},
+  {n:'Lost Person Behavior',cat:'ATAK Plugin',plat:'Java',v:'priv',st:'active',hubs:['cap','tak'],tags:['ISRID','Search theory','Multi-platform'],url:J+'TAK-Plugin-LostPersonBehavior',d:'Predicts search areas from Lost Person Behavior statistics (ISRID / Koester). Targets ATAK, WinTAK and CloudTAK for ILWG search-and-rescue planning.'},
+  {n:'ATAK VideoStreaming',cat:'ATAK Plugin',plat:'Java',v:'priv',st:'active',hubs:['video','tak'],tags:['Video','RTSP'],url:J+'ATAK_VideoStreamingPlugin',d:'Early ATAK live-video streaming plugin — the Android predecessor of the ICU video suite.'},
+  {n:'AirTAK / TAKFlight',cat:'ATAK Plugin',plat:'Java',v:'priv',st:'plan',hubs:['cap','tak'],tags:['Flight ops','Staged plan'],url:J+'ATAK-Plugin_AirTAK',d:'A staged development plan for a flight-operations plugin — decomposed into small independently-testable stages so the concept can be validated before volunteer hours are spent.'},
+  {n:'IEMA-Data',cat:'ATAK Plugin',plat:'HTML',v:'priv',st:'plan',hubs:['esri','cap'],tags:['Illinois','Data source'],url:J+'ATAK-Plugin_IEMA-Data',d:'Illinois Emergency Management Agency data-source research and integration for ATAK.'},
+  {n:'HowToGuide',cat:'Docs',plat:'Guide',v:'priv',st:'docs',hubs:['tak'],tags:['TAK.gov','TPC','Packaging'],url:J+'ATAK-Plugin_HowToGuide',d:'Reference: packaging ATAK plugins for the TAK.gov TPC build pipeline, and every failure mode encountered — good vs. failing submissions compared.'},
+  // ---- WinTAK plugins ----
+  {n:'WinTAK ICU (App)',cat:'WinTAK Plugin',plat:'C#',v:'priv',st:'active',hubs:['video'],tags:['Desktop app','OpenTAK_ICU port'],url:J+'WinTAK-ICU_StandaloneApp',d:'A Windows desktop video-streaming app for the TAK ecosystem, ported from OpenTAK_ICU (Android).'},
+  {n:'WinTAK VideoStream',cat:'WinTAK Plugin',plat:'C#',v:'priv',st:'active',hubs:['video','tak'],tags:['Video','WPF'],url:J+'WinTAK_Plugin-VideoStream',d:'WinTAK plugin that publishes and consumes live video streams directly in the map.'},
+  {n:'WinTAK OpenAtlas',cat:'WinTAK Plugin',plat:'C#',v:'priv',st:'active',hubs:['tak'],tags:['Offline maps','FedData'],url:J+'WinTAK-Plugin_OpenAtlas',d:'The WinTAK port of the OpenAtlas offline map-data plugin.'},
+  {n:'ImageFolderSync',cat:'WinTAK Plugin',plat:'C#',v:'pub',st:'live',hubs:['esri','tak'],tags:['GPS photos','DataSync','Markers'],url:J+'WinTAK_Plugin-ImageFolderSync',d:'Watches a folder for GPS-tagged photos and auto-plots them as WinTAK map markers, with broadcast or contact/DataSync-mission targeting.'},
+  {n:'WinTAK Template',cat:'WinTAK Plugin',plat:'C#',v:'pub',st:'fork',hubs:['tak'],tags:['MEF','WPF','≥4.9'],url:J+'WinTAK-PluginTemplate',d:'Upstream MEF-based plugin template for WinTAK ≥ 4.9 — the reference scaffold for the WinTAK plugins here.'},
+  // ---- CloudTAK / Web ----
+  {n:'StatusBoard CAP',cat:'CloudTAK / Web',plat:'Vue/TS',v:'priv',st:'active',hubs:['cloudtak','cap','tak'],tags:['Vue','Reactive store','CoT'],url:J+'CloudTAK-Plugin_StatusBoard_CAP',d:'Replaces ILWG\'s shared "Status Board" Google Sheet with a live, role-based, CoT-aware mission board. One reactive store; At-A-Glance and IC dashboards are computed views.'},
+  {n:'CommandTAK — CAP C3',cat:'CloudTAK / Web',plat:'Vue/TS',v:'priv',st:'active',hubs:['cloudtak','wmirs','cap'],tags:['WMIRS','C3','Roster/Sorties'],url:J+'CloudTAK-Plugin_CommandTAK_CAP',d:'CAP C3 — surfaces live WMIRS data (personnel roster, air & ground sorties, comm log, unit log, mission files) directly inside CloudTAK.'},
+  {n:'CloudTAK Plugin Dev',cat:'CloudTAK / Web',plat:'TypeScript',v:'pub',st:'docs',hubs:['cloudtak'],tags:['Scaffold','Reference'],url:J+'CloudTAK-Plugin_Development',d:'A practical guide, reference and working scaffold for building CloudTAK plugins — the toolkit the CAP CloudTAK plugins are built on.'},
+  {n:'FeatureLink DisplayConfig',cat:'CloudTAK / Web',plat:'Web App',v:'pub',st:'live',hubs:['esri'],tags:['Symbology','QR export','Pages'],url:'https://jpat-12.github.io/FeatureLink-DisplayConfig/',d:'Web app to author symbology/labels/popups for FeatureLink exports, with live QR export. Hosted on GitHub Pages.'},
+  {n:'EsriDashboard Suite',cat:'CloudTAK / Web',plat:'Web',v:'priv',st:'active',hubs:['esri','cloudtak'],tags:['ArcGIS','Dashboards'],url:J+'TAK-PluginSuite-EsriDashboard',d:'A TAK plugin suite bringing ArcGIS dashboards into the TAK client.'},
+  // ---- Integrations & backends ----
+  {n:'TAK-Esri Integration',cat:'Integration',plat:'Node-RED',v:'pub',st:'live',hubs:['esri','tak'],tags:['Survey123','CoT','YouTube'],url:J+'TeamAwearnessKit-Esri-Integration',d:'The Survey123 ⇄ TAK bridge: Survey123 → CoT → TAK, and TAK CoT → ArcGIS feature layer. Includes a YouTube walkthrough. (Local Node-RED-only port also exists.)'},
+  {n:'CoT Gen/Broadcast',cat:'Integration',plat:'Shell',v:'pub',st:'arch',hubs:['esri','tak'],tags:['Deprecated','Superseded'],url:J+'CoT-Generation-Broadcast',d:'Deprecated CoT generator/broadcaster — superseded by the TAK-Esri Integration.'},
+  {n:'TAK-SLACK',cat:'Integration',plat:'Backend',v:'priv',st:'active',hubs:['tak'],tags:['Slack','Bridge'],url:J+'TAK-SLACK',d:'Bridges TAK events into Slack for off-map notification and coordination.'},
+  {n:'WMIRS-Auth',cat:'Integration',plat:'Python',v:'priv',st:'active',hubs:['wmirs','cap'],tags:['eServices','2FA','Reverse-eng'],url:J+'WMIRS-Auth',d:'Log in with CAP eServices + 2FA and mirror WMIRS. Since no official REST API exists, this reverse-engineers the auth + data landscape.'},
+  {n:'ILWG-WMIRS',cat:'Integration',plat:'HTML',v:'priv',st:'active',hubs:['wmirs','cap'],tags:['ILWG','Mirror'],url:J+'ILWG-WMIRS',d:'ILWG-specific WMIRS mirror / interface layer.'},
+  {n:'DailySitReps',cat:'Integration',plat:'Automation',v:'priv',st:'plan',hubs:['wmirs','cap'],tags:['Sit-reps','Automation'],url:J+'DailySitReps',d:'Automated daily situation reports from mission data.'},
+  {n:'CAP ImageViewer DL',cat:'Integration',plat:'Python',v:'priv',st:'live',hubs:['esri','cap'],tags:['ArcGIS','Attachments','Bulk DL'],url:J+'CAP-ImageViewerDownload',d:'Script to bulk-download ArcGIS mission imagery — attachments and URL fields — filtered by mission, with predictable flat-file naming.'},
+  // ---- Infrastructure ----
+  {n:'infra-TAK',cat:'Infrastructure',plat:'Python',v:'pub',st:'live',hubs:['infra','tak'],tags:['One-click','Ubuntu/RHEL/ARM','fork'],url:J+'infra-TAK',d:'One-clone TAK-server infrastructure platform: TAK Server + Authentik + TAK Portal + CloudTAK + MediaMTX + Node-RED with automated LDAP/SSL/QR. The deployment ILWG runs.'},
+  {n:'VISTA Server',cat:'Infrastructure',plat:'HTML',v:'priv',st:'live',hubs:['video','infra','tak'],tags:['HLS','MediaMTX','WebTAK'],url:ORG+'VISTA_Server',d:'Visual Information Streaming for Tactical Analysis — authenticated HLS video for ILWG via MediaMTX + Flask/Gunicorn, integrated with WebTAK. (Illinois-Wing org.)'},
+  {n:'ILWG TAK Impl.',cat:'Infrastructure',plat:'Docs',v:'priv',st:'docs',hubs:['infra','tak'],tags:['ILWG','Deployment'],url:ORG+'IIllinoisWing-TAKImplementation',d:'ILWG\'s TAK deployment configuration and implementation notes. (Illinois-Wing org.)'},
+  {n:'TAKSERVER-INSTALL',cat:'Infrastructure',plat:'Shell',v:'pub',st:'arch',hubs:['infra'],tags:['CentOS7','Legacy'],url:J+'TAKSERVER-INSTALL',d:'A CentOS7 auto-installer for TAK Server — an earlier bare-metal approach, now superseded by infra-TAK.'},
+  {n:'PluginSuite ICU',cat:'Infrastructure',plat:'ATAK+WinTAK',v:'pub',st:'active',hubs:['video','tak'],tags:['Video','Cross-platform'],url:J+'TAK-PluginSuite-ICU_VideoStreamer',d:'The ICU video-streamer suite spanning both ATAK and WinTAK clients.'},
+  {n:'grapheneOS_cap',cat:'Infrastructure',plat:'Config',v:'priv',st:'active',hubs:['cap','infra'],tags:['GrapheneOS','Hardening'],url:J+'grapheneOS_cap',d:'GrapheneOS hardening / provisioning for CAP-issued Android field devices.'},
+  // ---- Assets ----
+  {n:'TAK-ICONS',cat:'Assets',plat:'Iconsets',v:'pub',st:'live',hubs:['esri','cap'],tags:['CAP incidents','Iconsets'],url:J+'TAK-ICONS',d:'CAP incident + user iconsets consumed by FieldTAK and DisplayConfig.'},
+  {n:'CAP Incident Icons',cat:'Assets',plat:'Iconsets',v:'pub',st:'live',hubs:['cap'],tags:['Original set','2023'],url:J+'CAP-Incident_Icons',d:'The original CAP incident icon set — ancestor of TAK-ICONS.'},
+  // ---- Docs / misc ----
+  {n:'TeamAwearnessKit',cat:'Docs',plat:'HTML',v:'pub',st:'docs',hubs:['tak'],tags:['Overview','Site'],url:J+'TeamAwearnessKit',d:'A TAK overview / landing site.'},
+  {n:'Arma3-Mods',cat:'Docs',plat:'Guide',v:'local',st:'docs',hubs:[],tags:['Arma 3','Side project'],url:null,d:'A practical Arma 3 modding guide — an unrelated side project (local only).'},
+  // ---- Upstream / vendored forks ----
+  {n:'CloudTAK',cat:'Upstream',plat:'TypeScript',v:'pub',st:'fork',hubs:['cloudtak','infra'],tags:['fork','AWS','Platform'],url:J+'CloudTAK',d:'Upstream full-featured in-browser TAK client (AWS) that the CAP CloudTAK plugins extend.'},
+  {n:'goatak',cat:'Upstream',plat:'Go',v:'pub',st:'fork',hubs:['tak'],tags:['fork','Server/Client'],url:J+'goatak',d:'Upstream fast & simple Go ATAK/CivTAK server and client.'},
+  {n:'pytak',cat:'Upstream',plat:'Python',v:'pub',st:'fork',hubs:['tak'],tags:['fork','Library'],url:J+'pytak',d:'Upstream Python package for rapid TAK integration — used by the Python backends here.'},
+  {n:'TAK-Portal',cat:'Upstream',plat:'EJS',v:'pub',st:'fork',hubs:['infra'],tags:['fork','Authentik','Certs'],url:J+'TAK-Portal',d:'Upstream user-management portal integrating Authentik + TAK Server (bundled by infra-TAK).'},
+  {n:'Meshtastic Bridge',cat:'Upstream',plat:'JavaScript',v:'pub',st:'fork',hubs:['tak'],tags:['fork','MQTT','Node-RED'],url:J+'Mestastic-Tak-Bridge',d:'Upstream bridge showing Meshtastic devices in the TAK ecosystem via MQTT + Node-RED.'},
+  {n:'tak-cad',cat:'Upstream',plat:'Java',v:'pub',st:'fork',hubs:['tak'],tags:['fork','Dispatch'],url:J+'tak-cad',d:'Upstream ATAK plugin adding Computer-Aided Dispatch for public-safety operations.'},
+];
+
+// PUBLIC BUILD: private repos are shown but not linked out (avoid 404s / exposing private URLs)
+REPOS.forEach(r=>{ if(r.v==='priv') r.url=null; });
+
+const TASKS = [
+  {pr:'Critical',c:'plan',t:'CAP TAK Classroom Training — Admin',meta:'PLANNING · DUE 2026-06-30'},
+  {pr:'High',c:'active',t:'QuickCapture 5.7 Zip',meta:'REVIEW · DUE 2026-07-01'},
+  {pr:'High',c:'plan',t:'StatusBoard: refresh TV view every 10s + write .md of next 40 improvements',meta:'PLANNING · CloudTAK-Plugin_StatusBoard_CAP'},
+  {pr:'Medium',c:'active',t:'StatusBoard: read aloud new unit / "command" entries, delegated per person',meta:'PLANNING · Voice / TTS'},
+];
+
+/* ---------- stats ---------- */
+const byStat = st => REPOS.filter(r=>r.st===st).length;
+const statTiles=[
+  {n:REPOS.length,l:'Repositories',a:'var(--amber)'},
+  {n:HUBS.length,l:'Systems',a:'var(--cyan)'},
+  {n:REPOS.filter(r=>r.v==='priv').length,l:'Private',a:'var(--plan)'},
+  {n:byStat('live'),l:'Live',a:'var(--live)'},
+  {n:byStat('active'),l:'Active',a:'var(--active)'},
+  {n:byStat('fork'),l:'Upstream',a:'var(--faint)'},
+];
+document.getElementById('stats').innerHTML=statTiles.map(t=>
+  `<div class="tile" style="--accent:${t.a}"><div class="n">${t.n}</div><div class="l">${t.l}</div></div>`).join('');
+document.getElementById('cmeta').textContent=`${REPOS.length+HUBS.length} NODES · ${HUBS.length} SYSTEMS`;
+
+/* ---------- systems ---------- */
+document.getElementById('sys').innerHTML=HUBS.map(h=>{
+  const c=REPOS.filter(r=>r.hubs.includes(h.id)).length;
+  return `<div class="syscard"><span class="cnt">${c} repos</span><h4>${h.name}</h4><p>${h.desc}</p></div>`;
+}).join('');
+
+/* ---------- tasks + rollup ---------- */
+document.getElementById('tasks').innerHTML=TASKS.map(t=>
+  `<div class="task" style="--pc:${SC[t.c]}"><span class="pr">${t.pr}</span><span class="tx">${t.t}<small>${t.meta}</small></span></div>`).join('');
+const maxc=Math.max(...Object.keys(SLBL).map(byStat));
+document.getElementById('rollup').innerHTML=Object.keys(SLBL).map(st=>{
+  const c=byStat(st), w=Math.max(8,Math.round(c/maxc*100));
+  return `<div class="bar"><span class="lab">${SLBL[st]}</span><div class="track"><div class="fill" style="--bc:${SC[st]};width:${w}%">${c}</div></div></div>`;
+}).join('');
+
+/* ---------- filter chips ---------- */
+const CATS=[...new Set(REPOS.map(r=>r.cat))];
+let activeCat=null, activeStat=null, query='';
+const catchips=document.getElementById('catchips');
+catchips.innerHTML=`<span class="chip" data-cat="" aria-pressed="true">All</span>`+
+  CATS.map(c=>`<span class="chip" data-cat="${c}" aria-pressed="false">${c}</span>`).join('');
+const statchips=document.getElementById('statchips');
+statchips.innerHTML=Object.keys(SLBL).map(s=>`<span class="chip st" data-stat="${s}" style="--c:${SC[s]}" aria-pressed="false">${SLBL[s]}</span>`).join('');
+
+catchips.addEventListener('click',e=>{const c=e.target.closest('.chip'); if(!c)return;
+  activeCat=c.dataset.cat||null;
+  [...catchips.children].forEach(x=>x.setAttribute('aria-pressed', (x.dataset.cat||null)===activeCat));
+  render();});
+statchips.addEventListener('click',e=>{const c=e.target.closest('.chip'); if(!c)return;
+  activeStat = activeStat===c.dataset.stat ? null : c.dataset.stat;
+  [...statchips.children].forEach(x=>x.setAttribute('aria-pressed', x.dataset.stat===activeStat));
+  render();});
+document.getElementById('q').addEventListener('input',e=>{query=e.target.value.toLowerCase(); render();});
+
+/* ---------- repo cards ---------- */
+const grid=document.getElementById('grid');
+function matches(r){
+  if(activeCat && r.cat!==activeCat) return false;
+  if(activeStat && r.st!==activeStat) return false;
+  if(query){ const hay=(r.n+' '+r.cat+' '+r.d+' '+r.tags.join(' ')).toLowerCase(); if(!hay.includes(query)) return false; }
+  return true;
+}
+grid.innerHTML=REPOS.map((r,i)=>`
+  <article class="card" data-i="${i}" style="--c:${SC[r.st]}">
+    <span class="stbar"></span>
+    <div class="top"><h3>${r.v==='priv'?'🔒 ':''}${r.n}</h3><span class="plat">${r.plat}</span></div>
+    <p>${r.d.length>120?r.d.slice(0,118)+'…':r.d}</p>
+    <div class="foot"><span class="pill">${SLBL[r.st]}</span><span class="hubs">${r.hubs.map(h=>h.toUpperCase()).join(' · ')||'STANDALONE'}</span></div>
+  </article>`).join('');
+function render(){
+  let shown=0;
+  [...grid.children].forEach(el=>{const ok=matches(REPOS[+el.dataset.i]); el.classList.toggle('dim',!ok); if(ok)shown++;});
+  document.getElementById('rcount').textContent=`${shown} / ${REPOS.length} SHOWN`;
+  if(sim) sim.setFilter(matches);
+}
+grid.addEventListener('click',e=>{const c=e.target.closest('.card'); if(c) openDrawer(REPOS[+c.dataset.i]);});
+
+/* ---------- drawer ---------- */
+const drawer=document.getElementById('drawer'), scrim=document.getElementById('scrim');
+function openDrawer(r){
+  document.getElementById('dcat').textContent=r.cat.toUpperCase();
+  document.getElementById('dname').textContent=r.n;
+  const hubNames=r.hubs.map(id=>HUBS.find(h=>h.id===id).name).join(', ')||'Standalone';
+  document.getElementById('dbody').innerHTML=`
+    <p class="desc">${r.d}</p>
+    <div class="drow"><span class="k">Status</span><span class="v" style="color:${SC[r.st]}">${SLBL[r.st]}</span></div>
+    <div class="drow"><span class="k">Access</span><span class="v">${r.v==='priv'?'🔒 Private':r.v==='local'?'Local only':'Public'}</span></div>
+    <div class="drow"><span class="k">Platform</span><span class="v">${r.plat}</span></div>
+    <div class="drow"><span class="k">Category</span><span class="v">${r.cat}</span></div>
+    <div class="drow"><span class="k">Systems</span><span class="v">${hubNames}</span></div>
+    <div class="drow" style="border:0;padding-bottom:2px"><span class="k">Stack</span><span class="v"><div class="taglist">${r.tags.map(t=>`<span class="tag">${t}</span>`).join('')}</div></span></div>
+    ${r.url?`<a class="glink" href="${r.url}" target="_blank" rel="noopener">Open on GitHub ↗</a>`:(r.v==='priv'?`<span class="glink local">🔒 Private / internal — not publicly linked</span>`:`<span class="glink local">Local — no public remote</span>`)}`;
+  drawer.classList.add('open'); drawer.setAttribute('aria-hidden','false'); scrim.classList.add('open');
+}
+function closeDrawer(){drawer.classList.remove('open'); drawer.setAttribute('aria-hidden','true'); scrim.classList.remove('open');}
+document.getElementById('dx').onclick=closeDrawer; scrim.onclick=closeDrawer;
+addEventListener('keydown',e=>{if(e.key==='Escape')closeDrawer();});
+
+/* ================= CONSTELLATION ================= */
+const cvs=document.getElementById('stage'), ctx=cvs.getContext('2d');
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let sim=null;
+function css(v){return getComputedStyle(document.documentElement).getPropertyValue(v).trim();}
+
+class Sim{
+  constructor(){
+    this.nodes=[]; this.edges=[]; this.hoverId=null; this.filterFn=null;
+    HUBS.forEach((h,i)=>{const a=i/HUBS.length*Math.PI*2;
+      this.nodes.push({id:'H'+h.id,hub:true,ref:h,r:16,x:Math.cos(a)*120,y:Math.sin(a)*90,vx:0,vy:0});});
+    REPOS.forEach((r,i)=>{const a=i/REPOS.length*Math.PI*2;
+      const nd={id:'R'+i,hub:false,ref:r,idx:i,r:7,x:Math.cos(a)*260+(Math.random()*40-20),y:Math.sin(a)*200+(Math.random()*40-20),vx:0,vy:0,vis:true};
+      this.nodes.push(nd);
+      r.hubs.forEach(hid=>this.edges.push([nd.id,'H'+hid]));});
+    this.map={}; this.nodes.forEach(n=>this.map[n.id]=n);
+    this.resize();
+  }
+  setFilter(fn){this.filterFn=fn; this.nodes.forEach(n=>{if(!n.hub) n.vis=fn(n.ref);});}
+  resize(){
+    const dpr=Math.min(2,devicePixelRatio||1); const rect=cvs.getBoundingClientRect();
+    this.W=rect.width; this.H=rect.height;
+    cvs.width=rect.width*dpr; cvs.height=rect.height*dpr; ctx.setTransform(dpr,0,0,dpr,0,0);
+  }
+  step(){
+    const cx=this.W/2, cy=this.H/2, N=this.nodes;
+    for(let i=0;i<N.length;i++){const a=N[i];
+      for(let j=i+1;j<N.length;j++){const b=N[j];
+        let dx=a.x-b.x, dy=a.y-b.y, d2=dx*dx+dy*dy||0.01; if(d2<62000){
+          const d=Math.sqrt(d2); const f=(a.hub||b.hub?3200:1500)/d2;
+          const ux=dx/d, uy=dy/d; a.vx+=ux*f; a.vy+=uy*f; b.vx-=ux*f; b.vy-=uy*f;}}}
+    for(const[u,v]of this.edges){const a=this.map[u], b=this.map[v];
+      let dx=b.x-a.x, dy=b.y-a.y, d=Math.hypot(dx,dy)||0.01; const target=118; const f=(d-target)*0.008;
+      const ux=dx/d, uy=dy/d; a.vx+=ux*f; a.vy+=uy*f; b.vx-=ux*f; b.vy-=uy*f;}
+    for(const n of N){
+      n.vx+=(cx-n.x)*(n.hub?0.004:0.0016); n.vy+=(cy-n.y)*(n.hub?0.004:0.0016);
+      n.vx*=0.86; n.vy*=0.86;
+      const sp=Math.hypot(n.vx,n.vy); if(sp>3){n.vx=n.vx/sp*3; n.vy=n.vy/sp*3;}
+      if(n!==this.drag){n.x+=n.vx; n.y+=n.vy;}
+      n.x=Math.max(n.r+6,Math.min(this.W-n.r-6,n.x)); n.y=Math.max(n.r+6,Math.min(this.H-n.r-6,n.y));
+    }
+  }
+  neighbors(id){const s=new Set(); for(const[u,v]of this.edges){if(u===id)s.add(v); if(v===id)s.add(u);} return s;}
+  draw(){
+    ctx.clearRect(0,0,this.W,this.H);
+    const hov=this.hoverId, near=hov?this.neighbors(hov):null;
+    // edges
+    for(const[u,v]of this.edges){const a=this.map[u], b=this.map[v];
+      const on=hov&&(u===hov||v===hov);
+      const dim=(a.vis===false)||(b.vis===false);
+      ctx.beginPath(); ctx.moveTo(a.x,a.y); ctx.lineTo(b.x,b.y);
+      ctx.strokeStyle= on?css('--cyan'):(dim?css('--edge-dim'):css('--edge'));
+      ctx.lineWidth=on?1.6:1; ctx.stroke();
+      if(on){ // moving pulse
+        const t=(performance.now()/900)%1; const px=a.x+(b.x-a.x)*t, py=a.y+(b.y-a.y)*t;
+        ctx.beginPath(); ctx.arc(px,py,2.2,0,7); ctx.fillStyle='var(--cyan)'; ctx.fillStyle=css('--cyan'); ctx.fill();}
+    }
+    // nodes
+    for(const n of this.nodes){
+      const faded=(n.vis===false)|| (hov&&n.id!==hov&&near&&!near.has(n.id));
+      ctx.globalAlpha=faded?0.16:1;
+      if(n.hub){
+        ctx.beginPath(); ctx.arc(n.x,n.y,n.r+(n.id===hov?4:0),0,7);
+        const g=ctx.createRadialGradient(n.x,n.y,2,n.x,n.y,n.r+8);
+        g.addColorStop(0,css('--hub')); g.addColorStop(1,'rgba(176,138,46,0)');
+        ctx.fillStyle=g; ctx.fill();
+        ctx.beginPath(); ctx.arc(n.x,n.y,5,0,7); ctx.fillStyle=css('--hub'); ctx.fill();
+        ctx.font='500 10px "JetBrains Mono",ui-monospace,monospace'; ctx.fillStyle=css('--amber'); ctx.textAlign='center';
+        ctx.fillText(n.ref.name.toUpperCase(), n.x, n.y+n.r+13);
+      } else {
+        const col=css(SC[n.ref.st].slice(4,-1));
+        ctx.beginPath(); ctx.arc(n.x,n.y,n.r+(n.id===hov?3:0),0,7);
+        ctx.fillStyle=col; ctx.fill();
+        ctx.strokeStyle=css('--console'); ctx.lineWidth=1.5; ctx.stroke();
+        if(n.id===hov || (hov&&near&&near.has(n.id))){
+          ctx.font='500 10px "JetBrains Mono",ui-monospace,monospace'; ctx.fillStyle=css('--text'); ctx.textAlign='center';
+          ctx.fillText(n.ref.n, n.x, n.y+n.r+12);
+        }
+      }
+      ctx.globalAlpha=1;
+    }
+  }
+  loop(){this.step(); this.draw(); this._raf=requestAnimationFrame(()=>this.loop());}
+  start(){if(reduce){for(let i=0;i<260;i++)this.step(); this.draw();} else this.loop();}
+  pick(x,y){let best=null,bd=1e9; for(const n of this.nodes){const d=Math.hypot(n.x-x,n.y-y); if(d<n.r+8&&d<bd){bd=d;best=n;}} return best;}
+}
+
+function initSim(){
+  sim=new Sim(); sim.setFilter(matches); sim.start();
+  const pos=e=>{const r=cvs.getBoundingClientRect(); const t=e.touches?e.touches[0]:e; return {x:t.clientX-r.left,y:t.clientY-r.top};};
+  const tip=document.getElementById('hovertip');
+  function hover(e){const{x,y}=pos(e); const n=sim.pick(x,y);
+    sim.hoverId=n?n.id:null; cvs.style.cursor=n?'pointer':'grab';
+    tip.textContent = n ? (n.hub? `SYSTEM · ${n.ref.name.toUpperCase()} · ${REPOS.filter(r=>r.hubs.includes(n.ref.id)).length} LINKS` : `${n.ref.n.toUpperCase()} · ${SLBL[n.ref.st].toUpperCase()}`) : 'HOVER A NODE TO TRACE LINKS';
+  }
+  cvs.addEventListener('mousemove',e=>{if(!sim.drag)hover(e); else{const{x,y}=pos(e); sim.drag.x=x; sim.drag.y=y; sim.drag.vx=sim.drag.vy=0;}});
+  cvs.addEventListener('mousedown',e=>{const{x,y}=pos(e); const n=sim.pick(x,y); if(n){sim.drag=n; sim.hoverId=n.id;}});
+  addEventListener('mouseup',()=>{if(sim)sim.drag=null;});
+  cvs.addEventListener('click',e=>{const{x,y}=pos(e); const n=sim.pick(x,y); if(n&&!n.hub&&Math.hypot(n.vx,n.vy)<2)openDrawer(n.ref);});
+  cvs.addEventListener('touchstart',e=>{const{x,y}=pos(e); const n=sim.pick(x,y); if(n){sim.drag=n; sim.hoverId=n.id; hover(e); if(!n.hub)openDrawer(n.ref);}},{passive:true});
+  cvs.addEventListener('touchmove',e=>{if(sim.drag){const{x,y}=pos(e); sim.drag.x=x; sim.drag.y=y; sim.drag.vx=sim.drag.vy=0;}},{passive:true});
+  addEventListener('touchend',()=>{if(sim)sim.drag=null;});
+  let rt; addEventListener('resize',()=>{clearTimeout(rt); rt=setTimeout(()=>sim.resize(),150);});
+}
+
+/* ---------- clock ---------- */
+function tick(){
+  const now=new Date();
+  const z=now.toISOString().slice(11,19);
+  document.getElementById('zulu').textContent=z;
+  document.getElementById('local').textContent=now.toTimeString().slice(0,8);
+}
+setInterval(tick,1000); tick();
+document.getElementById('fstamp').textContent='STAMP '+new Date().toISOString().slice(0,10).replace(/-/g,'.');
+document.getElementById('rcount').textContent=`${REPOS.length} / ${REPOS.length} SHOWN`;
+
+initSim();
+</script>

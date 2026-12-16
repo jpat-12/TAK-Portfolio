@@ -1,0 +1,375 @@
+{
+  "TAK-PluginSuite-ATAK_ICU": {
+    "id": "icu-atak",
+    "name": "TAK-PluginSuite-ATAK_ICU",
+    "description": "Turns a TAK device's own camera into a live video source on the map, with no drone or external datalink. Two native implementations: ATAK-ICU (Java, Camera2 + hardware H.264, RTSP/RTMP/SRT transports) and WinTAK-ICU (C#, FFmpeg camera or screen share).",
+    "highlight": "3,300+ release downloads across 9 releases. The most-used tool in the suite.",
+    "context": "personal",
+    "role": "Sole Developer",
+    "year": "2026",
+    "status": "active",
+    "demo": "",
+    "platforms": [
+      "ATAK",
+      "WinTAK"
+    ],
+    "tags": [
+      "Java",
+      "UAS",
+      "drone",
+      "GCS",
+      "reverse engineering",
+      "SDK"
+    ],
+    "order": 1
+  },
+  "TAK-PluginSuite-FeatureLink": {
+    "id": "featurelink",
+    "name": "TAK-PluginSuite-FeatureLink",
+    "description": "Bidirectional bridge between Esri ArcGIS Feature Services and the TAK ecosystem. Pushes CoT to ArcGIS feature layers, writes PLI tracks back from feature layers to TAK. Full platform coverage: ATAK 5.6/5.7, WinTAK 5.6/5.7, CloudTAK, and TAK Portal.",
+    "highlight": "One feature service, visible and editable from ATAK, WinTAK, CloudTAK and ArcGIS at once. Grew out of the TAK-Esri Integration. 100+ commits, 2 releases.",
+    "context": "personal",
+    "role": "Sole Developer",
+    "year": "2026",
+    "status": "active",
+    "demo": "",
+    "platforms": [
+      "ATAK",
+      "WinTAK",
+      "CloudTAK"
+    ],
+    "tags": [
+      "Java",
+      "C#",
+      "Vue 3",
+      "Esri",
+      "ArcGIS",
+      "feature service",
+      "CoT",
+      "PLI",
+      "bidirectional sync"
+    ],
+    "order": 2
+  },
+  "TAK-PluginSuite-CrowdCAD": {
+    "manual": true,
+    "id": "crowdcad",
+    "name": "TAK-PluginSuite-CrowdCAD",
+    "description": "Crowd-sourced CAD bridge with ATAK, CloudTAK, WinTAK and WebTAK clients for event dispatch. Built for IU football medical operations: responders on ATAK, dispatchers on WinTAK and CloudTAK, CoT-linked.",
+    "highlight": "Operational at IU home games: ATAK-equipped medical responders dispatched live from the TAK COP.",
+    "context": "personal",
+    "role": "Sole Developer",
+    "year": "2026",
+    "status": "active",
+    "order": 3,
+    "url": "",
+    "demo": "",
+    "platforms": [
+      "ATAK",
+      "CloudTAK",
+      "WinTAK",
+      "WebTAK"
+    ],
+    "tags": [
+      "Java",
+      "Vue 3",
+      "Node-RED",
+      "CoT",
+      "CAD",
+      "dispatch",
+      "event medical"
+    ]
+  },
+  "TeamAwearnessKit-Esri-Integration": {
+    "id": "tak-esri",
+    "name": "TeamAwearnessKit-Esri-Integration",
+    "description": "Survey123 submissions become CoT on a TAK Server, and TAK unit and point messages are logged back to an ArcGIS Online feature layer. Node-RED flows, Ubuntu setup scripts and a YouTube walkthrough.",
+    "highlight": "Precursor to FeatureLink: the original Survey123 ⇄ TAK bridge, and the most-forked repo in the set.",
+    "context": "cap",
+    "role": "Sole Developer",
+    "year": "2025",
+    "status": "legacy",
+    "order": 4,
+    "demo": "https://youtu.be/H09OvsmY5X0",
+    "platforms": [
+      "TAK Server",
+      "ArcGIS"
+    ],
+    "tags": [
+      "Node-RED",
+      "Survey123",
+      "ArcGIS",
+      "CoT",
+      "Shell"
+    ],
+    "precursor_of": "featurelink"
+  },
+  "ATAK-Plugin-QuickCapture": {
+    "id": "quickcapture",
+    "name": "ATAK-Plugin-QuickCapture",
+    "description": "Quick feature capture and sync to ArcGIS feature services from ATAK. QR-code project templates, photo attachments, CalTopo integration, and bidirectional ArcGIS sync with offline support.",
+    "highlight": "ArcGIS QuickCapture button grids inside ATAK. 6 stars, 3 releases.",
+    "context": "personal",
+    "role": "Sole Developer",
+    "year": "2025",
+    "status": "active",
+    "demo": "",
+    "platforms": [
+      "ATAK"
+    ],
+    "tags": [
+      "Java",
+      "Esri",
+      "ArcGIS",
+      "CalTopo",
+      "QR code",
+      "offline sync",
+      "photo attachments"
+    ],
+    "order": 5
+  },
+  "InfraTAK-Module-MigrateAuthentik": {
+    "id": "infratak-migrate-authentik",
+    "name": "InfraTAK-Module-MigrateAuthentik",
+    "description": "infra-TAK module for migrating Authentik SSO configurations between versions or instances. Automates the transition of authentication flows, users, groups, and applications.",
+    "highlight": "Automates the painful Authentik migration process for TAK infrastructure operators upgrading SSO stacks.",
+    "context": "personal",
+    "role": "Sole Developer",
+    "year": "2026",
+    "status": "active",
+    "demo": "",
+    "platforms": [
+      "Server"
+    ],
+    "tags": [
+      "Vue 3",
+      "Authentik",
+      "SSO",
+      "migration",
+      "infra-TAK",
+      "module",
+      "authentication"
+    ],
+    "order": 6
+  },
+  "TAK-PluginSuite-Aleph": {
+    "id": "aleph",
+    "name": "TAK-PluginSuite-Aleph",
+    "description": "Draw a search area on any TAK client and receive an offline data package (imagery, DTED elevation, OSM street data) back as a mission package. Python service handles tile fetching and package assembly; ATAK, WinTAK, CloudTAK, and infra-TAK clients included.",
+    "highlight": "Pre-loaded offline map tiles for a mission AO in one draw operation — no GIS desk or desktop tool required.",
+    "context": "personal",
+    "role": "Sole Developer",
+    "year": "2026",
+    "status": "wip",
+    "demo": "",
+    "platforms": [
+      "ATAK",
+      "WinTAK",
+      "CloudTAK",
+      "Server"
+    ],
+    "tags": [
+      "Python",
+      "Java",
+      "C#",
+      "Vue 3",
+      "offline",
+      "imagery",
+      "DTED",
+      "OSM",
+      "mission package",
+      "tile download"
+    ],
+    "order": 7
+  },
+  "TAK-Plugin-UI-Builder": {
+    "id": "tak-plugin-ui-builder",
+    "name": "TAK-Plugin-UI-Builder",
+    "description": "Drag-and-drop visual designer for ATAK plugin layouts. Generates valid Java/XML for DropDownReceiver dialogs and panels. No build step — deployed as a static GitHub Pages app.",
+    "highlight": "Live at jpat-12.github.io/TAK-Plugin-UI-Builder — zero-install dev tool for the TAK community.",
+    "context": "personal",
+    "role": "Sole Developer",
+    "year": "2026",
+    "status": "active",
+    "demo": "https://jpat-12.github.io/TAK-Plugin-UI-Builder",
+    "platforms": [
+      "ATAK"
+    ],
+    "tags": [
+      "JavaScript",
+      "drag-and-drop",
+      "code generation",
+      "developer tools",
+      "GitHub Pages"
+    ],
+    "order": 8
+  },
+  "WebTAK-Plugin-VideoViewer": {
+    "id": "webtak-videoviewer",
+    "name": "WebTAK-Plugin-VideoViewer",
+    "description": "Floating, resizable video windows for RTSP/RTSPS/SRT/RTMP/HLS feeds layered over the WebTAK map. Routes all streams through TAK Restreamer (MediaMTX) as HLS or WebRTC WHEP. Built for the ILWG CAP / VISTA stack.",
+    "highlight": "Live camera feeds from MediaMTX directly overlaid on the WebTAK common operating picture.",
+    "context": "cap",
+    "role": "Sole Developer",
+    "year": "2026",
+    "status": "active",
+    "demo": "",
+    "platforms": [
+      "WebTAK"
+    ],
+    "tags": [
+      "JavaScript",
+      "WebTAK",
+      "video",
+      "RTSP",
+      "HLS",
+      "WebRTC",
+      "WHEP",
+      "MediaMTX",
+      "ILWG"
+    ],
+    "order": 9
+  },
+  "CloudTAK-Plugin-3DModels": {
+    "id": "cloudtak-3dmodels",
+    "name": "CloudTAK-Plugin-3DModels",
+    "description": "Puts real glTF/GLB 3D models on the CloudTAK map with three.js inside a MapLibre custom layer, so models tilt, rotate and hide behind 3D terrain. Organizations host a model library; users can also open local files that never leave their browser.",
+    "highlight": "3D models on the CloudTAK map, which CloudTAK can't do on its own.",
+    "context": "personal",
+    "role": "Sole Developer",
+    "year": "2026",
+    "status": "wip",
+    "order": 10,
+    "demo": "",
+    "platforms": [
+      "CloudTAK"
+    ],
+    "tags": [
+      "TypeScript",
+      "three.js",
+      "MapLibre",
+      "glTF"
+    ]
+  },
+  "WebTAK-Plugin-Channels": {
+    "id": "webtak-channels",
+    "name": "WebTAK-Plugin-Channels",
+    "description": "Channel and group management plugin for WebTAK in the ILWG CAP / VISTA stack. Browse, join, and manage TAK channels directly from the WebTAK map interface.",
+    "highlight": "Brings multi-channel coordination to WebTAK dispatchers during ILWG activations.",
+    "context": "cap",
+    "role": "Sole Developer",
+    "year": "2026",
+    "status": "active",
+    "demo": "",
+    "platforms": [
+      "WebTAK"
+    ],
+    "tags": [
+      "JavaScript",
+      "WebTAK",
+      "channels",
+      "ILWG",
+      "group management"
+    ],
+    "order": 11
+  },
+  "WinTAK-Plugin-ImageFolderSync": {
+    "id": "wintak-imagefolderync",
+    "name": "WinTAK_Plugin-ImageFolderSync",
+    "description": "WinTAK plugin that watches a folder for GPS-tagged photos and automatically plots them as map markers. Supports broadcast, targeted contacts, and DataSync mission feeds — with attachment links in the marker popup.",
+    "highlight": "GPS-tagged drone or field camera photos appear on the TAK map as soon as they land in the watched folder.",
+    "context": "personal",
+    "role": "Sole Developer",
+    "year": "2026",
+    "status": "active",
+    "demo": "",
+    "platforms": [
+      "WinTAK"
+    ],
+    "tags": [
+      "C#",
+      ".NET",
+      "WinTAK",
+      "photos",
+      "GPS EXIF",
+      "map markers",
+      "DataSync",
+      "attachments"
+    ],
+    "order": 12
+  },
+  "TAK-PluginSuite-WMD_Plotter": {
+    "id": "wmd-plotter",
+    "name": "TAK-PluginSuite-WMD_Plotter",
+    "description": "ATAK and WinTAK plugins for WMD Plotter, a browser-based CBRN hazard modeling tool. Fetches the live KML hazard overlay — chemical plume, blast, radiation/RDD, BLEVE, dense gas, fire/smoke — and renders it directly on the TAK map with auto-refresh.",
+    "highlight": "CBRN hazard zones from WMD Plotter rendered live on the TAK COP — chemical plume and blast radius without manual file import.",
+    "context": "personal",
+    "role": "Sole Developer",
+    "year": "2026",
+    "status": "wip",
+    "demo": "",
+    "platforms": [
+      "ATAK",
+      "WinTAK"
+    ],
+    "tags": [
+      "Java",
+      "C#",
+      "CBRN",
+      "WMD",
+      "hazard modeling",
+      "KML",
+      "chemical plume",
+      "blast radius",
+      "ERG 2024"
+    ],
+    "order": 13
+  },
+  "TAKPortal-Plugin-HostedATAKPlugins": {
+    "id": "takportal-hosted-plugins",
+    "name": "TAKPortal-Plugin-HostedATAKPlugins",
+    "description": "Shell installer that patches a TAK Portal checkout in-place to serve hosted ATAK plugins directly from the portal. Operators scan and install plugins from within ATAK without sideloading APKs.",
+    "highlight": "One-command patch makes TAK Portal a full plugin distribution hub — no sideloading, no manual APK transfer.",
+    "context": "personal",
+    "role": "Sole Developer",
+    "year": "2026",
+    "status": "wip",
+    "demo": "",
+    "platforms": [
+      "ATAK",
+      "Server"
+    ],
+    "tags": [
+      "Shell",
+      "TAK Portal",
+      "plugin distribution",
+      "ProductProvider",
+      "installer",
+      "patch"
+    ],
+    "order": 14
+  },
+  "CloudTAK-Plugin-Development": {
+    "id": "cloudtak-plugin-dev",
+    "name": "CloudTAK-Plugin_Development",
+    "description": "Practical guide, API reference, and copy-paste scaffold for building CloudTAK plugins. Covers the web plugin (Vue 3 / TypeScript) and server route halves, verified against CloudTAK 13.14.1. Includes version-drift guidance.",
+    "highlight": "The reverse-engineered CloudTAK plugin contract in one repo — docs, working template, and API reference.",
+    "context": "personal",
+    "role": "Sole Developer",
+    "year": "2026",
+    "status": "docs",
+    "demo": "",
+    "platforms": [
+      "CloudTAK"
+    ],
+    "tags": [
+      "TypeScript",
+      "Vue 3",
+      "developer tools",
+      "plugin template",
+      "guide",
+      "documentation"
+    ],
+    "order": 15
+  }
+}
