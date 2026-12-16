@@ -82,6 +82,7 @@ for (const r of repos) {
     platforms: pick('platforms', []),
     tags: pick('tags', [r.language, ...topics].filter(Boolean)),
     order: Number(pick('order', 999)),
+    precursor_of: pick('precursor_of', undefined),
   });
   console.log(`+ ${r.name}${file ? ' (file)' : ''}${tagged ? ' (topic)' : ''}`);
 }

@@ -28,7 +28,7 @@
     "id": "featurelink",
     "name": "TAK-PluginSuite-FeatureLink",
     "description": "Bidirectional bridge between Esri ArcGIS Feature Services and the TAK ecosystem. Pushes CoT to ArcGIS feature layers, writes PLI tracks back from feature layers to TAK. Full platform coverage: ATAK 5.6/5.7, WinTAK 5.6/5.7, CloudTAK, and TAK Portal.",
-    "highlight": "One feature service, visible and editable from ATAK, WinTAK, CloudTAK and ArcGIS at once. 100+ commits, 2 releases.",
+    "highlight": "One feature service, visible and editable from ATAK, WinTAK, CloudTAK and ArcGIS at once. Grew out of the TAK-Esri Integration. 100+ commits, 2 releases.",
     "context": "personal",
     "role": "Sole Developer",
     "year": "2026",
@@ -85,7 +85,7 @@
     "id": "tak-esri",
     "name": "TeamAwearnessKit-Esri-Integration",
     "description": "Survey123 submissions become CoT on a TAK Server, and TAK unit and point messages are logged back to an ArcGIS Online feature layer. Node-RED flows, Ubuntu setup scripts and a YouTube walkthrough.",
-    "highlight": "The original Survey123 ⇄ TAK bridge, and the most-forked repo in the set. FeatureLink grew out of it.",
+    "highlight": "Precursor to FeatureLink: the original Survey123 ⇄ TAK bridge, and the most-forked repo in the set.",
     "context": "cap",
     "role": "Sole Developer",
     "year": "2025",
@@ -103,7 +103,8 @@
       "CoT",
       "Shell"
     ],
-    "url": "https://github.com/jpat-12/TeamAwearnessKit-Esri-Integration"
+    "url": "https://github.com/jpat-12/TeamAwearnessKit-Esri-Integration",
+    "precursor_of": "featurelink"
   },
   {
     "id": "quickcapture",

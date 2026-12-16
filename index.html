@@ -141,6 +141,9 @@ section.block{padding:72px 0;border-top:1px solid var(--line)}
 .row>button:hover .rname{color:var(--brass-text)}
 .rn{font-family:var(--mono);font-size:12px;color:var(--muted)}
 .rname{font-family:var(--serif);font-size:21px;font-weight:500;line-height:1.2;transition:color .2s}
+.row.sub .rn{text-align:right;color:var(--brass-text)}
+.row.sub .rname{font-size:18px}
+.rname .pre{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--brass-text);margin-bottom:2px}
 .rhl{font-size:14.5px;color:var(--muted)}
 .rmeta{font-family:var(--mono);font-size:11px;letter-spacing:.06em;color:var(--muted);text-align:right}
 .plus{font-family:var(--mono);font-size:18px;color:var(--muted);transition:transform .25s;text-align:right}
@@ -495,14 +498,17 @@ function render(){
     const hay=[p.name,p.description,p.highlight,...(p.tags||[]),...(p.platforms||[])].join(' ').toLowerCase();
     return okF&&(!q||hay.includes(q));
   });
+  // nest precursors directly under the project they led to
+  for(const p of list.filter(x=>x.precursor_of)){const t=list.findIndex(x=>x.id===p.precursor_of);if(t<0)continue;list.splice(list.indexOf(p),1);list.splice(list.findIndex(x=>x.id===p.precursor_of)+1,0,p)}
+  let n=0;const nums=list.map(p=>p.precursor_of&&list.some(x=>x.id===p.precursor_of)?'↳':String(++n).padStart(2,'0'));
   document.getElementById('count').textContent=`${list.length} of ${ALL.length}`;
   const rows=document.getElementById('rows');
   if(!list.length){rows.innerHTML='<p class="label" style="padding:18px 0">Nothing matches that search.</p>';return}
   rows.innerHTML=list.map((p,i)=>`
-    <div class="row">
+    <div class="row${nums[i]==='↳'?' sub':''}">
       <button aria-expanded="false" aria-controls="d-${esc(p.id)}">
-        <span class="rn">${String(i+1).padStart(2,'0')}</span>
-        <span class="rname">${esc(nice(p.name))}</span>
+        <span class="rn">${nums[i]}</span>
+        <span class="rname">${nums[i]==='↳'?'<span class="pre">Precursor</span>':''}${esc(nice(p.name))}</span>
         <span class="rhl">${esc(p.highlight)}</span>
         <span class="rmeta"><span class="status ${esc(p.status)}"></span>${esc((p.platforms||[]).slice(0,2).join(' · '))}<br>${esc(p.year)}</span>
         <span class="plus" aria-hidden="true">+</span>
