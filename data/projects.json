@@ -54,6 +54,34 @@
     "url": "https://github.com/jpat-12/TAK-PluginSuite-FeatureLink"
   },
   {
+    "id": "crowdcad",
+    "name": "TAK-PluginSuite-CrowdCAD",
+    "description": "Crowd-sourced CAD bridge with ATAK, CloudTAK, WinTAK and WebTAK clients for event dispatch. Built for IU football medical operations: responders on ATAK, dispatchers on WinTAK and CloudTAK, CoT-linked.",
+    "highlight": "Operational at IU home games: ATAK-equipped medical responders dispatched live from the TAK COP.",
+    "context": "personal",
+    "role": "Sole Developer",
+    "year": "2026",
+    "status": "active",
+    "order": 3,
+    "url": "",
+    "demo": "",
+    "platforms": [
+      "ATAK",
+      "CloudTAK",
+      "WinTAK",
+      "WebTAK"
+    ],
+    "tags": [
+      "Java",
+      "Vue 3",
+      "Node-RED",
+      "CoT",
+      "CAD",
+      "dispatch",
+      "event medical"
+    ]
+  },
+  {
     "id": "tak-esri",
     "name": "TeamAwearnessKit-Esri-Integration",
     "description": "Survey123 submissions become CoT on a TAK Server, and TAK unit and point messages are logged back to an ArcGIS Online feature layer. Node-RED flows, Ubuntu setup scripts and a YouTube walkthrough.",
@@ -62,7 +90,7 @@
     "role": "Sole Developer",
     "year": "2025",
     "status": "legacy",
-    "order": 3,
+    "order": 4,
     "demo": "https://youtu.be/H09OvsmY5X0",
     "platforms": [
       "TAK Server",
@@ -99,7 +127,7 @@
       "offline sync",
       "photo attachments"
     ],
-    "order": 4,
+    "order": 5,
     "url": "https://github.com/jpat-12/ATAK-Plugin-QuickCapture"
   },
   {
@@ -124,7 +152,7 @@
       "module",
       "authentication"
     ],
-    "order": 5,
+    "order": 6,
     "url": "https://github.com/jpat-12/InfraTAK-Module-MigrateAuthentik"
   },
   {
@@ -155,7 +183,7 @@
       "mission package",
       "tile download"
     ],
-    "order": 6,
+    "order": 7,
     "url": "https://github.com/jpat-12/TAK-PluginSuite-Aleph"
   },
   {
@@ -178,7 +206,7 @@
       "developer tools",
       "GitHub Pages"
     ],
-    "order": 7,
+    "order": 8,
     "url": "https://github.com/jpat-12/TAK-Plugin-UI-Builder"
   },
   {
@@ -205,7 +233,7 @@
       "MediaMTX",
       "ILWG"
     ],
-    "order": 8,
+    "order": 9,
     "url": "https://github.com/jpat-12/WebTAK-Plugin-VideoViewer"
   },
   {
@@ -217,7 +245,7 @@
     "role": "Sole Developer",
     "year": "2026",
     "status": "wip",
-    "order": 9,
+    "order": 10,
     "demo": "",
     "platforms": [
       "CloudTAK"
@@ -250,7 +278,7 @@
       "ILWG",
       "group management"
     ],
-    "order": 10,
+    "order": 11,
     "url": "https://github.com/jpat-12/WebTAK-Plugin-Channels"
   },
   {
@@ -276,7 +304,7 @@
       "DataSync",
       "attachments"
     ],
-    "order": 11,
+    "order": 12,
     "url": "https://github.com/jpat-12/WinTAK-Plugin-ImageFolderSync"
   },
   {
@@ -304,7 +332,7 @@
       "blast radius",
       "ERG 2024"
     ],
-    "order": 12,
+    "order": 13,
     "url": "https://github.com/jpat-12/TAK-PluginSuite-WMD_Plotter"
   },
   {
@@ -329,7 +357,7 @@
       "installer",
       "patch"
     ],
-    "order": 13,
+    "order": 14,
     "url": "https://github.com/jpat-12/TAKPortal-Plugin-HostedATAKPlugins"
   },
   {
@@ -353,7 +381,7 @@
       "guide",
       "documentation"
     ],
-    "order": 14,
+    "order": 15,
     "url": "https://github.com/jpat-12/CloudTAK-Plugin-Development"
   }
 ]

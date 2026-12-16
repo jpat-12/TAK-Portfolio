@@ -4,6 +4,7 @@
 //   • it is public, owned by OWNER, not a fork and not archived
 //   • it opts in: either the GitHub topic "portfolio", or a ".portfolio.json" file in its root
 //   • its .portfolio.json (if any) doesn't say {"hidden": true}
+// …plus any entry marked "manual": true in data/details.json (e.g. private repos).
 //
 // Text for each entry comes from, in order: the repo's .portfolio.json,
 // then data/details.json (curated copy kept in this repo), then the repo's GitHub metadata.
@@ -83,6 +84,15 @@ for (const r of repos) {
     order: Number(pick('order', 999)),
   });
   console.log(`+ ${r.name}${file ? ' (file)' : ''}${tagged ? ' (topic)' : ''}`);
+}
+
+// Manual entries: projects whose repo is private (or not on GitHub) but should still be listed.
+// Mark them "manual": true in data/details.json; they are shown without a source link.
+for (const [key, d] of Object.entries(details)) {
+  if (!d.manual || out.some(p => p.id === (d.id || key.toLowerCase()))) continue;
+  const { manual, ...rest } = d;
+  out.push({ id: key.toLowerCase(), name: key, url: '', demo: '', platforms: [], tags: [], status: 'active', ...rest, order: Number(d.order ?? 999), year: String(d.year ?? '') });
+  console.log(`+ ${key} (manual)`);
 }
 
 const order = { active: 0, wip: 1, legacy: 2, docs: 3, archived: 4 };

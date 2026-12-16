@@ -51,6 +51,35 @@
     ],
     "order": 2
   },
+  "TAK-PluginSuite-CrowdCAD": {
+    "manual": true,
+    "id": "crowdcad",
+    "name": "TAK-PluginSuite-CrowdCAD",
+    "description": "Crowd-sourced CAD bridge with ATAK, CloudTAK, WinTAK and WebTAK clients for event dispatch. Built for IU football medical operations: responders on ATAK, dispatchers on WinTAK and CloudTAK, CoT-linked.",
+    "highlight": "Operational at IU home games: ATAK-equipped medical responders dispatched live from the TAK COP.",
+    "context": "personal",
+    "role": "Sole Developer",
+    "year": "2026",
+    "status": "active",
+    "order": 3,
+    "url": "",
+    "demo": "",
+    "platforms": [
+      "ATAK",
+      "CloudTAK",
+      "WinTAK",
+      "WebTAK"
+    ],
+    "tags": [
+      "Java",
+      "Vue 3",
+      "Node-RED",
+      "CoT",
+      "CAD",
+      "dispatch",
+      "event medical"
+    ]
+  },
   "TeamAwearnessKit-Esri-Integration": {
     "id": "tak-esri",
     "name": "TeamAwearnessKit-Esri-Integration",
@@ -60,7 +89,7 @@
     "role": "Sole Developer",
     "year": "2025",
     "status": "legacy",
-    "order": 3,
+    "order": 4,
     "demo": "https://youtu.be/H09OvsmY5X0",
     "platforms": [
       "TAK Server",
@@ -96,7 +125,7 @@
       "offline sync",
       "photo attachments"
     ],
-    "order": 4
+    "order": 5
   },
   "InfraTAK-Module-MigrateAuthentik": {
     "id": "infratak-migrate-authentik",
@@ -120,7 +149,7 @@
       "module",
       "authentication"
     ],
-    "order": 5
+    "order": 6
   },
   "TAK-PluginSuite-Aleph": {
     "id": "aleph",
@@ -150,7 +179,7 @@
       "mission package",
       "tile download"
     ],
-    "order": 6
+    "order": 7
   },
   "TAK-Plugin-UI-Builder": {
     "id": "tak-plugin-ui-builder",
@@ -172,7 +201,7 @@
       "developer tools",
       "GitHub Pages"
     ],
-    "order": 7
+    "order": 8
   },
   "WebTAK-Plugin-VideoViewer": {
     "id": "webtak-videoviewer",
@@ -198,7 +227,7 @@
       "MediaMTX",
       "ILWG"
     ],
-    "order": 8
+    "order": 9
   },
   "CloudTAK-Plugin-3DModels": {
     "id": "cloudtak-3dmodels",
@@ -209,7 +238,7 @@
     "role": "Sole Developer",
     "year": "2026",
     "status": "wip",
-    "order": 9,
+    "order": 10,
     "demo": "",
     "platforms": [
       "CloudTAK"
@@ -241,7 +270,7 @@
       "ILWG",
       "group management"
     ],
-    "order": 10
+    "order": 11
   },
   "WinTAK-Plugin-ImageFolderSync": {
     "id": "wintak-imagefolderync",
@@ -266,7 +295,7 @@
       "DataSync",
       "attachments"
     ],
-    "order": 11
+    "order": 12
   },
   "TAK-PluginSuite-WMD_Plotter": {
     "id": "wmd-plotter",
@@ -293,7 +322,7 @@
       "blast radius",
       "ERG 2024"
     ],
-    "order": 12
+    "order": 13
   },
   "TAKPortal-Plugin-HostedATAKPlugins": {
     "id": "takportal-hosted-plugins",
@@ -317,7 +346,7 @@
       "installer",
       "patch"
     ],
-    "order": 13
+    "order": 14
   },
   "CloudTAK-Plugin-Development": {
     "id": "cloudtak-plugin-dev",
@@ -340,6 +369,6 @@
       "guide",
       "documentation"
     ],
-    "order": 14
+    "order": 15
   }
 }
