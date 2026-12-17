@@ -142,7 +142,7 @@ section.block{padding:72px 0;border-top:1px solid var(--line)}
 @media (max-width:860px){.head .idx,.head p{grid-column:1/-1}}
 
 /* capabilities */
-.caps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.caps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
 .cap{background:var(--bg);padding:24px 20px 28px;display:flex;flex-direction:column;gap:14px;transition:background .25s}
 .cap:hover{background:var(--surface)}
 .cap .n{font-family:var(--mono);font-size:12px;color:var(--brass-text)}
@@ -150,7 +150,7 @@ section.block{padding:72px 0;border-top:1px solid var(--line)}
 .cap p{margin:0;font-size:14.5px;color:var(--muted)}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto}
 .chip{font-family:var(--mono);font-size:11px;letter-spacing:.04em;padding:4px 8px;border:1px solid var(--line);color:var(--muted)}
-@media (max-width:1100px){.caps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:900px){.caps{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:620px){.caps{grid-template-columns:1fr}}
 
 /* principles strip */
@@ -348,7 +348,7 @@ dialog.case::backdrop{background:rgba(14,26,43,.6);backdrop-filter:blur(3px)}
     <div class="wrap">
       <div class="head rv">
         <div class="idx"><span class="n">01</span><h2>Capabilities</h2></div>
-        <p>Five things I do well, from the wire to the policy that governs it.</p>
+        <p>Six things I do well, from the wire to the policy that governs it.</p>
       </div>
       <div class="caps rv">
         <article class="cap"><span class="n">01 ·</span><h3>Network &amp; security engineering</h3><p>Designing, hardening and running the servers and links mission software depends on: identity, certificates, segmentation and recovery.</p><div class="chips"><span class="chip">Linux</span><span class="chip">Authentik</span><span class="chip">Nginx</span><span class="chip">Docker</span></div></article>
@@ -356,6 +356,7 @@ dialog.case::backdrop{background:rgba(14,26,43,.6);backdrop-filter:blur(3px)}
         <article class="cap"><span class="n">03 ·</span><h3>Geospatial &amp; data integration</h3><p>Bridges between Esri ArcGIS, Survey123 and TAK so field data moves both ways with no manual sync.</p><div class="chips"><span class="chip">ArcGIS</span><span class="chip">Node-RED</span><span class="chip">Python</span><span class="chip">PostgreSQL</span></div></article>
         <article class="cap"><span class="n">04 ·</span><h3>Training &amp; doctrine</h3><p>Search-and-rescue and disaster-response curricula that turn a toolset into something a team can actually run under pressure.</p><div class="chips"><span class="chip">SAR</span><span class="chip">Curriculum</span><span class="chip">Exercises</span></div></article>
         <article class="cap"><span class="n">05 ·</span><h3>Security governance</h3><p>Access control, data handling and accountability designed in from the start for systems used in high-stakes settings.</p><div class="chips"><span class="chip">Access control</span><span class="chip">Compliance</span><span class="chip">Data ethics</span></div></article>
+        <article class="cap"><span class="n">06 ·</span><h3>Workflow automation</h3><p>Low-code tools that replace inboxes and spreadsheets with tracked, routed work: the right people notified, and the numbers on a dashboard.</p><div class="chips"><span class="chip">Power Automate</span><span class="chip">Power Apps</span><span class="chip">Power BI</span><span class="chip">SharePoint</span></div></article>
       </div>
       <div class="principles rv">
         <div class="pr"><b>Offline resilience</b><span>Assume the network will fail, then design so it doesn’t matter.</span></div>
@@ -428,8 +429,12 @@ dialog.case::backdrop{background:rgba(14,26,43,.6);backdrop-filter:blur(3px)}
           </ul>
         </div>
         <div class="job rv">
-          <div class="when"><b>Liberty University, Enterprise Architecture</b><span>Automation</span></div>
-          <ul><li>Builds custom automations with the Microsoft suite for the university’s Enterprise Architecture team.</li></ul>
+          <div class="when"><b>Liberty University, Enterprise Architecture</b><span>Automation · Microsoft Power Platform</span></div>
+          <ul>
+            <li>Builds custom solutions with Power Apps, Power Automate and Power BI for the university’s Enterprise Architecture team.</li>
+            <li><b>Student Government Association.</b> A legislation tracker that follows each bill through its stages and automatically notifies the right people when it moves.</li>
+            <li><b>CEFS.</b> A work tracker that logs requests, related emails and time spent, with reporting on where the work goes.</li>
+          </ul>
         </div>
         <div class="job rv">
           <div class="when"><b>Liberty University</b><span>Education</span></div>
