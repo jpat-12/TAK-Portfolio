@@ -283,6 +283,61 @@ dialog.case::backdrop{background:rgba(14,26,43,.6);backdrop-filter:blur(3px)}
 /* reveal */
 .rv{opacity:0;transform:translateY(16px);transition:opacity .7s,transform .7s}
 .rv.in{opacity:1;transform:none}
+
+/* ── Phone polish ─────────────────────────────────────────── */
+.m-intro,.swipe-hint,.more-rows,.mob-only{display:none}
+@media (max-width:860px){.mob-only{display:inline}.desk-only{display:none}}
+@media (max-width:860px){
+  .m-intro{display:block;padding:22px 0 20px}
+  .m-eyebrow{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--brass-text);margin-bottom:12px}
+  .m-title{font-family:var(--serif);font-weight:400;font-size:clamp(30px,8.6vw,40px);line-height:1.06;letter-spacing:-.01em;margin:0 0 12px;max-width:17ch}
+  .m-title em{color:var(--brass-text)}
+  .m-sub{margin:0;color:var(--muted);font-size:15.5px;line-height:1.5;max-width:36ch}
+  .hero{padding-top:0}
+  .panels{height:min(68svh,560px);min-height:460px}
+  .panel{flex-basis:84%;border-radius:2px}
+  .panel .inner{padding:20px 18px}
+  .panel .ptitle{font-size:27px}
+  .panel q{font-size:15px;line-height:1.45}
+  .panel .cta{padding:14px 0 3px}
+  /* statement */
+  .statement{padding-top:56px;gap:20px}
+  .statement h1{display:none}
+  .statement{padding-top:48px}
+  .portrait{max-width:none;display:grid;grid-template-columns:112px minmax(0,1fr);gap:16px;align-items:end}
+  .portrait img{aspect-ratio:4/5}
+  .portrait figcaption{margin:0;border-top:0;padding:0 0 4px;font-size:11px;line-height:1.7}
+  .portrait figcaption::after{content:"Network & mission systems · Liberty University · Civil Air Patrol";display:block;font-family:var(--sans);letter-spacing:0;text-transform:none;font-size:14px;color:var(--muted);margin-top:4px}
+  .statement .copy{font-size:16.5px}
+  .facts div{padding:14px 0 14px 14px;border-left:2px solid #B08A2E;margin-top:10px}
+  .actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .actions .btn{justify-content:center;padding:0 10px;min-height:48px}
+  section.block{padding:56px 0}
+  .head{margin-bottom:28px}
+  /* principles */
+  .principles{grid-template-columns:1fr;gap:0;margin-top:32px}
+  .pr{display:grid;grid-template-columns:minmax(0,10.5em) minmax(0,1fr);gap:14px;border-top:1px solid var(--line);padding:14px 0}
+  .pr b{font-size:18px;margin:0}
+  .pr span{font-size:14px}
+  /* constellation: words first */
+  .const .txt{order:-1}
+  .const .txt h3{font-size:28px}
+  .const .txt > div{display:none}
+  .const .shot iframe{height:380px}
+  /* contact */
+  .contact h2{font-size:34px}
+}
+@media (max-width:620px){
+  /* capabilities become a swipeable row */
+  .caps{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;background:none;border:0;margin:0 calc(var(--pad) * -1);padding:0 var(--pad) 4px;scrollbar-width:none}
+  .caps::-webkit-scrollbar{display:none}
+  .cap{flex:0 0 82%;scroll-snap-align:center;border:1px solid var(--line);background:var(--surface);min-height:300px}
+  .swipe-hint{display:flex;justify-content:space-between;font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:-12px 0 14px}
+  /* field index: show the top projects first */
+  .rows.clip .row:nth-child(n+7){display:none}
+  .more-rows{display:block;width:100%;min-height:52px;margin-top:16px;border:1px solid var(--ink);background:transparent;color:var(--ink);font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;cursor:pointer}
+  .more-rows[hidden]{display:none}
+}
 </style>
 </head>
 <body>
@@ -321,6 +376,11 @@ dialog.case::backdrop{background:rgba(14,26,43,.6);backdrop-filter:blur(3px)}
   <!-- Case-study panels -->
   <section class="hero" id="work" aria-label="Selected work">
     <div class="wrap">
+      <div class="m-intro">
+        <span class="m-eyebrow">Infrastructure, with judgment</span>
+        <p class="m-title">Mission systems for the moments <em>everything else has failed.</em></p>
+        <p class="m-sub">TAK plugins, live video and offline-first servers for search and rescue. Swipe through the work.</p>
+      </div>
       <div class="panels" id="panels"></div>
       <div class="pnav" aria-label="Case studies">
         <button class="pbtn" id="pprev" type="button" aria-label="Previous case study">←</button>
@@ -361,6 +421,7 @@ dialog.case::backdrop{background:rgba(14,26,43,.6);backdrop-filter:blur(3px)}
         <div class="idx"><span class="n">01</span><h2>Capabilities</h2></div>
         <p>Six things I do well, from the wire to the policy that governs it.</p>
       </div>
+      <div class="swipe-hint" aria-hidden="true"><span>6 capabilities</span><span>Swipe →</span></div>
       <div class="caps rv">
         <article class="cap"><span class="n">01 ·</span><h3>Network &amp; security engineering</h3><p>Designing, hardening and running the servers and links mission software depends on: identity, certificates, segmentation and recovery.</p><div class="chips"><span class="chip">Linux</span><span class="chip">Authentik</span><span class="chip">Nginx</span><span class="chip">Docker</span></div></article>
         <article class="cap"><span class="n">02 ·</span><h3>Mission systems &amp; TAK</h3><p>Plugins and servers across ATAK, WinTAK, CloudTAK and WebTAK that put people, sensors and data on one common operating picture.</p><div class="chips"><span class="chip">Java</span><span class="chip">C#</span><span class="chip">Vue 3</span><span class="chip">CoT</span></div></article>
@@ -396,7 +457,8 @@ dialog.case::backdrop{background:rgba(14,26,43,.6);backdrop-filter:blur(3px)}
         <input class="search" id="q" type="search" placeholder="Search by name, tech or platform">
         <span class="count" id="count" aria-live="polite"></span>
       </div>
-      <div class="rows" id="rows"><p class="label" style="padding:18px 0">Loading projects…</p></div>
+      <div class="rows clip" id="rows"><p class="label" style="padding:18px 0">Loading projects…</p></div>
+      <button class="more-rows" id="more-rows" type="button" hidden>Show all projects</button>
     </div>
   </section>
 
@@ -410,7 +472,7 @@ dialog.case::backdrop{background:rgba(14,26,43,.6);backdrop-filter:blur(3px)}
       <div class="txt rv">
         <span class="label">The whole system</span>
         <h3>Every project, every shared system, one map.</h3>
-        <p>Most of this work plugs into the same hubs: TAK Server, ArcGIS, video, CAP mission data. Drag a node, hover to trace its links, click a project for the details.</p>
+        <p>Most of this work plugs into the same hubs: TAK Server, ArcGIS, video, CAP mission data. <span class="desk-only">Drag a node, hover to trace its links, click a project for the details.</span><span class="mob-only">Tap the map to open it full screen, then tap any node to see how it connects.</span></p>
         <div><a class="btn" href="constellation/">Open full screen</a></div>
       </div>
     </div>
@@ -647,7 +709,7 @@ function render(){
   let n=0;const nums=list.map(p=>p.precursor_of&&list.some(x=>x.id===p.precursor_of)?'↳':String(++n).padStart(2,'0'));
   document.getElementById('count').textContent=`${list.length} of ${ALL.length}`;
   const rows=document.getElementById('rows');
-  if(!list.length){rows.innerHTML='<p class="label" style="padding:18px 0">Nothing matches that search.</p>';return}
+  if(!list.length){rows.innerHTML='<p class="label" style="padding:18px 0">Nothing matches that search.</p>';document.getElementById('more-rows').hidden=true;return}
   rows.innerHTML=list.map((p,i)=>`
     <div class="row${nums[i]==='↳'?' sub':''}">
       <button aria-expanded="false" aria-controls="d-${esc(p.id)}">
@@ -665,7 +727,10 @@ function render(){
       </div></div>
     </div>`).join('');
   rows.querySelectorAll('.row>button').forEach(b=>b.onclick=()=>{const r=b.parentElement,o=!r.classList.contains('open');r.classList.toggle('open',o);b.setAttribute('aria-expanded',o)});
+  const filtered=F!=='all'||q;rows.classList.toggle('clip',!filtered&&!SHOWALL);
+  const mb=document.getElementById('more-rows');mb.hidden=filtered||SHOWALL||list.length<=6;mb.textContent=`Show all ${list.length} projects`;
 }
+let SHOWALL=false;document.getElementById('more-rows').onclick=()=>{SHOWALL=true;render()};
 document.querySelectorAll('.filter').forEach(b=>b.onclick=()=>{F=b.dataset.f;document.querySelectorAll('.filter').forEach(x=>x.setAttribute('aria-pressed',x===b));render()});
 document.getElementById('q').addEventListener('input',e=>{Q=e.target.value;render()});
 const ORDER={active:0,wip:1,legacy:2,docs:3,archived:4};const SLABEL={active:'Active',wip:'In progress',legacy:'Legacy',docs:'Docs',archived:'Archived'};
