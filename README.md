@@ -11,7 +11,6 @@ JS, published by GitHub Pages from this repo.
 | `index.html` | Home page. Its Field index section lists projects from `data/projects.json`. |
 | `projects/index.html` | Searchable project list (Fuse.js). It reads `../data/projects.json`. |
 | `constellation/index.html` | Interactive map of how the repositories relate. The home page also embeds it (`constellation/?embed`). |
-| `dev/` | Sandbox for in-progress edits, served at `/dev/` (see below). |
 | `data/projects.json` | The project list every live page reads. **Generated**, see below. |
 | `data/details.json` | Hand-written text for each project, keyed by repo name. |
 | `scripts/sync-projects.mjs` | Builds `data/projects.json` from GitHub and `data/details.json`. |
@@ -58,20 +57,19 @@ The actions are pinned to commit SHAs. To upgrade one, look up the new tag's SHA
 `git ls-remote https://github.com/actions/checkout refs/tags/v4.4.0`) and update the SHA and
 the comment together.
 
-## The `dev/` sandbox
+## Dev preview at `/dev/`
 
-`dev/` is for trying changes without touching the live pages. It is deployed with everything
-else, so a pushed change can be previewed at <https://jonathan.pattara.us/dev/>.
+The `dev` branch is published at <https://jonathan.pattara.us/dev/>, so a change can be checked
+on a real phone before it goes live.
 
-1. **Edit in `dev/`.** Change `dev/index.html` (and `dev/data/projects.json` if needed),
-   push, and check `/dev/`.
-2. **Promote to the root.** When it looks right, copy the change into the live page
-   (`index.html` or `projects/index.html`) and push. Fix relative paths when you do this:
-   the data path is `data/projects.json` in `dev/` and at the root, and
-   `../data/projects.json` in `projects/`.
+- Work branches (`feat/...`, `fix/...`) merge into `dev`. A push to `dev` runs
+  `.github/workflows/dev-preview.yml`, which starts the Pages deploy on `master`.
+- `pages.yml` always builds from `master`. It checks out `dev` too, runs the sync script in
+  both, and copies the `dev` branch into `/dev/` (without `CNAME`, with a `noindex` tag).
+  The `github-pages` environment therefore only ever deploys from `master`.
+- When `/dev/` looks right, merge `dev` into `master` to put it live.
 
-Note: `dev/data/projects.json` is a static copy. The sync script doesn't update it, so it can
-fall behind `data/projects.json`. Refresh it by copying when you need current data.
+Pages paths are relative, so a page works the same at `/` and at `/dev/`.
 
 ## Local preview
 
@@ -84,6 +82,6 @@ python -m http.server 8080    # then open http://localhost:8080/
 - Fuse.js `6.6.2` is loaded from jsDelivr's npm mirror with a Subresource Integrity hash. To
   upgrade, run `npm pack fuse.js@<ver>`, then
   `openssl dgst -sha384 -binary package/dist/fuse.min.js | openssl base64 -A`, and update
-  the URL and `integrity` in `projects/index.html` and `dev/index.html`.
+  the URL and `integrity` in `projects/index.html`.
 - Google Fonts stylesheets can't take an SRI hash because Google builds the CSS for each
   browser. They are fonts only, not scripts.

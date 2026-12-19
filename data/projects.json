@@ -57,7 +57,7 @@
     "id": "crowdcad",
     "name": "TAK-PluginSuite-CrowdCAD",
     "description": "CrowdTAK: the bridge that puts CrowdCAD (the crowd-sourced CAD system by Evan Passalacqua) onto the TAK map, with clients for ATAK, CloudTAK, WinTAK and WebTAK. Built for IU football medical operations: responders on ATAK, dispatchers on WinTAK and CloudTAK, every call linked over CoT.",
-    "highlight": "Deployed for a full IU football season with IU RedLab and IU EMS, including a 150–200 patient heat event.",
+    "highlight": "Deployed at the last IU football game of the season with IU RedLab and IU EMS: about 30 calls, and it helped save a cardiac arrest patient.",
     "context": "personal",
     "role": "Sole Developer",
     "year": "2026",
