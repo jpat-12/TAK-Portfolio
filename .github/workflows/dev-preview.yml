@@ -1,0 +1,22 @@
+name: Rebuild dev preview
+
+# A push to dev re-runs the Pages deploy on master, which publishes dev at /dev/.
+# The deploy itself stays on master, so the github-pages environment's branch
+# rule doesn't need to allow dev.
+on:
+  push:
+    branches: [dev]
+
+permissions:
+  contents: read
+
+jobs:
+  dispatch:
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write   # only to start pages.yml
+    steps:
+      - name: Start the Pages deploy on master
+        run: gh workflow run pages.yml --ref master --repo "$GITHUB_REPOSITORY"
+        env:
+          GH_TOKEN: ${{ github.token }}
