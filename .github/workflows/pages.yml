@@ -30,8 +30,12 @@ jobs:
           ref: master
           path: site
           persist-credentials: false
-      # The dev branch is published at /dev/ as a preview.
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      # The dev branch is published at /dev/ as a preview. If dev doesn't exist
+      # (for example it was deleted after a release merge), /dev/ mirrors master
+      # instead of failing the live deploy.
+      - id: devcheckout
+        continue-on-error: true
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           ref: dev
           path: dev-branch
@@ -46,6 +50,7 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - name: Sync Field index (dev preview)
+        if: steps.devcheckout.outcome == 'success'
         working-directory: dev-branch
         run: node scripts/sync-projects.mjs
         env:
@@ -54,7 +59,12 @@ jobs:
         run: |
           cp -a site _site
           rm -rf _site/.git _site/.github _site/dev
-          cp -a dev-branch _site/dev
+          if [ -f dev-branch/index.html ]; then
+            cp -a dev-branch _site/dev
+          else
+            echo "::warning::No dev branch; /dev/ shows master. Recreate dev from master to restore the preview."
+            cp -a site _site/dev
+          fi
           rm -rf _site/dev/.git _site/dev/.github _site/dev/CNAME
           # Keep the preview out of search results.
           # (After line 1, so it never lands before <!doctype html>.)
