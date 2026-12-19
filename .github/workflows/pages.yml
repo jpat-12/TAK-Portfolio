@@ -2,7 +2,7 @@ name: Deploy to GitHub Pages
 
 on:
   push:
-    branches: [master]
+    branches: [master]   # dev pushes arrive through dev-preview.yml
   schedule:
     - cron: '17 9 * * *'   # daily: refresh the Field index from opted-in repos
   workflow_dispatch:
@@ -23,19 +23,46 @@ jobs:
       contents: read
       pages: read          # configure-pages reads the site's Pages settings
     steps:
+      # Always build from master, even when dev-preview.yml dispatches this run,
+      # so the github-pages environment only ever deploys from master.
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          ref: master
+          path: site
+          persist-credentials: false
+      # The dev branch is published at /dev/ as a preview.
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          ref: dev
+          path: dev-branch
+          persist-credentials: false
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: 20
       # Builds data/projects.json from repos with the "portfolio" topic or a .portfolio.json file.
-      - name: Sync Field index
+      - name: Sync Field index (live)
+        working-directory: site
         run: node scripts/sync-projects.mjs
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Sync Field index (dev preview)
+        working-directory: dev-branch
+        run: node scripts/sync-projects.mjs
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Assemble site with dev preview at /dev/
+        run: |
+          cp -a site _site
+          rm -rf _site/.git _site/.github _site/dev
+          cp -a dev-branch _site/dev
+          rm -rf _site/dev/.git _site/dev/.github _site/dev/CNAME
+          # Keep the preview out of search results.
+          # (After line 1, so it never lands before <!doctype html>.)
+          find _site/dev -name '*.html' -exec sed -i '1a <meta name="robots" content="noindex">' {} +
       - uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b # v5.0.0
       - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3.0.1
         with:
-          path: '.'
+          path: _site
 
   deploy:
     needs: build
