@@ -4,6 +4,19 @@ Source for Jonathan Pattara's portfolio site at <https://jonathan.pattara.us> (s
 It is a static site with no build step. Each page is a single HTML file with inline CSS and
 JS, published by GitHub Pages from this repo.
 
+**Just want to see the projects?** Go to <https://jonathan.pattara.us>. You don't need anything from this page. The rest
+is for people who want to change the site or see how it works.
+
+**Run it on your computer:** you need git and Python 3.
+
+```bash
+git clone https://github.com/jpat-12/TAK-Portfolio.git
+cd TAK-Portfolio
+python3 -m http.server 8080    # then open http://localhost:8080/
+```
+
+Opening `index.html` directly doesn't work, because the pages load the project list over HTTP.
+
 ## Layout
 
 | Path | What it is |
@@ -70,12 +83,6 @@ on a real phone before it goes live.
 - When `/dev/` looks right, merge `dev` into `master` to put it live.
 
 Pages paths are relative, so a page works the same at `/` and at `/dev/`.
-
-## Local preview
-
-```bash
-python -m http.server 8080    # then open http://localhost:8080/
-```
 
 ## Third-party assets
 
