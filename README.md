@@ -23,7 +23,8 @@ Opening `index.html` directly doesn't work, because the pages load the project l
 |---|---|
 | `index.html` | Home page. Its Field index section lists projects from `data/projects.json`. |
 | `projects/index.html` | Searchable project list (Fuse.js). It reads `../data/projects.json`. |
-| `constellation/index.html` | Interactive map of how the repositories relate. The home page also embeds it (`constellation/?embed`). |
+| `constellation/index.html` | Interactive map of how the repositories relate. The home page also embeds it (`constellation/?embed`). It reads `data/projects.json` and `constellation/nodes.json` when it loads. |
+| `constellation/nodes.json` | What the map needs that the project list doesn't have, see below. |
 | `data/projects.json` | The project list every live page reads. **Generated**, see below. |
 | `data/details.json` | Hand-written text for each project, keyed by repo name. |
 | `scripts/sync-projects.mjs` | Builds `data/projects.json` from GitHub and `data/details.json`. |
@@ -54,6 +55,22 @@ Local run (the token is optional, but without one GitHub's rate limits apply):
 ```bash
 GITHUB_TOKEN=<token> node scripts/sync-projects.mjs
 ```
+
+## The constellation
+
+The map's text, status and links come from `data/projects.json`, so they are written once. A
+project with no `url` there is private and is left off the map. `constellation/nodes.json` adds a
+line per project with its short name (`n`), category (`cat`), platform label (`plat`) and the
+shared systems it links to (`hubs`, ids from `HUBS` in `constellation/index.html`):
+
+```json
+{"id": "my-plugin", "n": "My Plugin", "cat": "ATAK Plugin", "plat": "Java", "hubs": ["tak", "cap"]}
+```
+
+A project without a line still appears, in the category "Other" with no links. For a public
+repository that isn't in the project list, leave out `id` and also give `st` (`live`, `active`,
+`plan`, `docs` or `arch`), `tags`, `url` and `d` (description). This repo is public: never name a
+private repository in `nodes.json`.
 
 ## How it deploys
 
