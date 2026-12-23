@@ -1,5 +1,6 @@
 <!doctype html>
 <html lang="en">
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -17,6 +18,7 @@ addEventListener('storage',function(e){if(e.key==='jp-theme'&&e.newValue)documen
   .embed .home{display:none}
   .drawer:not(.open){box-shadow:none!important;visibility:hidden}
   .embed body::before,.embed header,.embed section:not(:first-of-type),.embed footer,.embed .shead{display:none}
+  .embed .controls{display:none!important}
   .embed .wrap{padding:0;max-width:none}
   .embed section{margin:0}
   .embed .console{border-radius:0;border:0}
@@ -25,7 +27,7 @@ addEventListener('storage',function(e){if(e.key==='jp-theme'&&e.newValue)documen
   .home{display:inline-block;margin-top:22px;font-family:var(--mono);font-size:12px;letter-spacing:.12em;color:var(--muted)}
 </style>
 <title>Project Constellation · Jonathan Pattara</title>
-<meta name="description" content="A live map of the tactical-awareness ecosystem — ATAK, WinTAK &amp; CloudTAK plugins, ArcGIS integrations, WMIRS tooling and streaming infrastructure.">
+<meta name="description" content="An interactive map of public TAK (Team Awareness Kit) projects: ATAK, WinTAK and CloudTAK plugins, ArcGIS integrations and server tooling.">
 <link rel="icon" href="../favicon.ico" sizes="48x48">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%2313233A'/%3E%3Ccircle cx='32' cy='32' r='24' fill='none' stroke='%23B08A2E' stroke-width='1.5'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='Georgia,serif' font-weight='600' font-size='24' fill='%23E9E3D6'%3EJP%3C/text%3E%3C/svg%3E">
 <link rel="icon" type="image/png" sizes="32x32" href="../assets/icons/icon-32.png">
@@ -34,13 +36,13 @@ addEventListener('storage',function(e){if(e.key==='jp-theme'&&e.newValue)documen
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Jonathan Pattara">
 <meta property="og:title" content="Project Constellation · Jonathan Pattara">
-<meta property="og:description" content="A live map of the tactical-awareness ecosystem — ATAK, WinTAK &amp; CloudTAK plugins, ArcGIS integrations, WMIRS tooling and streaming infrastructure.">
+<meta property="og:description" content="An interactive map of public TAK (Team Awareness Kit) projects: ATAK, WinTAK and CloudTAK plugins, ArcGIS integrations and server tooling.">
 <meta property="og:url" content="https://jonathan.pattara.us/constellation/">
 <meta property="og:image" content="https://jonathan.pattara.us/assets/jonathan-sq.jpg">
 <meta property="og:image:alt" content="Portrait of Jonathan Pattara">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Project Constellation · Jonathan Pattara">
-<meta name="twitter:description" content="A live map of the tactical-awareness ecosystem — ATAK, WinTAK &amp; CloudTAK plugins, ArcGIS integrations, WMIRS tooling and streaming infrastructure.">
+<meta name="twitter:description" content="An interactive map of public TAK (Team Awareness Kit) projects: ATAK, WinTAK and CloudTAK plugins, ArcGIS integrations and server tooling.">
 <meta name="twitter:image" content="https://jonathan.pattara.us/assets/jonathan-sq.jpg">
 <style>
   :root{
@@ -67,6 +69,7 @@ addEventListener('storage',function(e){if(e.key==='jp-theme'&&e.newValue)documen
   }
   *{box-sizing:border-box}
   html,body{margin:0}
+  html{background:var(--bg)}
   body{
     background:var(--bg);
     color:var(--text); font-family:var(--sans);
@@ -144,15 +147,28 @@ addEventListener('storage',function(e){if(e.key==='jp-theme'&&e.newValue)documen
   .grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(268px,1fr)); gap:12px}
   .card{background:linear-gradient(180deg,var(--panel),var(--panel2)); border:1px solid var(--line); border-radius:10px; padding:15px 15px 13px; cursor:pointer; position:relative; transition:.16s; display:flex; flex-direction:column; gap:9px}
   .card:hover{border-color:var(--line2); transform:translateY(-2px); box-shadow:0 16px 34px -22px rgba(19,35,58,.5)}
-  .card.dim{opacity:.16; filter:saturate(.4)}
   .card .top{display:flex; align-items:center; gap:9px}
   .card .stbar{position:absolute; left:0; top:12px; bottom:12px; width:3px; border-radius:3px; background:var(--c)}
   .card h3{font-size:14.5px; margin:0; font-weight:700; letter-spacing:-.005em; padding-left:8px}
+  .card h3 button{font:inherit; letter-spacing:inherit; color:inherit; background:none; border:0; padding:0; text-align:left; cursor:pointer}
   .card .plat{margin-left:auto; font-family:var(--mono); font-size:9.5px; letter-spacing:.1em; text-transform:uppercase; color:var(--faint); border:1px solid var(--line); padding:2px 6px; border-radius:5px}
   .card p{margin:0; color:var(--muted); font-size:12.5px; line-height:1.5; padding-left:8px}
   .card .foot{display:flex; align-items:center; gap:8px; padding-left:8px; margin-top:2px}
   .pill{font-family:var(--mono); font-size:9.5px; letter-spacing:.08em; text-transform:uppercase; padding:3px 8px; border-radius:20px; color:var(--c); border:1px solid color-mix(in srgb,var(--c) 45%,transparent); background:color-mix(in srgb,var(--c) 12%,transparent)}
   .card .hubs{font-family:var(--mono); font-size:10px; color:var(--faint); margin-left:auto; letter-spacing:.06em}
+
+  /* ---------- text list ---------- */
+  .textlist{margin-top:14px}
+  .textlist h3{font-family:var(--mono); font-size:13px; color:var(--amber); margin:20px 0 6px}
+  .textlist ul{margin:0; padding-left:20px}
+  .textlist li{margin:0 0 10px; font-size:14px}
+  .textlist small{display:block; color:var(--muted); font-size:12.5px}
+  .empty{color:var(--muted); font-size:14px; margin:18px 0}
+  [hidden]{display:none!important}
+  :focus-visible{outline:2px solid var(--cyan); outline-offset:3px}
+  .search:focus-within{border-color:var(--cyan)}
+  .search input:focus-visible{outline:none}
+  #stage:focus-visible{outline-offset:-3px}
 
   /* ---------- drawer ---------- */
   .scrim{position:fixed; inset:0; background:rgba(14,26,43,.55); backdrop-filter:blur(2px); opacity:0; pointer-events:none; transition:.2s; z-index:40}
@@ -170,7 +186,6 @@ addEventListener('storage',function(e){if(e.key==='jp-theme'&&e.newValue)documen
   .taglist{display:flex; flex-wrap:wrap; gap:6px}
   .tag{font-family:var(--mono); font-size:10.5px; color:var(--cyan); border:1px solid var(--line2); padding:3px 8px; border-radius:6px; background:color-mix(in srgb,var(--cyan) 8%,transparent)}
   .glink{display:inline-flex; align-items:center; gap:8px; margin-top:20px; font-family:var(--mono); font-size:12px; letter-spacing:.08em; text-transform:uppercase; color:var(--on-accent); background:var(--amber); padding:10px 16px; border-radius:8px; font-weight:600}
-  .glink.local{background:none; color:var(--faint); border:1px dashed var(--line2)}
 
   /* ---------- systems explainer ---------- */
   .sys{display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:12px}
@@ -179,15 +194,9 @@ addEventListener('storage',function(e){if(e.key==='jp-theme'&&e.newValue)documen
   .syscard .cnt{font-family:var(--mono); font-size:10px; color:var(--faint); float:right}
   .syscard p{margin:6px 0 0; color:var(--muted); font-size:12.5px; line-height:1.5}
 
-  /* ---------- task board ---------- */
-  .board{display:grid; grid-template-columns:1.3fr 1fr; gap:14px}
-  @media(max-width:760px){.board{grid-template-columns:1fr} .sys{grid-template-columns:1fr 1fr}}
+  /* ---------- status rollup ---------- */
+  @media(max-width:760px){.sys{grid-template-columns:1fr 1fr}}
   @media(max-width:460px){.sys{grid-template-columns:1fr}}
-  .tasks{display:flex; flex-direction:column; gap:9px}
-  .task{display:flex; gap:12px; align-items:flex-start; background:linear-gradient(180deg,var(--panel),var(--panel2)); border:1px solid var(--line); border-left:3px solid var(--pc); border-radius:8px; padding:12px 14px}
-  .task .pr{font-family:var(--mono); font-size:9.5px; letter-spacing:.1em; text-transform:uppercase; color:var(--pc); flex:none; width:64px; padding-top:2px}
-  .task .tx{font-size:13px; color:var(--text); line-height:1.45}
-  .task .tx small{display:block; color:var(--faint); font-family:var(--mono); font-size:10.5px; margin-top:3px; letter-spacing:.05em}
   .rollup{display:flex; flex-direction:column; gap:8px}
   .bar{display:flex; align-items:center; gap:10px; font-family:var(--mono); font-size:11px}
   .bar .lab{width:74px; flex:none; color:var(--muted); text-transform:uppercase; letter-spacing:.08em; font-size:10px}
@@ -196,15 +205,16 @@ addEventListener('storage',function(e){if(e.key==='jp-theme'&&e.newValue)documen
   footer{margin-top:56px; padding-top:20px; border-top:1px solid var(--line); font-family:var(--mono); font-size:11px; color:var(--faint); display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; letter-spacing:.06em}
   @media(prefers-reduced-motion:reduce){*{animation:none!important; transition:none!important}}
 </style>
-
+</head>
+<body>
 <div class="wrap">
   <a class="home" href="../">← JONATHAN PATTARA · HOME</a>
   <header>
     <div class="brow">
       <div>
-        <span class="callsign"><span class="dot"></span>CALLSIGN · JPAT-12 · ILWG CIVIL AIR PATROL</span>
+        <span class="callsign"><span class="dot"></span>CALLSIGN · JPAT-12 · CIVIL AIR PATROL</span>
         <h1>TAK Operations <span class="amp">//</span><br>Repository Command Console</h1>
-        <p class="sub">A live map of the tactical-awareness ecosystem — ATAK, WinTAK &amp; CloudTAK plugins, ArcGIS integrations, WMIRS tooling and streaming infrastructure. Drag the constellation, filter by system, tap a node for the dossier.</p>
+        <p class="sub">A live map of the tactical-awareness ecosystem — ATAK, WinTAK &amp; CloudTAK plugins, ArcGIS integrations and streaming infrastructure. Search or filter, drag the constellation, and pick a node for the dossier. Only public repositories are listed.</p>
       </div>
       <div class="clock">
         <span class="zulu">ZULU</span><b id="zulu">--:--:--</b>
@@ -215,33 +225,33 @@ addEventListener('storage',function(e){if(e.key==='jp-theme'&&e.newValue)documen
   </header>
 
   <section>
-    <div class="shead"><span class="idx">01</span><h2>Constellation</h2><span class="meta" id="cmeta">34 NODES · 6 SYSTEMS</span></div>
+    <div class="shead"><span class="idx">01</span><h2>Constellation</h2><span class="meta" id="cmeta"></span></div>
+    <div class="controls">
+      <div class="search"><span class="pre" aria-hidden="true">grep&gt;</span><input id="q" type="search" aria-label="Search repositories" placeholder="search name, description or tag…" autocomplete="off"></div>
+      <button type="button" class="chip" id="clear" hidden>Clear filters</button>
+    </div>
+    <div class="controls" style="margin-bottom:14px">
+      <div class="chips" id="catchips" role="group" aria-label="Filter by category"></div>
+      <div class="chips" id="statchips" role="group" aria-label="Filter by status"></div>
+    </div>
     <div class="console">
-      <div class="console-bar"><span class="lamp"></span> LIVE LINK ANALYSIS <span class="r" id="hovertip">HOVER A NODE TO TRACE LINKS</span></div>
-      <canvas id="stage"></canvas>
+      <div class="console-bar"><span class="lamp"></span> LIVE LINK ANALYSIS <span class="r" id="hovertip" aria-live="polite"></span></div>
+      <p class="empty" id="loaderr" style="margin:18px" hidden>The project list didn't load. Reload the page, or see the repositories on <a href="https://github.com/jpat-12?tab=repositories">GitHub</a>.</p>
+      <canvas id="stage" tabindex="0" role="application" aria-label="Constellation map. Arrow keys move between nodes, Enter opens a repository, Escape clears the selection. The text list below holds the same information."></canvas>
       <div class="legend">
         <span class="k"><span class="swatch hub" style="background:var(--hub)"></span> System hub</span>
-        <span class="k"><span class="swatch" style="background:var(--live)"></span> Live</span>
-        <span class="k"><span class="swatch" style="background:var(--active)"></span> Active</span>
-        <span class="k"><span class="swatch" style="background:var(--plan)"></span> Planning</span>
-        <span class="k"><span class="swatch" style="background:var(--docs)"></span> Docs</span>
-        <span class="k"><span class="swatch" style="background:var(--arch)"></span> Archive</span>
-        <span class="k"><span class="swatch" style="background:var(--faint)"></span> Upstream fork</span>
-        <span class="k" style="margin-left:auto;color:var(--faint)">🔒 = private</span>
+        <span id="statlegend" style="display:contents"></span>
       </div>
     </div>
   </section>
 
   <section>
-    <div class="shead"><span class="idx">02</span><h2>Repositories</h2><span class="meta" id="rcount"></span></div>
-    <div class="controls">
-      <div class="search"><span class="pre">grep&gt;</span><input id="q" placeholder="filter repositories…" autocomplete="off"></div>
-    </div>
-    <div class="controls">
-      <div class="chips" id="catchips"></div>
-      <div class="chips" id="statchips" style="margin-left:auto"></div>
-    </div>
+    <div class="shead"><span class="idx">02</span><h2>Repositories</h2><span class="meta" id="rcount" aria-live="polite"></span></div>
+    <div class="controls"><button type="button" class="chip" id="viewtoggle" aria-pressed="false">Text-only list</button></div>
+    <noscript><p class="empty">This page needs JavaScript. The repositories are on <a href="https://github.com/jpat-12?tab=repositories">GitHub</a>.</p></noscript>
     <div class="grid" id="grid" style="margin-top:14px"></div>
+    <div class="textlist" id="textlist" hidden></div>
+    <p class="empty" id="empty" hidden>No repository matches these filters.</p>
   </section>
 
   <section>
@@ -250,119 +260,73 @@ addEventListener('storage',function(e){if(e.key==='jp-theme'&&e.newValue)documen
   </section>
 
   <section>
-    <div class="shead"><span class="idx">04</span><h2>Status &amp; Tasking</h2><span class="meta">FROM TRACKER.DB</span></div>
-    <div class="board">
-      <div class="tasks" id="tasks"></div>
-      <div>
-        <div class="rollup" id="rollup"></div>
-      </div>
-    </div>
+    <div class="shead"><span class="idx">04</span><h2>Status</h2><span class="meta">REPOSITORIES BY STATE</span></div>
+    <div class="rollup" id="rollup"></div>
   </section>
 
   <footer>
-    <span>TAK-COMMAND-CONSOLE · GENERATED FROM LOCAL + REMOTE REPO SCAN</span>
+    <span>TAK-COMMAND-CONSOLE · PUBLIC REPOSITORIES ONLY</span>
     <span id="fstamp"></span>
   </footer>
 </div>
 
 <div class="scrim" id="scrim"></div>
-<aside class="drawer" id="drawer" aria-hidden="true">
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="dname" inert>
   <div class="dhead">
     <button class="x" id="dx" aria-label="Close">✕</button>
     <span class="eyebrow" id="dcat">SYSTEM</span>
-    <h1 style="font-size:24px;margin:8px 0 0" id="dname">—</h1>
+    <h2 style="font-size:24px;line-height:1.02;margin:8px 0 0" id="dname">—</h2>
   </div>
   <div class="dbody" id="dbody"></div>
 </aside>
 
-<script>
+<script type="module">
 const HUBS = [
-  {id:'esri',    name:'ArcGIS / Esri', desc:'Feature Services, Survey123, QuickCapture & dashboards — the CAP data backbone map items flow into and out of.'},
+  {id:'esri',    name:'ArcGIS / Esri', desc:'Feature Services, Survey123 and QuickCapture — the data layers map items flow into and out of.'},
   {id:'tak',     name:'TAK Server',    desc:'The Cursor-on-Target bus every client and integration speaks to.'},
-  {id:'cap',     name:'CAP Ops',       desc:'Mission workflows: sorties, PLI, sit-reps, incident icons, ground & air teams.'},
-  {id:'wmirs',   name:'WMIRS',         desc:'CAP mission-management system — no official API, so reverse-engineered.'},
-  {id:'cloudtak',name:'CloudTAK',      desc:'In-browser TAK client the CAP web plugins extend.'},
+  {id:'cap',     name:'CAP Ops',       desc:'Civil Air Patrol field use: incident icons, position reports, ground & air teams.'},
+  {id:'cloudtak',name:'CloudTAK',      desc:'In-browser TAK client that web plugins extend.'},
   {id:'video',   name:'Video',         desc:'Live tactical video (RTSP/RTMP/HLS) pushed into the map.'},
   {id:'infra',   name:'Infrastructure',desc:'Servers, installers, hardening and deployment that host the whole stack.'},
 ];
 const SC={live:'var(--live)',active:'var(--active)',plan:'var(--plan)',docs:'var(--docs)',arch:'var(--arch)',fork:'var(--faint)'};
 const SLBL={live:'Live',active:'Active',plan:'Planning',docs:'Docs',arch:'Archive',fork:'Upstream'};
-const G='https://github.com/', J=G+'jpat-12/', ORG=G+'Illinois-Wing-Team-Awearness-Kit/';
 
-const REPOS = [
-  // ---- ATAK plugins ----
-  {n:'FieldTAK (CAP v2)',cat:'ATAK Plugin',plat:'Java',v:'priv',st:'active',hubs:['esri','cap','tak'],tags:['Flagship','ArcGIS','GeoChat','CALTopo'],url:J+'ATAK-Plugin_FieldTAK_CAP-v2',d:'The flagship. A CAP-branded drop-down with 5 swipe tabs — incident icons, templated GeoChat, ArcGIS QuickCapture submission and CALTopo/SARTopo PLI. Bundles QuickCapture + FeatureLink + TAK-ICONS into one operator front-end.'},
-  {n:'QuickCapture',cat:'ATAK Plugin',plat:'Java',v:'pub',st:'live',hubs:['esri','cap'],tags:['v1.5.0','ArcGIS','QR','addFeatures'],url:J+'ATAK-Plugin-QuickCapture',d:'Renders ArcGIS QuickCapture project button-grids inside ATAK and submits addFeatures from the map. QR/deep-link loading, coded-value pickers, variable substitution.'},
-  {n:'FeatureLink',cat:'ATAK Plugin',plat:'Java',v:'priv',st:'live',hubs:['esri','tak'],tags:['ArcGIS','PLI','Radial menu','QR'],url:J+'ATAK-Plugin_FeatureLink',d:'Bridges ATAK ⇄ ArcGIS Feature Services: push map items to hosted layers, auto-stream PLI, fading breadcrumb history, radial-menu integration and QR credential share.'},
-  {n:'EFJohnson 5112',cat:'ATAK Plugin',plat:'Java',v:'pub',st:'active',hubs:['tak','cap'],tags:['P25','VHF','USB serial','CoT'],url:J+'ATAK-Plugin_EFJohnson',d:'Project CAP2026408 — CoT transport over VHF P25 packet data using an EF Johnson 5112 as an RF modem. No cloud, no subscription: radio + Android is the whole system.'},
-  {n:'OpenAtlas (ATAK)',cat:'ATAK Plugin',plat:'Java',v:'priv',st:'active',hubs:['tak'],tags:['FedData','Offline maps','TPC pipeline'],url:J+'ATAK-Plugin_OpenAtlas',d:'Offline map-data / FedData plugin, hardened against the TAK.gov Third-Party-Channel build pipeline.'},
-  {n:'Lost Person Behavior',cat:'ATAK Plugin',plat:'Java',v:'priv',st:'active',hubs:['cap','tak'],tags:['ISRID','Search theory','Multi-platform'],url:J+'TAK-Plugin-LostPersonBehavior',d:'Predicts search areas from Lost Person Behavior statistics (ISRID / Koester). Targets ATAK, WinTAK and CloudTAK for ILWG search-and-rescue planning.'},
-  {n:'ATAK VideoStreaming',cat:'ATAK Plugin',plat:'Java',v:'priv',st:'active',hubs:['video','tak'],tags:['Video','RTSP'],url:J+'ATAK_VideoStreamingPlugin',d:'Early ATAK live-video streaming plugin — the Android predecessor of the ICU video suite.'},
-  {n:'AirTAK / TAKFlight',cat:'ATAK Plugin',plat:'Java',v:'priv',st:'plan',hubs:['cap','tak'],tags:['Flight ops','Staged plan'],url:J+'ATAK-Plugin_AirTAK',d:'A staged development plan for a flight-operations plugin — decomposed into small independently-testable stages so the concept can be validated before volunteer hours are spent.'},
-  {n:'IEMA-Data',cat:'ATAK Plugin',plat:'HTML',v:'priv',st:'plan',hubs:['esri','cap'],tags:['Illinois','Data source'],url:J+'ATAK-Plugin_IEMA-Data',d:'Illinois Emergency Management Agency data-source research and integration for ATAK.'},
-  {n:'HowToGuide',cat:'Docs',plat:'Guide',v:'priv',st:'docs',hubs:['tak'],tags:['TAK.gov','TPC','Packaging'],url:J+'ATAK-Plugin_HowToGuide',d:'Reference: packaging ATAK plugins for the TAK.gov TPC build pipeline, and every failure mode encountered — good vs. failing submissions compared.'},
-  // ---- WinTAK plugins ----
-  {n:'WinTAK ICU (App)',cat:'WinTAK Plugin',plat:'C#',v:'priv',st:'active',hubs:['video'],tags:['Desktop app','OpenTAK_ICU port'],url:J+'WinTAK-ICU_StandaloneApp',d:'A Windows desktop video-streaming app for the TAK ecosystem, ported from OpenTAK_ICU (Android).'},
-  {n:'WinTAK VideoStream',cat:'WinTAK Plugin',plat:'C#',v:'priv',st:'active',hubs:['video','tak'],tags:['Video','WPF'],url:J+'WinTAK_Plugin-VideoStream',d:'WinTAK plugin that publishes and consumes live video streams directly in the map.'},
-  {n:'WinTAK OpenAtlas',cat:'WinTAK Plugin',plat:'C#',v:'priv',st:'active',hubs:['tak'],tags:['Offline maps','FedData'],url:J+'WinTAK-Plugin_OpenAtlas',d:'The WinTAK port of the OpenAtlas offline map-data plugin.'},
-  {n:'ImageFolderSync',cat:'WinTAK Plugin',plat:'C#',v:'pub',st:'live',hubs:['esri','tak'],tags:['GPS photos','DataSync','Markers'],url:J+'WinTAK_Plugin-ImageFolderSync',d:'Watches a folder for GPS-tagged photos and auto-plots them as WinTAK map markers, with broadcast or contact/DataSync-mission targeting.'},
-  {n:'WinTAK Template',cat:'WinTAK Plugin',plat:'C#',v:'pub',st:'fork',hubs:['tak'],tags:['MEF','WPF','≥4.9'],url:J+'WinTAK-PluginTemplate',d:'Upstream MEF-based plugin template for WinTAK ≥ 4.9 — the reference scaffold for the WinTAK plugins here.'},
-  // ---- CloudTAK / Web ----
-  {n:'StatusBoard CAP',cat:'CloudTAK / Web',plat:'Vue/TS',v:'priv',st:'active',hubs:['cloudtak','cap','tak'],tags:['Vue','Reactive store','CoT'],url:J+'CloudTAK-Plugin_StatusBoard_CAP',d:'Replaces ILWG\'s shared "Status Board" Google Sheet with a live, role-based, CoT-aware mission board. One reactive store; At-A-Glance and IC dashboards are computed views.'},
-  {n:'CommandTAK — CAP C3',cat:'CloudTAK / Web',plat:'Vue/TS',v:'priv',st:'active',hubs:['cloudtak','wmirs','cap'],tags:['WMIRS','C3','Roster/Sorties'],url:J+'CloudTAK-Plugin_CommandTAK_CAP',d:'CAP C3 — surfaces live WMIRS data (personnel roster, air & ground sorties, comm log, unit log, mission files) directly inside CloudTAK.'},
-  {n:'CloudTAK Plugin Dev',cat:'CloudTAK / Web',plat:'TypeScript',v:'pub',st:'docs',hubs:['cloudtak'],tags:['Scaffold','Reference'],url:J+'CloudTAK-Plugin_Development',d:'A practical guide, reference and working scaffold for building CloudTAK plugins — the toolkit the CAP CloudTAK plugins are built on.'},
-  {n:'FeatureLink DisplayConfig',cat:'CloudTAK / Web',plat:'Web App',v:'pub',st:'live',hubs:['esri'],tags:['Symbology','QR export','Pages'],url:'https://jpat-12.github.io/FeatureLink-DisplayConfig/',d:'Web app to author symbology/labels/popups for FeatureLink exports, with live QR export. Hosted on GitHub Pages.'},
-  {n:'EsriDashboard Suite',cat:'CloudTAK / Web',plat:'Web',v:'priv',st:'active',hubs:['esri','cloudtak'],tags:['ArcGIS','Dashboards'],url:J+'TAK-PluginSuite-EsriDashboard',d:'A TAK plugin suite bringing ArcGIS dashboards into the TAK client.'},
-  // ---- Integrations & backends ----
-  {n:'TAK-Esri Integration',cat:'Integration',plat:'Node-RED',v:'pub',st:'live',hubs:['esri','tak'],tags:['Survey123','CoT','YouTube'],url:J+'TeamAwearnessKit-Esri-Integration',d:'The Survey123 ⇄ TAK bridge: Survey123 → CoT → TAK, and TAK CoT → ArcGIS feature layer. Includes a YouTube walkthrough. (Local Node-RED-only port also exists.)'},
-  {n:'CoT Gen/Broadcast',cat:'Integration',plat:'Shell',v:'pub',st:'arch',hubs:['esri','tak'],tags:['Deprecated','Superseded'],url:J+'CoT-Generation-Broadcast',d:'Deprecated CoT generator/broadcaster — superseded by the TAK-Esri Integration.'},
-  {n:'TAK-SLACK',cat:'Integration',plat:'Backend',v:'priv',st:'active',hubs:['tak'],tags:['Slack','Bridge'],url:J+'TAK-SLACK',d:'Bridges TAK events into Slack for off-map notification and coordination.'},
-  {n:'WMIRS-Auth',cat:'Integration',plat:'Python',v:'priv',st:'active',hubs:['wmirs','cap'],tags:['eServices','2FA','Reverse-eng'],url:J+'WMIRS-Auth',d:'Log in with CAP eServices + 2FA and mirror WMIRS. Since no official REST API exists, this reverse-engineers the auth + data landscape.'},
-  {n:'ILWG-WMIRS',cat:'Integration',plat:'HTML',v:'priv',st:'active',hubs:['wmirs','cap'],tags:['ILWG','Mirror'],url:J+'ILWG-WMIRS',d:'ILWG-specific WMIRS mirror / interface layer.'},
-  {n:'DailySitReps',cat:'Integration',plat:'Automation',v:'priv',st:'plan',hubs:['wmirs','cap'],tags:['Sit-reps','Automation'],url:J+'DailySitReps',d:'Automated daily situation reports from mission data.'},
-  {n:'CAP ImageViewer DL',cat:'Integration',plat:'Python',v:'priv',st:'live',hubs:['esri','cap'],tags:['ArcGIS','Attachments','Bulk DL'],url:J+'CAP-ImageViewerDownload',d:'Script to bulk-download ArcGIS mission imagery — attachments and URL fields — filtered by mission, with predictable flat-file naming.'},
-  // ---- Infrastructure ----
-  {n:'infra-TAK',cat:'Infrastructure',plat:'Python',v:'pub',st:'live',hubs:['infra','tak'],tags:['One-click','Ubuntu/RHEL/ARM','fork'],url:J+'infra-TAK',d:'One-clone TAK-server infrastructure platform: TAK Server + Authentik + TAK Portal + CloudTAK + MediaMTX + Node-RED with automated LDAP/SSL/QR. The deployment ILWG runs.'},
-  {n:'VISTA Server',cat:'Infrastructure',plat:'HTML',v:'priv',st:'live',hubs:['video','infra','tak'],tags:['HLS','MediaMTX','WebTAK'],url:ORG+'VISTA_Server',d:'Visual Information Streaming for Tactical Analysis — authenticated HLS video for ILWG via MediaMTX + Flask/Gunicorn, integrated with WebTAK. (Illinois-Wing org.)'},
-  {n:'ILWG TAK Impl.',cat:'Infrastructure',plat:'Docs',v:'priv',st:'docs',hubs:['infra','tak'],tags:['ILWG','Deployment'],url:ORG+'IIllinoisWing-TAKImplementation',d:'ILWG\'s TAK deployment configuration and implementation notes. (Illinois-Wing org.)'},
-  {n:'TAKSERVER-INSTALL',cat:'Infrastructure',plat:'Shell',v:'pub',st:'arch',hubs:['infra'],tags:['CentOS7','Legacy'],url:J+'TAKSERVER-INSTALL',d:'A CentOS7 auto-installer for TAK Server — an earlier bare-metal approach, now superseded by infra-TAK.'},
-  {n:'PluginSuite ICU',cat:'Infrastructure',plat:'ATAK+WinTAK',v:'pub',st:'active',hubs:['video','tak'],tags:['Video','Cross-platform'],url:J+'TAK-PluginSuite-ICU_VideoStreamer',d:'The ICU video-streamer suite spanning both ATAK and WinTAK clients.'},
-  {n:'grapheneOS_cap',cat:'Infrastructure',plat:'Config',v:'priv',st:'active',hubs:['cap','infra'],tags:['GrapheneOS','Hardening'],url:J+'grapheneOS_cap',d:'GrapheneOS hardening / provisioning for CAP-issued Android field devices.'},
-  // ---- Assets ----
-  {n:'TAK-ICONS',cat:'Assets',plat:'Iconsets',v:'pub',st:'live',hubs:['esri','cap'],tags:['CAP incidents','Iconsets'],url:J+'TAK-ICONS',d:'CAP incident + user iconsets consumed by FieldTAK and DisplayConfig.'},
-  {n:'CAP Incident Icons',cat:'Assets',plat:'Iconsets',v:'pub',st:'live',hubs:['cap'],tags:['Original set','2023'],url:J+'CAP-Incident_Icons',d:'The original CAP incident icon set — ancestor of TAK-ICONS.'},
-  // ---- Docs / misc ----
-  {n:'TeamAwearnessKit',cat:'Docs',plat:'HTML',v:'pub',st:'docs',hubs:['tak'],tags:['Overview','Site'],url:J+'TeamAwearnessKit',d:'A TAK overview / landing site.'},
-  {n:'Arma3-Mods',cat:'Docs',plat:'Guide',v:'local',st:'docs',hubs:[],tags:['Arma 3','Side project'],url:null,d:'A practical Arma 3 modding guide — an unrelated side project (local only).'},
-  // ---- Upstream / vendored forks ----
-  {n:'CloudTAK',cat:'Upstream',plat:'TypeScript',v:'pub',st:'fork',hubs:['cloudtak','infra'],tags:['fork','AWS','Platform'],url:J+'CloudTAK',d:'Upstream full-featured in-browser TAK client (AWS) that the CAP CloudTAK plugins extend.'},
-  {n:'goatak',cat:'Upstream',plat:'Go',v:'pub',st:'fork',hubs:['tak'],tags:['fork','Server/Client'],url:J+'goatak',d:'Upstream fast & simple Go ATAK/CivTAK server and client.'},
-  {n:'pytak',cat:'Upstream',plat:'Python',v:'pub',st:'fork',hubs:['tak'],tags:['fork','Library'],url:J+'pytak',d:'Upstream Python package for rapid TAK integration — used by the Python backends here.'},
-  {n:'TAK-Portal',cat:'Upstream',plat:'EJS',v:'pub',st:'fork',hubs:['infra'],tags:['fork','Authentik','Certs'],url:J+'TAK-Portal',d:'Upstream user-management portal integrating Authentik + TAK Server (bundled by infra-TAK).'},
-  {n:'Meshtastic Bridge',cat:'Upstream',plat:'JavaScript',v:'pub',st:'fork',hubs:['tak'],tags:['fork','MQTT','Node-RED'],url:J+'Mestastic-Tak-Bridge',d:'Upstream bridge showing Meshtastic devices in the TAK ecosystem via MQTT + Node-RED.'},
-  {n:'tak-cad',cat:'Upstream',plat:'Java',v:'pub',st:'fork',hubs:['tak'],tags:['fork','Dispatch'],url:J+'tak-cad',d:'Upstream ATAK plugin adding Computer-Aided Dispatch for public-safety operations.'},
-];
-
-// PUBLIC BUILD: private repos are shown but not linked out (avoid 404s / exposing private URLs)
-REPOS.forEach(r=>{ if(r.v==='priv') r.url=null; });
-
-const TASKS = [
-  {pr:'Critical',c:'plan',t:'CAP TAK Classroom Training — Admin',meta:'PLANNING · DUE 2026-06-30'},
-  {pr:'High',c:'active',t:'QuickCapture 5.7 Zip',meta:'REVIEW · DUE 2026-07-01'},
-  {pr:'High',c:'plan',t:'StatusBoard: refresh TV view every 10s + write .md of next 40 improvements',meta:'PLANNING · CloudTAK-Plugin_StatusBoard_CAP'},
-  {pr:'Medium',c:'active',t:'StatusBoard: read aloud new unit / "command" entries, delegated per person',meta:'PLANNING · Voice / TTS'},
-];
+// Public repositories only. A project's text comes from the site's own list (data/projects.json), so
+// it is written once. nodes.json adds the short name, category and systems for each of those, and
+// full entries for public repositories the list leaves out. An entry with no link is a private
+// project: it is skipped and never named here.
+const STATUS={active:'active', wip:'active', legacy:'arch', docs:'docs', archived:'arch'};
+const getJSON=async u=>{const r=await fetch(u,{cache:'no-cache'}); if(!r.ok) throw new Error(`${r.status} ${u}`); return r.json();};
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+async function loadRepos(){
+  const [nodes,listed]=await Promise.all([getJSON('nodes.json'),getJSON('../data/projects.json')]);
+  const pub=new Map(listed.filter(p=>p.url).map(p=>[p.id,p])), used=new Set(), out=[];
+  const fromList=(p,node)=>({n:node.n||p.name, cat:node.cat||'Other', plat:node.plat||(p.platforms||[]).join('+')||'TAK',
+    hubs:node.hubs||[], st:STATUS[p.status]||'active', tags:(p.tags||[]).slice(0,4), url:p.url, d:p.description||''});
+  for(const node of nodes){
+    if(!node.id){out.push(node); continue;}
+    const p=pub.get(node.id); if(!p) continue; // no longer listed, or no longer public
+    used.add(node.id); out.push(fromList(p,node));
+  }
+  for(const p of pub.values()) if(!used.has(p.id)) out.push(fromList(p,{})); // new project, no line in nodes.json yet
+  return out.filter(r=>/^https:\/\/github\.com\//.test(r.url))
+    .map(r=>({...r, hubs:r.hubs.filter(id=>HUBS.some(h=>h.id===id))}));
+}
+let REPOS=[];
+try{REPOS=await loadRepos();}
+catch(e){console.error(e); document.getElementById('loaderr').hidden=false;}
 
 /* ---------- stats ---------- */
 const byStat = st => REPOS.filter(r=>r.st===st).length;
 const statTiles=[
   {n:REPOS.length,l:'Repositories',a:'var(--amber)'},
   {n:HUBS.length,l:'Systems',a:'var(--cyan)'},
-  {n:REPOS.filter(r=>r.v==='priv').length,l:'Private',a:'var(--plan)'},
+  {n:byStat('docs'),l:'Docs',a:'var(--docs)'},
   {n:byStat('live'),l:'Live',a:'var(--live)'},
   {n:byStat('active'),l:'Active',a:'var(--active)'},
-  {n:byStat('fork'),l:'Upstream',a:'var(--faint)'},
-];
+  {n:byStat('arch'),l:'Archive',a:'var(--arch)'},
+].filter(t=>t.n);
 document.getElementById('stats').innerHTML=statTiles.map(t=>
   `<div class="tile" style="--accent:${t.a}"><div class="n">${t.n}</div><div class="l">${t.l}</div></div>`).join('');
 document.getElementById('cmeta').textContent=`${REPOS.length+HUBS.length} NODES · ${HUBS.length} SYSTEMS`;
@@ -370,14 +334,14 @@ document.getElementById('cmeta').textContent=`${REPOS.length+HUBS.length} NODES 
 /* ---------- systems ---------- */
 document.getElementById('sys').innerHTML=HUBS.map(h=>{
   const c=REPOS.filter(r=>r.hubs.includes(h.id)).length;
-  return `<div class="syscard"><span class="cnt">${c} repos</span><h4>${h.name}</h4><p>${h.desc}</p></div>`;
+  return `<div class="syscard"><span class="cnt">${c} ${c===1?'repo':'repos'}</span><h4>${h.name}</h4><p>${h.desc}</p></div>`;
 }).join('');
 
-/* ---------- tasks + rollup ---------- */
-document.getElementById('tasks').innerHTML=TASKS.map(t=>
-  `<div class="task" style="--pc:${SC[t.c]}"><span class="pr">${t.pr}</span><span class="tx">${t.t}<small>${t.meta}</small></span></div>`).join('');
-const maxc=Math.max(...Object.keys(SLBL).map(byStat));
-document.getElementById('rollup').innerHTML=Object.keys(SLBL).map(st=>{
+/* ---------- status rollup ---------- */
+const STATS=Object.keys(SLBL).filter(byStat);
+document.getElementById('statlegend').innerHTML=STATS.map(st=>`<span class="k"><span class="swatch" style="background:${SC[st]}"></span> ${SLBL[st]}</span>`).join('');
+const maxc=Math.max(1,...STATS.map(byStat));
+document.getElementById('rollup').innerHTML=STATS.map(st=>{
   const c=byStat(st), w=Math.max(8,Math.round(c/maxc*100));
   return `<div class="bar"><span class="lab">${SLBL[st]}</span><div class="track"><div class="fill" style="--bc:${SC[st]};width:${w}%">${c}</div></div></div>`;
 }).join('');
@@ -386,62 +350,80 @@ document.getElementById('rollup').innerHTML=Object.keys(SLBL).map(st=>{
 const CATS=[...new Set(REPOS.map(r=>r.cat))];
 let activeCat=null, activeStat=null, query='';
 const catchips=document.getElementById('catchips');
-catchips.innerHTML=`<span class="chip" data-cat="" aria-pressed="true">All</span>`+
-  CATS.map(c=>`<span class="chip" data-cat="${c}" aria-pressed="false">${c}</span>`).join('');
+catchips.innerHTML=`<button type="button" class="chip" data-cat="" aria-pressed="true">All</button>`+
+  CATS.map(c=>`<button type="button" class="chip" data-cat="${c}" aria-pressed="false">${c}</button>`).join('');
 const statchips=document.getElementById('statchips');
-statchips.innerHTML=Object.keys(SLBL).map(s=>`<span class="chip st" data-stat="${s}" style="--c:${SC[s]}" aria-pressed="false">${SLBL[s]}</span>`).join('');
+statchips.innerHTML=STATS.map(s=>`<button type="button" class="chip st" data-stat="${s}" style="--c:${SC[s]}" aria-pressed="false">${SLBL[s]}</button>`).join('');
 
 catchips.addEventListener('click',e=>{const c=e.target.closest('.chip'); if(!c)return;
-  activeCat=c.dataset.cat||null;
-  [...catchips.children].forEach(x=>x.setAttribute('aria-pressed', (x.dataset.cat||null)===activeCat));
-  render();});
+  activeCat=c.dataset.cat||null; render();});
 statchips.addEventListener('click',e=>{const c=e.target.closest('.chip'); if(!c)return;
-  activeStat = activeStat===c.dataset.stat ? null : c.dataset.stat;
-  [...statchips.children].forEach(x=>x.setAttribute('aria-pressed', x.dataset.stat===activeStat));
-  render();});
-document.getElementById('q').addEventListener('input',e=>{query=e.target.value.toLowerCase(); render();});
+  activeStat = activeStat===c.dataset.stat ? null : c.dataset.stat; render();});
+const qbox=document.getElementById('q'), clearBtn=document.getElementById('clear');
+qbox.addEventListener('input',()=>{query=qbox.value.trim().toLowerCase(); render();});
+clearBtn.onclick=()=>{activeCat=activeStat=null; query=qbox.value=''; render(); qbox.focus();};
 
 /* ---------- repo cards ---------- */
 const grid=document.getElementById('grid');
 function matches(r){
   if(activeCat && r.cat!==activeCat) return false;
   if(activeStat && r.st!==activeStat) return false;
-  if(query){ const hay=(r.n+' '+r.cat+' '+r.d+' '+r.tags.join(' ')).toLowerCase(); if(!hay.includes(query)) return false; }
+  if(query){ const hay=[r.n,r.cat,r.plat,r.d,...r.tags].join(' ').toLowerCase(); if(!hay.includes(query)) return false; }
   return true;
 }
 grid.innerHTML=REPOS.map((r,i)=>`
   <article class="card" data-i="${i}" style="--c:${SC[r.st]}">
     <span class="stbar"></span>
-    <div class="top"><h3>${r.v==='priv'?'🔒 ':''}${r.n}</h3><span class="plat">${r.plat}</span></div>
-    <p>${r.d.length>120?r.d.slice(0,118)+'…':r.d}</p>
+    <div class="top"><h3><button type="button">${esc(r.n)}</button></h3><span class="plat">${esc(r.plat)}</span></div>
+    <p>${esc(r.d.length>120?r.d.slice(0,118)+'…':r.d)}</p>
     <div class="foot"><span class="pill">${SLBL[r.st]}</span><span class="hubs">${r.hubs.map(h=>h.toUpperCase()).join(' · ')||'STANDALONE'}</span></div>
   </article>`).join('');
+const hubNames=r=>r.hubs.map(id=>HUBS.find(h=>h.id===id).name).join(', ')||'Standalone';
+const textlist=document.getElementById('textlist'), viewBtn=document.getElementById('viewtoggle');
+viewBtn.onclick=()=>{const on=textlist.hidden; textlist.hidden=!on; grid.hidden=on; viewBtn.setAttribute('aria-pressed',on);};
+function renderTextList(){
+  textlist.innerHTML=CATS.map(c=>{
+    const rs=REPOS.filter(r=>r.cat===c&&matches(r)); if(!rs.length) return '';
+    return `<h3>${c}</h3><ul>${rs.map(r=>`<li><a href="${esc(r.url)}">${esc(r.n)}</a> (${SLBL[r.st]}, ${esc(r.plat)}): ${esc(r.d)}<small>Systems: ${hubNames(r)}</small></li>`).join('')}</ul>`;
+  }).join('');
+}
 function render(){
   let shown=0;
-  [...grid.children].forEach(el=>{const ok=matches(REPOS[+el.dataset.i]); el.classList.toggle('dim',!ok); if(ok)shown++;});
+  [...grid.children].forEach(el=>{const ok=matches(REPOS[+el.dataset.i]); el.hidden=!ok; if(ok)shown++;});
+  [...catchips.children].forEach(x=>x.setAttribute('aria-pressed',(x.dataset.cat||null)===activeCat));
+  [...statchips.children].forEach(x=>x.setAttribute('aria-pressed',x.dataset.stat===activeStat));
+  clearBtn.hidden=!(activeCat||activeStat||query);
+  document.getElementById('empty').hidden=shown>0;
   document.getElementById('rcount').textContent=`${shown} / ${REPOS.length} SHOWN`;
+  renderTextList();
   if(sim) sim.setFilter(matches);
 }
 grid.addEventListener('click',e=>{const c=e.target.closest('.card'); if(c) openDrawer(REPOS[+c.dataset.i]);});
 
 /* ---------- drawer ---------- */
 const drawer=document.getElementById('drawer'), scrim=document.getElementById('scrim');
+const page=document.querySelector('.wrap'); let returnFocus=null;
 function openDrawer(r){
   document.getElementById('dcat').textContent=r.cat.toUpperCase();
   document.getElementById('dname').textContent=r.n;
-  const hubNames=r.hubs.map(id=>HUBS.find(h=>h.id===id).name).join(', ')||'Standalone';
   document.getElementById('dbody').innerHTML=`
-    <p class="desc">${r.d}</p>
+    <p class="desc">${esc(r.d)}</p>
     <div class="drow"><span class="k">Status</span><span class="v" style="color:${SC[r.st]}">${SLBL[r.st]}</span></div>
-    <div class="drow"><span class="k">Access</span><span class="v">${r.v==='priv'?'🔒 Private':r.v==='local'?'Local only':'Public'}</span></div>
-    <div class="drow"><span class="k">Platform</span><span class="v">${r.plat}</span></div>
-    <div class="drow"><span class="k">Category</span><span class="v">${r.cat}</span></div>
-    <div class="drow"><span class="k">Systems</span><span class="v">${hubNames}</span></div>
-    <div class="drow" style="border:0;padding-bottom:2px"><span class="k">Stack</span><span class="v"><div class="taglist">${r.tags.map(t=>`<span class="tag">${t}</span>`).join('')}</div></span></div>
-    ${r.url?`<a class="glink" href="${r.url}" target="_blank" rel="noopener">Open on GitHub ↗</a>`:(r.v==='priv'?`<span class="glink local">🔒 Private / internal — not publicly linked</span>`:`<span class="glink local">Local — no public remote</span>`)}`;
-  drawer.classList.add('open'); drawer.setAttribute('aria-hidden','false'); scrim.classList.add('open');
+    <div class="drow"><span class="k">Platform</span><span class="v">${esc(r.plat)}</span></div>
+    <div class="drow"><span class="k">Category</span><span class="v">${esc(r.cat)}</span></div>
+    <div class="drow"><span class="k">Systems</span><span class="v">${hubNames(r)}</span></div>
+    <div class="drow" style="border:0;padding-bottom:2px"><span class="k">Stack</span><span class="v"><div class="taglist">${r.tags.map(t=>`<span class="tag">${esc(t)}</span>`).join('')}</div></span></div>
+    <a class="glink" href="${esc(r.url)}" target="_blank" rel="noopener">Open on GitHub ↗</a>`;
+  returnFocus=document.activeElement;
+  drawer.inert=false; page.inert=true;
+  drawer.classList.add('open'); scrim.classList.add('open'); document.getElementById('dx').focus();
 }
-function closeDrawer(){drawer.classList.remove('open'); drawer.setAttribute('aria-hidden','true'); scrim.classList.remove('open');}
+function closeDrawer(){
+  if(drawer.inert) return;
+  drawer.inert=true; page.inert=false;
+  drawer.classList.remove('open'); scrim.classList.remove('open');
+  if(returnFocus) returnFocus.focus({preventScroll:true});
+}
 document.getElementById('dx').onclick=closeDrawer; scrim.onclick=closeDrawer;
 addEventListener('keydown',e=>{if(e.key==='Escape')closeDrawer();});
 
@@ -463,7 +445,9 @@ class Sim{
     this.map={}; this.nodes.forEach(n=>this.map[n.id]=n);
     this.resize();
   }
-  setFilter(fn){this.filterFn=fn; this.nodes.forEach(n=>{if(!n.hub) n.vis=fn(n.ref);});}
+  setFilter(fn){this.filterFn=fn; this.nodes.forEach(n=>{if(!n.hub) n.vis=fn(n.ref);});
+    if(this.hoverId&&this.map[this.hoverId].vis===false) select(null); else this.refresh();}
+  refresh(){if(reduce) this.draw();} // no animation loop runs under reduced motion
   resize(){
     const dpr=Math.min(2,devicePixelRatio||1); const rect=cvs.getBoundingClientRect();
     this.W=rect.width; this.H=rect.height;
@@ -529,25 +513,38 @@ class Sim{
   }
   loop(){this.step(); this.draw(); this._raf=requestAnimationFrame(()=>this.loop());}
   start(){if(reduce){for(let i=0;i<260;i++)this.step(); this.draw();} else this.loop();}
-  pick(x,y){let best=null,bd=1e9; for(const n of this.nodes){const d=Math.hypot(n.x-x,n.y-y); if(d<n.r+8&&d<bd){bd=d;best=n;}} return best;}
+  pick(x,y){let best=null,bd=1e9; for(const n of this.nodes){const d=Math.hypot(n.x-x,n.y-y); if(n.vis!==false&&d<n.r+8&&d<bd){bd=d;best=n;}} return best;}
 }
 
+const TIP=matchMedia('(hover:none)').matches?'TAP A NODE FOR DETAILS':'HOVER A NODE OR USE ARROW KEYS';
+function select(n){
+  sim.hoverId=n?n.id:null;
+  document.getElementById('hovertip').textContent = n ? (n.hub? `SYSTEM · ${n.ref.name.toUpperCase()} · ${sim.neighbors(n.id).size} LINKS` : `${n.ref.n.toUpperCase()} · ${SLBL[n.ref.st].toUpperCase()}`) : TIP;
+  sim.refresh();
+}
 function initSim(){
-  sim=new Sim(); sim.setFilter(matches); sim.start();
+  sim=new Sim(); select(null); render(); sim.start();
+  new MutationObserver(()=>sim.refresh()).observe(document.documentElement,{attributeFilter:['data-theme']});
   const pos=e=>{const r=cvs.getBoundingClientRect(); const t=e.touches?e.touches[0]:e; return {x:t.clientX-r.left,y:t.clientY-r.top};};
-  const tip=document.getElementById('hovertip');
   function hover(e){const{x,y}=pos(e); const n=sim.pick(x,y);
-    sim.hoverId=n?n.id:null; cvs.style.cursor=n?'pointer':'grab';
-    tip.textContent = n ? (n.hub? `SYSTEM · ${n.ref.name.toUpperCase()} · ${REPOS.filter(r=>r.hubs.includes(n.ref.id)).length} LINKS` : `${n.ref.n.toUpperCase()} · ${SLBL[n.ref.st].toUpperCase()}`) : 'HOVER A NODE TO TRACE LINKS';
+    cvs.style.cursor=n?'pointer':'grab'; if((n?n.id:null)!==sim.hoverId) select(n);
   }
   cvs.addEventListener('mousemove',e=>{if(!sim.drag)hover(e); else{const{x,y}=pos(e); sim.drag.x=x; sim.drag.y=y; sim.drag.vx=sim.drag.vy=0;}});
   cvs.addEventListener('mousedown',e=>{const{x,y}=pos(e); const n=sim.pick(x,y); if(n){sim.drag=n; sim.hoverId=n.id;}});
   addEventListener('mouseup',()=>{if(sim)sim.drag=null;});
   cvs.addEventListener('click',e=>{const{x,y}=pos(e); const n=sim.pick(x,y); if(n&&!n.hub&&Math.hypot(n.vx,n.vy)<2)openDrawer(n.ref);});
-  cvs.addEventListener('touchstart',e=>{const{x,y}=pos(e); const n=sim.pick(x,y); if(n){sim.drag=n; sim.hoverId=n.id; hover(e); if(!n.hub)openDrawer(n.ref);}},{passive:true});
+  cvs.addEventListener('touchstart',e=>{const{x,y}=pos(e); const n=sim.pick(x,y); if(n){sim.drag=n; sim.hoverId=n.id; hover(e);}},{passive:true});
   cvs.addEventListener('touchmove',e=>{if(sim.drag){const{x,y}=pos(e); sim.drag.x=x; sim.drag.y=y; sim.drag.vx=sim.drag.vy=0;}},{passive:true});
   addEventListener('touchend',()=>{if(sim)sim.drag=null;});
-  let rt; addEventListener('resize',()=>{clearTimeout(rt); rt=setTimeout(()=>sim.resize(),150);});
+  let rt; addEventListener('resize',()=>{clearTimeout(rt); rt=setTimeout(()=>{sim.resize(); sim.refresh();},150);});
+  cvs.addEventListener('keydown',e=>{
+    const ns=sim.nodes.filter(n=>n.vis!==false), i=ns.findIndex(n=>n.id===sim.hoverId);
+    const to={ArrowRight:i+1,ArrowDown:i+1,ArrowLeft:i<0?-1:i-1,ArrowUp:i<0?-1:i-1,Home:0,End:-1}[e.key];
+    if(to!==undefined){e.preventDefault(); select(ns.at(to%ns.length));}
+    else if((e.key==='Enter'||e.key===' ')&&i>=0){e.preventDefault(); if(!ns[i].hub) openDrawer(ns[i].ref);}
+    else if(e.key==='Escape') select(null);
+  });
+  cvs.addEventListener('blur',()=>{if(drawer.inert) select(null);});
 }
 
 /* ---------- clock ---------- */
@@ -559,7 +556,8 @@ function tick(){
 }
 setInterval(tick,1000); tick();
 document.getElementById('fstamp').textContent='STAMP '+new Date().toISOString().slice(0,10).replace(/-/g,'.');
-document.getElementById('rcount').textContent=`${REPOS.length} / ${REPOS.length} SHOWN`;
 
 initSim();
 </script>
+</body>
+</html>

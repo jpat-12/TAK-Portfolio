@@ -4,13 +4,27 @@ Source for Jonathan Pattara's portfolio site at <https://jonathan.pattara.us> (s
 It is a static site with no build step. Each page is a single HTML file with inline CSS and
 JS, published by GitHub Pages from this repo.
 
+**Just want to see the projects?** Go to <https://jonathan.pattara.us>. You don't need anything from this page. The rest
+is for people who want to change the site or see how it works.
+
+**Run it on your computer:** you need git and Python 3.
+
+```bash
+git clone https://github.com/jpat-12/TAK-Portfolio.git
+cd TAK-Portfolio
+python3 -m http.server 8080    # then open http://localhost:8080/
+```
+
+Opening `index.html` directly doesn't work, because the pages load the project list over HTTP.
+
 ## Layout
 
 | Path | What it is |
 |---|---|
 | `index.html` | Home page. Its Field index section lists projects from `data/projects.json`. |
 | `projects/index.html` | Searchable project list (Fuse.js). It reads `../data/projects.json`. |
-| `constellation/index.html` | Interactive map of how the repositories relate. The home page also embeds it (`constellation/?embed`). |
+| `constellation/index.html` | Interactive map of how the repositories relate. The home page also embeds it (`constellation/?embed`). It reads `data/projects.json` and `constellation/nodes.json` when it loads. |
+| `constellation/nodes.json` | What the map needs that the project list doesn't have, see below. |
 | `data/projects.json` | The project list every live page reads. **Generated**, see below. |
 | `data/details.json` | Hand-written text for each project, keyed by repo name. |
 | `scripts/sync-projects.mjs` | Builds `data/projects.json` from GitHub and `data/details.json`. |
@@ -42,6 +56,22 @@ Local run (the token is optional, but without one GitHub's rate limits apply):
 GITHUB_TOKEN=<token> node scripts/sync-projects.mjs
 ```
 
+## The constellation
+
+The map's text, status and links come from `data/projects.json`, so they are written once. A
+project with no `url` there is private and is left off the map. `constellation/nodes.json` adds a
+line per project with its short name (`n`), category (`cat`), platform label (`plat`) and the
+shared systems it links to (`hubs`, ids from `HUBS` in `constellation/index.html`):
+
+```json
+{"id": "my-plugin", "n": "My Plugin", "cat": "ATAK Plugin", "plat": "Java", "hubs": ["tak", "cap"]}
+```
+
+A project without a line still appears, in the category "Other" with no links. For a public
+repository that isn't in the project list, leave out `id` and also give `st` (`live`, `active`,
+`plan`, `docs` or `arch`), `tags`, `url` and `d` (description). This repo is public: never name a
+private repository in `nodes.json`.
+
 ## How it deploys
 
 `.github/workflows/pages.yml` runs on every push to `master`, once a day (09:17 UTC), and on
@@ -70,12 +100,6 @@ on a real phone before it goes live.
 - When `/dev/` looks right, merge `dev` into `master` to put it live.
 
 Pages paths are relative, so a page works the same at `/` and at `/dev/`.
-
-## Local preview
-
-```bash
-python -m http.server 8080    # then open http://localhost:8080/
-```
 
 ## Third-party assets
 
