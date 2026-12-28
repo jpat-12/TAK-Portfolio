@@ -1,7 +1,7 @@
 [
   {"id": "quickcapture", "n": "QuickCapture", "cat": "ATAK Plugin", "plat": "Java", "hubs": ["esri", "cap"]},
-  {"n": "EFJohnson 5112", "cat": "ATAK Plugin", "plat": "Java", "st": "active", "hubs": ["tak", "cap"], "tags": ["P25", "VHF", "USB serial", "CoT"], "url": "https://github.com/jpat-12/ATAK-Plugin-EFJohnson", "d": "CoT transport over VHF P25 packet data using an EF Johnson 5112 as an RF modem. No cloud, no subscription: radio + Android is the whole system."},
-  {"id": "tak-plugin-ui-builder", "n": "Plugin UI Builder", "cat": "ATAK Plugin", "plat": "JavaScript", "hubs": []},
+  {"id": "efjohnson", "n": "EFJohnson 5112", "cat": "ATAK Plugin", "plat": "Java", "hubs": ["tak", "cap"]},
+  {"id": "tak-plugin-ui-builder", "n": "Plugin UI Builder", "cat": "ATAK Plugin", "plat": "TypeScript", "hubs": []},
   {"id": "wintak-imagefolderync", "n": "ImageFolderSync", "cat": "WinTAK Plugin", "plat": "C#", "hubs": ["esri", "tak"]},
   {"id": "icu-atak", "n": "PluginSuite ICU", "cat": "Plugin Suite", "plat": "ATAK+WinTAK", "hubs": ["video", "tak"]},
   {"id": "featurelink", "n": "FeatureLink", "cat": "Plugin Suite", "plat": "ATAK+WinTAK+Web", "hubs": ["esri", "tak", "cloudtak"]},
@@ -17,6 +17,5 @@
   {"id": "infratak-migrate-authentik", "n": "Authentik Migrator", "cat": "Infrastructure", "plat": "infra-TAK", "hubs": ["infra"]},
   {"id": "takportal-hosted-plugins", "n": "Hosted ATAK Plugins", "cat": "Infrastructure", "plat": "Shell", "hubs": ["infra"]},
   {"n": "TAKSERVER-INSTALL", "cat": "Infrastructure", "plat": "Shell", "st": "arch", "hubs": ["infra"], "tags": ["CentOS7", "Legacy"], "url": "https://github.com/jpat-12/TAKSERVER-INSTALL", "d": "A CentOS7 auto-installer for TAK Server — an earlier bare-metal approach, now superseded by infra-TAK."},
-  {"n": "TAK-ICONS", "cat": "Assets", "plat": "Iconsets", "st": "live", "hubs": ["esri", "cap"], "tags": ["CAP incidents", "Iconsets"], "url": "https://github.com/jpat-12/TAK-ICONS", "d": "CAP incident and team-role map icons for TAK clients."},
-  {"n": "TeamAwearnessKit", "cat": "Docs", "plat": "HTML", "st": "docs", "hubs": ["tak"], "tags": ["Overview", "Site"], "url": "https://github.com/jpat-12/TeamAwearnessKit", "d": "A TAK overview / landing site."}
+  {"id": "tak-icons", "n": "TAK-ICONS", "cat": "Assets", "plat": "Iconsets", "hubs": ["esri", "cap"]}
 ]

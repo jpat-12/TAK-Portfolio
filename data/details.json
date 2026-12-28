@@ -2,7 +2,7 @@
   "TAK-PluginSuite-ATAK_ICU": {
     "id": "icu-atak",
     "name": "TAK-PluginSuite-ATAK_ICU",
-    "description": "Turns a TAK device's own camera into a live video source on the map, with no drone or external datalink. Two native implementations: ATAK-ICU (Java, Camera2 + hardware H.264, RTSP/RTMP/SRT transports) and WinTAK-ICU (C#, FFmpeg camera or screen share).",
+    "description": "Turns a TAK device's own camera into a live video source on the map, with no drone or external datalink. Two native implementations: ATAK-ICU (Java, Camera2 + hardware H.264, RTSP/RTMP transports) and WinTAK-ICU (C#, FFmpeg webcam or screen share).",
     "highlight": "3,300+ downloads. 15–20 live feeds over LTE in one SAR training; mesh radio, LTE and IP camera feeds at once on a real mission.",
     "context": "personal",
     "role": "Sole Developer",
@@ -26,7 +26,7 @@
   "TAK-PluginSuite-FeatureLink": {
     "id": "featurelink",
     "name": "TAK-PluginSuite-FeatureLink",
-    "description": "Bidirectional bridge between Esri ArcGIS Feature Services and the TAK ecosystem. Pushes CoT to ArcGIS feature layers, writes PLI tracks back from feature layers to TAK. Full platform coverage: ATAK 5.6/5.7, WinTAK 5.6/5.7, CloudTAK, and TAK Portal.",
+    "description": "Bidirectional bridge between Esri ArcGIS Feature Services and the TAK ecosystem. Feature layers land in TAK as editable CoT map items; map items and PLI history are written back to the hosted layer. Modules for ATAK 5.6/5.7, WinTAK 5.6/5.7, TAKX 5.8, CloudTAK and TAK Portal.",
     "highlight": "One feature service, visible and editable from ATAK, WinTAK, CloudTAK and ArcGIS at once. Grew out of the TAK-Esri Integration. 100+ commits, 2 releases.",
     "context": "personal",
     "role": "Sole Developer",
@@ -36,6 +36,7 @@
     "platforms": [
       "ATAK",
       "WinTAK",
+      "TAKX",
       "CloudTAK"
     ],
     "tags": [
@@ -83,8 +84,8 @@
   "TeamAwearnessKit-Esri-Integration": {
     "id": "tak-esri",
     "name": "TeamAwearnessKit-Esri-Integration",
-    "description": "Survey123 submissions become CoT on a TAK Server, and TAK unit and point messages are logged back to an ArcGIS Online feature layer. Node-RED flows, Ubuntu setup scripts and a YouTube walkthrough.",
-    "highlight": "Precursor to FeatureLink: the original Survey123 ⇄ TAK bridge, and the most-forked repo in the set.",
+    "description": "Survey123 submissions become CoT on a TAK Server, and TAK unit and point messages are logged back to an ArcGIS Online feature layer. Node-RED flows, Ubuntu and Rocky Linux setup scripts and a YouTube walkthrough. Kept for existing installs.",
+    "highlight": "Precursor to FeatureLink: the original Survey123 ⇄ TAK bridge.",
     "context": "cap",
     "role": "Sole Developer",
     "year": "2025",
@@ -107,7 +108,7 @@
   "ATAK-Plugin-QuickCapture": {
     "id": "quickcapture",
     "name": "ATAK-Plugin-QuickCapture",
-    "description": "Quick feature capture and sync to ArcGIS feature services from ATAK. QR-code project templates, photo attachments, CalTopo integration, and bidirectional ArcGIS sync with offline support.",
+    "description": "Loads an ArcGIS QuickCapture project into ATAK by QR code or link. Tap a button to save your position, time and callsign to an ArcGIS feature layer, or press and hold to place the point on the map. Keeps the project's own groups, labels, colors and fields.",
     "highlight": "ArcGIS QuickCapture button grids inside ATAK. 6 stars, 3 releases.",
     "context": "personal",
     "role": "Sole Developer",
@@ -121,18 +122,17 @@
       "Java",
       "Esri",
       "ArcGIS",
-      "CalTopo",
       "QR code",
-      "offline sync",
-      "photo attachments"
+      "QuickCapture",
+      "feature service"
     ],
     "order": 5
   },
   "InfraTAK-Module-MigrateAuthentik": {
     "id": "infratak-migrate-authentik",
     "name": "InfraTAK-Module-MigrateAuthentik",
-    "description": "infra-TAK module for migrating Authentik SSO configurations between versions or instances. Automates the transition of authentication flows, users, groups, and applications.",
-    "highlight": "Automates the painful Authentik migration process for TAK infrastructure operators upgrading SSO stacks.",
+    "description": "infra-TAK module that moves an Authentik deployment to a different machine from the web console: backup, copy, restore and cutover, with a dry run first and a rollback step. For infra-TAK consoles before v10.2.12-alpha.",
+    "highlight": "Moves a TAK server's login system to a new machine from a web page instead of scripts run by hand over SSH.",
     "context": "personal",
     "role": "Sole Developer",
     "year": "2026",
@@ -142,7 +142,7 @@
       "Server"
     ],
     "tags": [
-      "Vue 3",
+      "Python",
       "Authentik",
       "SSO",
       "migration",
@@ -185,7 +185,7 @@
   "TAK-Plugin-UI-Builder": {
     "id": "tak-plugin-ui-builder",
     "name": "TAK-Plugin-UI-Builder",
-    "description": "Drag-and-drop visual designer for ATAK plugin layouts. Generates valid Java/XML for DropDownReceiver dialogs and panels. No build step — deployed as a static GitHub Pages app.",
+    "description": "Drag-and-drop designer for TAK plugin screens, in the browser. Covers ATAK, WinTAK, TAKX, WebTAK, CloudTAK and WearTAK. Exports a handoff package (UI spec, mockups, prompt and starter code) that a developer or coding agent turns into a plugin.",
     "highlight": "Live at jpat-12.github.io/TAK-Plugin-UI-Builder — zero-install dev tool for the TAK community.",
     "context": "personal",
     "role": "Sole Developer",
@@ -193,10 +193,16 @@
     "status": "active",
     "demo": "https://jpat-12.github.io/TAK-Plugin-UI-Builder",
     "platforms": [
-      "ATAK"
+      "ATAK",
+      "WinTAK",
+      "TAKX",
+      "WebTAK",
+      "CloudTAK",
+      "WearTAK"
     ],
     "tags": [
-      "JavaScript",
+      "TypeScript",
+      "Vue 3",
       "drag-and-drop",
       "code generation",
       "developer tools",
@@ -207,7 +213,7 @@
   "WebTAK-Plugin-VideoViewer": {
     "id": "webtak-videoviewer",
     "name": "WebTAK-Plugin-VideoViewer",
-    "description": "Floating, resizable video windows for RTSP/RTSPS/SRT/RTMP/HLS feeds layered over the WebTAK map. Routes all streams through TAK Restreamer (MediaMTX) as HLS or WebRTC WHEP. Built for the ILWG CAP / VISTA stack.",
+    "description": "Floating, resizable video windows for RTSP/RTSPS/SRT/RTMP/HLS feeds layered over the WebTAK map. Routes all streams through TAK Restreamer (MediaMTX) as HLS or WebRTC WHEP. Built for the ILWG CAP / ORIEL stack.",
     "highlight": "Live camera feeds from MediaMTX directly overlaid on the WebTAK common operating picture.",
     "context": "cap",
     "role": "Sole Developer",
@@ -254,12 +260,12 @@
   "WebTAK-Plugin-Channels": {
     "id": "webtak-channels",
     "name": "WebTAK-Plugin-Channels",
-    "description": "Channel and group management plugin for WebTAK in the ILWG CAP / VISTA stack. Browse, join, and manage TAK channels directly from the WebTAK map interface.",
-    "highlight": "Brings multi-channel coordination to WebTAK dispatchers during ILWG activations.",
+    "description": "Channels panel for WebTAK in the ILWG CAP / ORIEL stack. Lists the channels you belong to, with search and a switch to turn each one on or off. With a standard install, WebTAK's own map may still show a channel that is switched off.",
+    "highlight": "Brings ATAK's channel list to WebTAK, which doesn't have one.",
     "context": "cap",
     "role": "Sole Developer",
     "year": "2026",
-    "status": "active",
+    "status": "wip",
     "demo": "",
     "platforms": [
       "WebTAK"
@@ -275,7 +281,7 @@
   },
   "WinTAK-Plugin-ImageFolderSync": {
     "id": "wintak-imagefolderync",
-    "name": "WinTAK_Plugin-ImageFolderSync",
+    "name": "WinTAK-Plugin-ImageFolderSync",
     "description": "WinTAK plugin that watches a folder for GPS-tagged photos and automatically plots them as map markers. Supports broadcast, targeted contacts, and DataSync mission feeds — with attachment links in the marker popup.",
     "highlight": "GPS-tagged drone or field camera photos appear on the TAK map as soon as they land in the watched folder.",
     "context": "personal",
@@ -328,7 +334,7 @@
   "TAKPortal-Plugin-HostedATAKPlugins": {
     "id": "takportal-hosted-plugins",
     "name": "TAKPortal-Plugin-HostedATAKPlugins",
-    "description": "Shell installer that patches a TAK Portal checkout in-place to serve hosted ATAK plugins directly from the portal. Operators scan and install plugins from within ATAK without sideloading APKs.",
+    "description": "Shell installer that patches a TAK Portal checkout in-place to serve hosted ATAK plugins directly from the portal. Devices install and update plugins through ATAK's built-in Update Server setting, with a per-device token, without sideloading APKs.",
     "highlight": "One-command patch makes TAK Portal a full plugin distribution hub — no sideloading, no manual APK transfer.",
     "context": "personal",
     "role": "Sole Developer",
@@ -351,8 +357,8 @@
   },
   "CloudTAK-Plugin-Development": {
     "id": "cloudtak-plugin-dev",
-    "name": "CloudTAK-Plugin_Development",
-    "description": "Practical guide, API reference, and copy-paste scaffold for building CloudTAK plugins. Covers the web plugin (Vue 3 / TypeScript) and server route halves, verified against CloudTAK 13.14.1. Includes version-drift guidance.",
+    "name": "CloudTAK-Plugin-Development",
+    "description": "Practical guide, API reference, and copy-paste scaffold for building CloudTAK plugins. Covers runtime bundles and compiled-in plugins, with the web (Vue 3 / TypeScript) and server route halves. Written against CloudTAK 14.17.3, with version-drift guidance.",
     "highlight": "The reverse-engineered CloudTAK plugin contract in one repo — docs, working template, and API reference.",
     "context": "personal",
     "role": "Sole Developer",
@@ -371,5 +377,50 @@
       "documentation"
     ],
     "order": 15
+  },
+  "ATAK-Plugin-EFJohnson": {
+    "id": "efjohnson",
+    "name": "ATAK-Plugin-EFJohnson",
+    "description": "Sends positions, chat and map points between ATAK devices over VHF P25 packet data, with an EF Johnson 5112 portable as the modem and no internet, phone signal or server. Queues by priority and paces transmissions to save airtime. Development build: so far it works with a simulated radio only, not yet a real one.",
+    "highlight": "CoT over a VHF radio channel, with no network at all. In development against a simulated radio.",
+    "context": "personal",
+    "role": "Sole Developer",
+    "year": "2026",
+    "status": "wip",
+    "demo": "",
+    "platforms": [
+      "ATAK"
+    ],
+    "tags": [
+      "Java",
+      "P25",
+      "VHF",
+      "CoT",
+      "USB serial",
+      "radio"
+    ],
+    "order": 16
+  },
+  "TAK-ICONS": {
+    "id": "tak-icons",
+    "name": "TAK-ICONS",
+    "description": "Two ready-to-import iconsets for TAK apps: 33 incident icons (fire, flood, command post, crash site and more) and 95 team-member icons in different roles and colors. Most incident icons are based on the NAPSG Foundation symbol library.",
+    "highlight": "128 incident and team icons, packaged as two zips that import straight into ATAK.",
+    "context": "personal",
+    "role": "Maintainer",
+    "year": "2026",
+    "status": "active",
+    "demo": "",
+    "platforms": [
+      "ATAK"
+    ],
+    "tags": [
+      "iconset",
+      "CoT",
+      "NAPSG",
+      "incident icons",
+      "Python"
+    ],
+    "order": 17
   }
 }

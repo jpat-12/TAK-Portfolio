@@ -1,0 +1,5 @@
+# Don't block /dev/ here: its pages carry a noindex tag that crawlers must be able to read.
+User-agent: *
+Allow: /
+
+Sitemap: https://jonathan.pattara.us/sitemap.xml
