@@ -17,6 +17,16 @@ python3 -m http.server 8080    # then open http://localhost:8080/
 
 Opening `index.html` directly doesn't work, because the pages load the project list over HTTP.
 
+## What it looks like
+
+![The Field index on the home page: a searchable list of projects with filters above it](docs/images/home-field-index.png)
+
+The Field index on the home page, filled from `data/projects.json`.
+
+<img src="docs/images/home-phone.png" width="300" alt="The home page on a phone, with the first case study card">
+
+The top of the home page on a phone.
+
 ## Layout
 
 | Path | What it is |
