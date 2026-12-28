@@ -40,6 +40,7 @@ The top of the home page on a phone.
 | `scripts/sync-projects.mjs` | Builds `data/projects.json` from GitHub and `data/details.json`. |
 | `assets/` | Photos and case-study images. |
 | `robots.txt`, `sitemap.xml` | Help search engines find every page. Add new pages to the sitemap. |
+| `google0544c1808ee2e281.html` | Proves to Google Search Console that Jonathan owns the site. Don't edit or delete it. |
 | `.github/workflows/pages.yml` | Syncs the project list, then deploys to Pages. |
 
 ## How `data/projects.json` drives the site
