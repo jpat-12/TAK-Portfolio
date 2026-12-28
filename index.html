@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Jonathan Pattara · Infrastructure, with judgment</title>
 <meta name="description" content="Jonathan Pattara builds offline-first mission systems for search and rescue, and studies how networks are secured and governed.">
+<!-- Relative on purpose: the /dev/ preview must not claim to be the live page. -->
+<link rel="canonical" href="./">
 <meta name="theme-color" content="#E9E3D6">
 <link rel="icon" href="favicon.ico" sizes="48x48">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%2313233A'/%3E%3Ccircle cx='32' cy='32' r='24' fill='none' stroke='%23B08A2E' stroke-width='1.5'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='Georgia,serif' font-weight='600' font-size='24' fill='%23E9E3D6'%3EJP%3C/text%3E%3C/svg%3E">
@@ -22,6 +24,44 @@
 <meta name="twitter:title" content="Jonathan Pattara · Infrastructure, with judgment">
 <meta name="twitter:description" content="Jonathan Pattara builds offline-first mission systems for search and rescue, and studies how networks are secured and governed.">
 <meta name="twitter:image" content="https://jonathan.pattara.us/assets/jonathan-sq.jpg">
+<!-- Tells search engines who this site is about. Only facts already shown on the page. -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://jonathan.pattara.us/#website",
+      "url": "https://jonathan.pattara.us/",
+      "name": "Jonathan Pattara",
+      "inLanguage": "en",
+      "publisher": {"@id": "https://jonathan.pattara.us/#person"}
+    },
+    {
+      "@type": "ProfilePage",
+      "@id": "https://jonathan.pattara.us/#profile",
+      "url": "https://jonathan.pattara.us/",
+      "name": "Jonathan Pattara",
+      "isPartOf": {"@id": "https://jonathan.pattara.us/#website"},
+      "mainEntity": {"@id": "https://jonathan.pattara.us/#person"}
+    },
+    {
+      "@type": "Person",
+      "@id": "https://jonathan.pattara.us/#person",
+      "name": "Jonathan Pattara",
+      "givenName": "Jonathan",
+      "familyName": "Pattara",
+      "url": "https://jonathan.pattara.us/",
+      "image": "https://jonathan.pattara.us/assets/jonathan.jpg",
+      "description": "Jonathan Pattara builds offline-first mission systems for search and rescue, and studies how networks are secured and governed.",
+      "affiliation": {"@type": "CollegeOrUniversity", "name": "Liberty University", "url": "https://www.liberty.edu/"},
+      "memberOf": {"@type": "Organization", "name": "Civil Air Patrol", "url": "https://www.gocivilairpatrol.com/"},
+      "knowsAbout": ["Team Awareness Kit (TAK)", "Network engineering", "Network security", "Search and rescue technology"],
+      "sameAs": ["https://www.linkedin.com/in/jonathan-pattara/", "https://github.com/jpat-12"]
+    }
+  ]
+}
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
@@ -134,6 +174,7 @@ img{max-width:100%;display:block}
 .statement{padding-top:clamp(64px,10vw,128px);padding-bottom:64px;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px}
 .statement h1{grid-column:1/-1;font-family:var(--serif);font-weight:400;font-size:clamp(34px,5.2vw,68px);line-height:1.06;letter-spacing:-.01em;margin:0;max-width:16ch}
 .statement h1 em{color:var(--brass-text)}
+.statement h1 .name{display:block;font-family:var(--mono);font-size:13px;line-height:1.4;letter-spacing:.16em;text-transform:uppercase;color:var(--brass-text);margin-bottom:18px}
 .portrait{grid-column:1/4;grid-row:2/span 3;margin:6px 0 0;align-self:start}
 .portrait img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border:1px solid var(--line);filter:saturate(.9)}
 .portrait figcaption{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
@@ -327,7 +368,9 @@ dialog.share::backdrop{background:rgba(14,26,43,.6);backdrop-filter:blur(3px)}
   .panel .cta{padding:14px 0 3px}
   /* statement */
   .statement{padding-top:56px;gap:20px}
-  .statement h1{display:none}
+  /* The name stays visible here: Google reads the phone version of the page. */
+  .statement h1 .line{display:none}
+  .statement h1 .name{font-family:var(--serif);font-size:34px;line-height:1.06;letter-spacing:-.01em;text-transform:none;color:var(--ink);margin:0}
   .statement{padding-top:48px}
   .portrait{max-width:none;display:grid;grid-template-columns:112px minmax(0,1fr);gap:16px;align-items:end}
   .portrait img{aspect-ratio:4/5}
@@ -420,10 +463,10 @@ dialog.share::backdrop{background:rgba(14,26,43,.6);backdrop-filter:blur(3px)}
 
   <!-- Statement -->
   <section class="wrap statement">
-    <h1 class="rv">The systems that matter most are the ones that have to work <em>when everything else has failed.</em></h1>
+    <h1 class="rv"><span class="name">Jonathan Pattara</span> <span class="line">The systems that matter most are the ones that have to work <em>when everything else has failed.</em></span></h1>
     <figure class="portrait rv">
       <img src="assets/jonathan.jpg" alt="Jonathan Pattara" width="412" height="516">
-      <figcaption>Jonathan Pattara</figcaption>
+      <figcaption><span class="desk-only">Jonathan Pattara</span></figcaption>
     </figure>
     <div class="copy rv">
       <p>I build mission systems for search and rescue and disaster response: TAK plugins, video pipelines, and offline-first command servers that keep running when the internet, the cloud, or the power doesn’t.</p>

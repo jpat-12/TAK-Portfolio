@@ -29,6 +29,7 @@ Opening `index.html` directly doesn't work, because the pages load the project l
 | `data/details.json` | Hand-written text for each project, keyed by repo name. |
 | `scripts/sync-projects.mjs` | Builds `data/projects.json` from GitHub and `data/details.json`. |
 | `assets/` | Photos and case-study images. |
+| `robots.txt`, `sitemap.xml` | Help search engines find every page. Add new pages to the sitemap. |
 | `.github/workflows/pages.yml` | Syncs the project list, then deploys to Pages. |
 
 ## How `data/projects.json` drives the site
